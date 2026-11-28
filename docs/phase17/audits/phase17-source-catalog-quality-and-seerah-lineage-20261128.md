@@ -20,7 +20,7 @@ The committed SQL file was fetched back from GitHub and executed directly agains
 | Measure | Result |
 |---|---:|
 | Source catalog rows | 56 |
-| HTTP(S) URLs | 54 |
+| Non-null URL values with an HTTP(S) scheme prefix (prefix-only check) | 54 |
 | Explicit NULL-URL placeholders | 2 |
 | Blank URL strings | 0 |
 | Non-HTTP(S) non-empty URLs | 0 |
@@ -42,7 +42,7 @@ Source-type distribution:
 | Scholar | 6 |
 | Book | 2 |
 
-The two NULL-URL rows are intentionally documented placeholders, not malformed links. The catalog contains no duplicate normalized URLs. All 70 article-source relationships have non-empty citation detail.
+The two NULL-URL rows are intentionally documented placeholders, not malformed links. The catalog contains no duplicate normalized URL strings. The URL check validates the HTTP(S) prefix only; it does not test remote reachability or fully parse every URI. All 70 article-source relationships have non-empty citation detail.
 
 ## Five unlinked source records — classification
 
