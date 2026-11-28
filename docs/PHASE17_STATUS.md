@@ -3824,3 +3824,18 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 7. Continue security and migration reconciliation without weakening RLS, changing grants prematurely, or replaying the unsafe Phase 2 seed.
 8. Complete authenticated reader/CMS regression only when approved SSO access becomes available.
 
+
+## Phase 17 execution — post-commit production alias refresh (2026-11-28 22:39 Africa/Lagos)
+
+- **Alias transition after Git-integrated commit:** the initial production lookup at the start of this run showed deployment `dpl_J11p6mps2bCnkgNctVimAQaXRBdG` READY on application commit `c072c0e66c86a36bd9b8e46be496a72b77e9bcf9`. After the source-audit SQL commit `4263f32b6f07d8de237e46cae1b75c973611c35c`, Vercel's normal Git integration created deployment `dpl_2AC6vvJmfhdWT2L5h3Uidif2fk2Q`, which was directly fetched as READY, target production, exact SHA `4263f32b6f07d8de237e46cae1b75c973611c35c`. This deployment includes the preceding Prophet-page correction because it is on the same main history.
+- **Official alias verification after the transition:** direct `get_alias` lookups for `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app` each returned deployment ID `dpl_2AC6vvJmfhdWT2L5h3Uidif2fk2Q`. No manual alias assignment or promotion was performed.
+- **Later documentation-only deployments:** report/status correction commits are not yet all deployed. Exact-SHA deployment listing showed report/status follow-ups in QUEUED/BUILDING states; the latest status correction commit at the time of this refresh was `086128a60c1b565d5bfa3e1b0397c0c3e519f7be`, deployment `dpl_25xJXq3xupLbu3mUy3bCdqs4xBZf`, state QUEUED. Do not claim those later documentation revisions are deployed or READY.
+- **Runtime health:** project-wide production runtime error aggregation (24h) returned no error clusters. Production error/fatal runtime logs (30m, 21:08:10–21:38:10 UTC) returned no entries. These are scoped observations, not proof of zero defects.
+- **Alias protection metadata:** the main alias record still contains a shareable-link protection-bypass entry whose expiry timestamp is already in the past. No bypass was used, extended, or modified.
+- **No additional application/database changes:** this refresh only corrected deployment evidence. No alias, deployment, database, RLS, policy, grant, content, credential, or billing mutation was made.
+
+### Deployment follow-up
+
+1. Recheck the latest status commit deployment by exact SHA and only report READY/aliases after direct evidence.
+2. Keep production on the Git-integrated READY deployment unless a normal, verified Git deployment advances it.
+3. Do not use manual deployments, alias reassignment, or quota workarounds.
