@@ -3732,3 +3732,13 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 6. Preserve editorial unverified statuses and revision history; obtain real reviewer assignments through the authenticated CMS.
 7. Continue migration reconciliation without replaying the unsafe Phase 2 seed.
 8. Run authenticated reader/CMS regression only when approved SSO access becomes available.
+
+
+### Vercel promotion follow-up after RPC audit commits — 2026-11-28 18:40 Africa/Lagos
+
+- The SQL audit commit `13573eb826da083ad3364f5fa012a5c4dcc9a7a1` completed READY as `dpl_6LCKu9k6GVW97j2PcP1atTyjxKu4`, target production. Direct deployment lookup confirms the exact Git SHA and all three official aliases.
+- Independent lookups of the main, team and main-branch aliases each resolve to `dpl_6LCKu9k6GVW97j2PcP1atTyjxKu4`. This supersedes the preceding pre-commit snapshot in the 18:40 RPC section, where the aliases still resolved to `dpl_4P1HTz6HQY2SufM1b7tnu2Mu97xw`.
+- The detailed report commit `5126a3a0cd737a82da4d8b7853ed588adbd02a54` has deployment `dpl_6HAGQES9NiJQNriUBBd3p6ywSaNH`, state BUILDING at exact-SHA lookup. It is not claimed READY or aliased.
+- The latest status-document commit `b5a32513ed4a40db1b3d44e8d372f8e54187e6b4` has deployment `dpl_5pQbEGdNsdRx7vjXwo7NuJMQfLDq`, state QUEUED at exact-SHA lookup. It is not claimed READY or aliased.
+- The three official aliases remain on the independently verified READY SQL-audit deployment above. No manual deployment or alias reassignment was performed.
+- The main alias's existing shareable-link protection-bypass override remains scheduled to expire at `2026-11-28 18:28:47 UTC` (`19:28:47 Africa/Lagos`); at this observation it had not yet expired. It was not used, extended or changed.
