@@ -47,7 +47,7 @@ export default async function ProphetsIndexPage() {
       <section className="section">
         <div className="source-notice">
           <strong>Reference index only — editorial review pending</strong>
-          <p>These entries contain names and verse links only. Stories and lessons have not been added. References were cross-checked against MIFASK’s stored Arabic text and English translation, but this is not scholarly verification or an editorial approval.</p>
+          <p>This page exposes names and selected verse links only. Brief story and lesson drafts are stored in the editorial records but are intentionally withheld from this public reference index pending qualified editorial review. None is marked scholarly verified; reference matching is not scholarly verification or editorial approval.</p>
         </div>
         {prophets.length ? (
           <div className="article-grid">
@@ -59,7 +59,7 @@ export default async function ProphetsIndexPage() {
                 </div>
                 <h2>{prophet.name}</h2>
                 {prophet.name_arabic && <p className="article-arabic" dir="rtl" lang="ar">{prophet.name_arabic}</p>}
-                <p className="article-summary">Selected reference for this name. Narrative content is intentionally not supplied.</p>
+                <p className="article-summary">Selected Qur’an reference. The associated narrative draft is withheld from this reference-only page pending editorial review.</p>
                 <ul>
                   {(prophet.quran_references || []).map((ref, i) => (
                     <li key={i}>
