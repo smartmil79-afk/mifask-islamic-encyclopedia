@@ -3951,3 +3951,27 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 1. Recheck the latest status commit deployment by exact SHA and only report READY/aliases after direct evidence.
 2. Keep production on the Git-integrated READY deployment unless a normal, verified Git deployment advances it.
 3. Do not use manual deployments, alias reassignment, or quota workarounds.
+
+
+## Phase 17 execution — Qur'anic supplication reference-shape and reader regression — 2026-11-29 04:07 Africa/Lagos
+
+- **GitHub main/repository:** verified main head `0d00494bc111e251c4de8c9336354967699f4988` and fetched the complete status document (pre-run blob `89ec8f2bb2b624d72f9bf72b11f4030c52cc653f`), route smoke script (pre-run blob `c8c68cc58139bcaaac2f50674ba6c02ec7baea3a`), and current `app/duas/page.tsx` (blob `a7becaae948e0643023efe542a43703ef993096a`).
+- **Correction to prior data-shape note:** a prior status entry described `ie_duas.metadata.quran_reference` as a JSON-encoded string. Fresh direct Supabase inspection shows all 40 current values are JSON objects. This earlier string-shape statement is superseded. The current reader code correctly reads object members `surah` and `ayah`, sorts by them, and builds `/quran?surah=...&ayah=...` links. Its English translation helper supports both string and object translation values.
+- **Schema-first Supabase review:** verbose table metadata confirmed `ie_duas.metadata` is JSONB and `ie_quran_verses` has canonical key `(surah_number, ayah_number)`; both tables have RLS enabled. No schema or policy changes.
+- **Direct SQL result:** 40 Dua rows; object-shaped references 40/40; numeric coordinates 40/40; canonical Qur'an verse matches 40/40; unresolved coordinates 0; duplicate reference-coordinate groups 0. A row-level exception query returned zero rows. The exact audit SQL is stored at `docs/phase17/audits/phase17-dua-quran-reference-shape-reader-regression-20261129.sql`.
+- **Reader regression guard:** added a static guard to `scripts/route-smoke.mjs` for the JSON-object coordinate contract, both coordinate fields, local Qur'an deep link, translation string/object handling and QuranEnc edition notice. This guards source shape; it is not an authenticated browser test.
+- **Isolated test environment:** a disposable Vercel sandbox cloned main. The repo has no `package-lock.json` or npm shrinkwrap, so `npm ci` was unavailable. `npm install --no-package-lock --ignore-scripts --no-audit --no-fund` succeeded without creating a committed lockfile. Before the new guard was added, `node scripts/route-smoke.mjs` passed: 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic links skipped. `npm run lint` / `tsc --noEmit` passed with exit code 0. The newly added guard must be rerun after commit.
+- **Fresh content coverage:** Qur'an 6,236 rows, Arabic gaps 0, nested English gaps 0, transliteration gaps 6,236, empty persisted audio URL objects 6,236. Hadith Malik 1,858 (29 Arabic gaps, 40 English gaps, 1,858 empty grading, narrator and book-number gaps); Riyad 1,896 (zero Arabic/English gaps, 1,896 empty grading, 11 narrator gaps, 1,896 book-number gaps). Import ledger: 18 manifests, 17 completed, 1 failed historical zero-row attempt, 18 missing `content_hash`, 18 missing `source_manifest.source_hash`.
+- **Current production at run start:** `dpl_9Cd1GNWvjUoVRvDf2Y8Zk5ZU76sv` directly verified READY, target production, exact SHA `0d00494bc111e251c4de8c9336354967699f4988`. Three independent alias lookups (main, team, main-branch) all resolved to that deployment. Runtime error aggregation 24h returned no clusters; production error/fatal logs 30m returned no entries.
+- **Supabase advisors:** health returned zero lints. Security continues to show 30 anon-executable and 31 authenticated-executable SECURITY DEFINER functions plus one default-deny reminder table. Performance continues to show 26 unindexed foreign keys, 18 RLS initialization-plan warnings, 9 unused-index notices and 18 multiple-permissive-policy warnings.
+- **Change boundary:** only the read-only audit SQL, evidence report, static route-smoke guard and this status section are committed. Supabase queries are SELECT-only. No content, imports, revisions, hashes, audio URLs, schema, DDL, grants, RLS, policies, credentials, billing, deployment settings or aliases changed. Historical Qur'an-import RLS restriction remains intact. Authenticated reader/CMS tests remain SSO-blocked; no bypass attempted.
+
+### Next priorities after 04:07 Dua reference audit
+
+1. Preserve the object-shaped `metadata.quran_reference` values and their 40 canonical verse matches.
+2. Re-run the route/navigation smoke check after the new static guard is committed, and retain the successful TypeScript lint result.
+3. Continue licensed transliteration research for the 40 Duas and 6,236 Qur'an verses.
+4. Continue Hadith/Adhkar source-rights and edition review; do not import incompatible material.
+5. Establish AlQuran Cloud reciter permissions and inspect CDN cache headers before considering audio caching.
+6. Recover original import artifacts before adding hashes or historical source-import links.
+7. Complete authenticated reader/CMS regression only when approved SSO access becomes available.

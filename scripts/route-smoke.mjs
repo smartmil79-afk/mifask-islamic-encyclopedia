@@ -321,6 +321,32 @@ if (!fs.existsSync(adhkarPageFile)) {
   }
 }
 
+// Guard Qur'anic supplication reference metadata against JSON-shape regressions.
+// Live Supabase audit confirms metadata.quran_reference is an object with numeric
+// Surah/Ayah coordinates; the page must retain the local reader deep link.
+const duasPageFile = path.join(appDir, 'duas', 'page.tsx');
+if (!fs.existsSync(duasPageFile)) {
+  problems.push({ file: 'dua-reference-smoke', href: 'Qur’anic supplication page', pathname: 'missing page' });
+} else {
+  const duasPageSource = fs.readFileSync(duasPageFile, 'utf8');
+  const requiredDuaMarkers = [
+    ['object-shaped Surah coordinate typing', 'quran_reference as { surah?: number; ayah?: number }'],
+    ['object-shaped Surah sort lookup', 'const ar = a.metadata?.quran_reference as { surah?: number; ayah?: number } | undefined;'],
+    ['object-shaped Ayah sort lookup', 'const br = b.metadata?.quran_reference as { surah?: number; ayah?: number } | undefined;'],
+    ['object-shaped reader reference lookup', 'const ref = dua.metadata?.quran_reference as { surah?: number; ayah?: number } | undefined;'],
+    ['local Qur’an reader deep link', '`/quran?surah=${ref.surah}&ayah=${ref.ayah}`'],
+    ['string translation compatibility', "if (typeof value === 'string') return value;"],
+    ['object translation text extraction', "return value?.text || '';"],
+    ['unavailable reference fallback', 'Qur’an reference unavailable'],
+    ['QuranEnc edition attribution', 'QuranEnc — English Saheeh, Noor International Center, version 1.1.2.'],
+  ];
+  for (const [feature, marker] of requiredDuaMarkers) {
+    if (!duasPageSource.includes(marker)) {
+      problems.push({ file: 'dua-reference-smoke', href: feature, pathname: 'required Dua reference/translation contract missing' });
+    }
+  }
+}
+
 if (problems.length) {
   console.error('Route/navigation smoke check FAILED:');
   for (const item of problems.slice(0, 30)) console.error('- ' + item.file + ': ' + item.href + ' -> ' + item.pathname);
