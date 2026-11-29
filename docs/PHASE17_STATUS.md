@@ -176,3 +176,13 @@
 5. Recover missing historical import artifacts and CMS revision evidence.
 6. Complete authenticated reader/CMS regression only after approved SSO access is available.
 
+
+
+## Phase 17 post-commit deployment and alias verification — 2026-11-29 20:17 Africa/Lagos
+
+- The six-query Prophet/Seerah audit commit `2494b4e0db941dbbf3d6adc55c4aa709e5215541` triggered deployment `dpl_ApJKYWjtRTGSqTEcpas7wNc9yWCt`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA `2494b4e0db941dbbf3d6adc55c4aa709e5215541`. Build events confirm the navigation smoke passed (73 literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, required navigation/category slugs checked), Next.js compilation succeeded, static generation completed 79/79 and build completed in 33 seconds.
+- Independent lookups for the main application, team alias and main-branch alias all currently resolve to `dpl_ApJKYWjtRTGSqTEcpas7wNc9yWCt`. No alias assignment or promotion was performed.
+- The subsequent status-document commit `46270264a52dcb258d2dc0136a3fac3c2c1ecded` triggered deployment `dpl_C4ABKfhSAfJoTG5B7w8VwSTnzi3b`, exact SHA matched, state `QUEUED` at verification. It has not been treated as READY and has not received aliases. The verified production deployment above remains the current alias target at this check.
+- The main application alias metadata contains an existing temporary shareable-link protection-bypass entry expiring `2026-11-30T14:22:22Z`. It was not used, extended or changed.
+- Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m sample ending approximately 19:16 UTC) returned no entries. These are scoped observations, not proof of zero defects.
+- No manual deployment, promotion, rollback, alias reassignment, quota workaround or billing change occurred.
