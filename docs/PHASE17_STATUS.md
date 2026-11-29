@@ -4242,3 +4242,11 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 3. If rights remain unclear, keep transliteration unavailable rather than substituting an unverified source.
 4. Continue Hadith edition/rights, Prophet/Seerah/Companion editorial review and CMS revision-history recovery.
 5. Complete authenticated reader regression only when approved SSO access is available.
+
+
+## Phase 17 post-commit Vercel verification — 2026-11-29 13:40 Africa/Lagos
+
+- The SQL audit commit `47b1f487c71e9c24cdc667d28214e154ac0fe514` triggered deployment `dpl_A9724Lj8AfuXiuFGJ4f8tvWhGZuD`, confirmed READY, target production, exact matching Git SHA. Independent lookups of the main application alias, team alias and main-branch alias all resolve to this same READY deployment.
+- The evidence-report commit `1592ba44c64f8ef1d8c84365ce4b148a0ce7f426` triggered deployment `dpl_76nubANNQhQ5qHSjThErgANt5EQe`, state BUILDING at the latest exact-SHA lookup.
+- The status-document commit `fff862ddb216a586a84a2dbf6f998dcf755660dc` triggered deployment `dpl_EbEygamKDNTi7B6G9fUSdN7BdbTN`, state QUEUED at the latest exact-SHA lookup.
+- The three official aliases remain on `dpl_A9724Lj8AfuXiuFGJ4f8tvWhGZuD`; no READY state or alias assignment is claimed for the BUILDING/QUEUED documentation deployments. No manual deployment, promotion, alias reassignment or quota workaround was used.
