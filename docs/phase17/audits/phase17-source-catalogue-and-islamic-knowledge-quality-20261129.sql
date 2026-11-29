@@ -47,7 +47,7 @@ GROUP BY lower(btrim(url))
 HAVING COUNT(*) > 1
 ORDER BY source_record_count DESC, normalized_url;
 
--- 4. Explicit source records without an article link; retain NULL-URL placeholders.
+-- 4. Explicit source records without an article link, retaining NULL-URL placeholders.
 SELECT
   s.id,
   s.source_type,
