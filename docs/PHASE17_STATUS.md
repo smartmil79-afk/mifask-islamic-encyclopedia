@@ -255,3 +255,11 @@
 - Runtime error/fatal logs scoped to the newly READY deployment `dpl_7yWV8HMm5T5hPv5rEc4WYTbMHw47` for the sampled 30-minute window ending approximately 20:50:54 UTC returned no entries. This is a scoped observation only.
 - The latest status-document commit `7ac6b644c7508d3e50e66ade22516eb2b5a7a4c9` triggered deployment `dpl_8t1ULw4osGQHPTuxTDA7uS6vdq2T`, exact SHA matched, state `QUEUED` at the final check. It is not treated as READY and is not claimed to have production aliases. The verified production deployment above remains the confirmed alias target.
 - No manual deployment, promotion, rollback, alias reassignment, quota workaround, or billing change occurred.
+
+
+## Phase 17 final production alias recheck — 2026-11-29 21:51 Africa/Lagos
+
+- The evidence-report commit `893a84b0dbb7343b455a84dd0b5658999037e69b` completed as `dpl_9TMFU5wFf47nngyqEgU75QF5YEem`. A direct deployment lookup and exact-SHA deployment listing both confirm `READY`, target `production`, and the matching Git SHA. Independent `get_alias` lookups for the main, team, and main-branch domains all resolve to this same READY deployment. This is the current verified production alias target at this final check and supersedes the preceding `dpl_7yWV8HMm5T5hPv5rEc4WYTbMHw47` alias snapshot.
+- Runtime error/fatal logs scoped to `dpl_9TMFU5wFf47nngyqEgU75QF5YEem` for the sampled 30-minute window ending approximately 20:51:18 UTC returned no entries. This is a scoped observation only.
+- The latest status-document commit `9df559f7072f9db9166d2434361904ed29544b45` triggered deployment `dpl_AZLqyG7tqqoDY5sKsucYdVY1zcLv`, exact SHA matched, state `QUEUED` at this check. It is not treated as READY and is not claimed to have production aliases. The verified production deployment above remains the confirmed alias target.
+- No manual deployment, promotion, rollback, alias reassignment, quota workaround, or billing change occurred.
