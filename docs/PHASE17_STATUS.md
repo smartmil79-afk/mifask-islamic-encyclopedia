@@ -4291,3 +4291,13 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 - Runtime error aggregation for the selected 24-hour window returned no clusters; production error/fatal runtime logs for the selected 30-minute window returned no entries after the READY deployment. These are scoped observations, not a guarantee of zero defects.
 - The main alias retains an expired shareable-link protection-bypass metadata entry. It was not used, extended, or modified.
 - No manual deployment, promotion, alias reassignment, quota workaround, billing change or deployment-setting change was used. The READY SQL-audit deployment remains live while the newer status-only deployment is queued.
+
+
+## Phase 17 production alias reconciliation — 2026-11-29 14:39 Africa/Lagos
+
+- After the prior status update, Vercel completed the evidence-report commit `914c86ed4d7d718e7bebcb126c1e4306356e231f` as deployment `dpl_AkXUaQrdW2t5n6EuyLMAk2TB5tqN`, state READY, target production, exact matching Git SHA. Direct deployment lookup confirms all three expected aliases are attached; independent hostname lookups for main, team and main-branch aliases all resolve to this same deployment.
+- Build events confirm route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped), Next.js 15.5.29 compiled, static generation completed 79/79, and deployment completed in 35 seconds.
+- The preceding SQL-audit commit deployment `dpl_8UAEfG9qivMw51hEgs58QTQfN6Hx` was also READY on exact SHA `37a5974261bffb22d71c279f44b07c7f86905929`, but the later READY evidence-report deployment `dpl_AkXUaQrdW2t5n6EuyLMAk2TB5tqN` subsequently received the official aliases and is the current live production deployment.
+- Status-document commits `800a31eb85bf39ac00ba8a4d85e72545c4eb6677` and `01a5d38bde5fe42b61e243e491ef3ef591f54849` remain BUILDING/QUEUED at exact-SHA checks and have not received the official aliases. Do not claim either status-only deployment READY.
+- Runtime error aggregation (24h) returned no clusters and production error/fatal runtime logs (30m) returned no entries after the current alias deployment. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround, billing change, or deployment-setting change was performed.
