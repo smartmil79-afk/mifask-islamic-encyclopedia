@@ -4039,3 +4039,11 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 3. Resolve exact Malik English edition identity and underlying redistribution rights before adding text, grading or book metadata.
 4. Continue Qur'an transliteration/audio licensing, Seerah/Companion editorial review, source lineage and revision-history work.
 5. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 post-commit deployment verification — 2026-11-29 06:18 Africa/Lagos
+
+- The reader/source-contract code and report commit `b407c7e20556c031f77a87cc7a5b904b9136bcb1` is deployed as `dpl_D6SmC6vnk1JFsSF4oJzuwHAAkfx9`, directly verified `READY`, target `production`, exact Git SHA match. Independent `get_alias` lookups for the main, team and main-branch hostnames all resolve to this same deployment.
+- The preceding status update commit `671dfcfaae05eab9f854d1ff3ef3b84f70008c1d` triggered `dpl_5W1Cwok9jsM9Twi9ymbvCH4zESLK`, observed `QUEUED` on exact-SHA lookup. It has not been reported READY or promoted. The three aliases remain on the independently verified READY code deployment above.
+- Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m) returned no entries. These are scoped observations only.
+- No manual deployment, alias assignment, quota workaround or protection-bypass use/change occurred. The main alias still carries an expired shareable-link protection-bypass metadata entry; it was not extended or used.
