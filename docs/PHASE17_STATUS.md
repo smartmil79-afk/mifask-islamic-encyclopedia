@@ -4250,3 +4250,11 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 - The evidence-report commit `1592ba44c64f8ef1d8c84365ce4b148a0ce7f426` triggered deployment `dpl_76nubANNQhQ5qHSjThErgANt5EQe`, state BUILDING at the latest exact-SHA lookup.
 - The status-document commit `fff862ddb216a586a84a2dbf6f998dcf755660dc` triggered deployment `dpl_EbEygamKDNTi7B6G9fUSdN7BdbTN`, state QUEUED at the latest exact-SHA lookup.
 - The three official aliases remain on `dpl_A9724Lj8AfuXiuFGJ4f8tvWhGZuD`; no READY state or alias assignment is claimed for the BUILDING/QUEUED documentation deployments. No manual deployment, promotion, alias reassignment or quota workaround was used.
+
+
+## Phase 17 deployment follow-up — 2026-11-29 13:42 Africa/Lagos
+
+- The evidence-report commit `1592ba44c64f8ef1d8c84365ce4b148a0ce7f426` has now completed as deployment `dpl_76nubANNQhQ5qHSjThErgANt5EQe`, READY, target production, exact matching Git SHA.
+- Independent hostname lookups for the main application, team alias and main-branch alias all resolve to `dpl_76nubANNQhQ5qHSjThErgANt5EQe`. This is the currently verified live production deployment.
+- The prior status commit `fff862ddb216a586a84a2dbf6f998dcf755660dc` had a QUEUED deployment at the exact-SHA check. Its follow-up status-document commit `46fd0a33bf464d355826521b7231fea496287129` triggered deployment `dpl_3Gh8Ui67tFsEnQJS9xU1Fz93ySZm`, also QUEUED at the latest exact-SHA lookup.
+- No READY state or aliases are claimed for `dpl_3Gh8Ui67tFsEnQJS9xU1Fz93ySZm`. No manual deployment, promotion, alias reassignment or quota workaround was used.
