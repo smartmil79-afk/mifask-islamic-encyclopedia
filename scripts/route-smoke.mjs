@@ -200,6 +200,19 @@ if (!fs.existsSync(hadithLibraryFile) || !fs.existsSync(hadithReaderFile) || !fs
   for (const [source, feature, marker] of requiredHadithMarkers) {
     if (!source.includes(marker)) problems.push({ file: 'hadith-reader-smoke', href: feature, pathname: 'required source/availability contract missing' });
   }
+  const malikProvenanceMarkers = [
+    [hadithReaderSource, 'number-only placeholder recognition', 'data.hadith_number!=null'],
+    [hadithReaderSource, 'pinned Malik provenance extraction', 'r.source_refs?.phase17_source_provenance'],
+    [hadithReaderSource, 'source section distinct from book/chapter numbering', 'Upstream source section (not book/chapter numbering):'],
+    [hadithReaderSource, 'pinned section index link', 'Pinned section index'],
+    [hadithReaderSource, 'unsectioned empty-text placeholder disclosure', 'This number is recorded by the pinned upstream source as an unsectioned placeholder with no Arabic or English text.'],
+    [hadithReaderSource, 'Arabic placeholder source link', 'Arabic source record'],
+    [hadithReaderSource, 'English placeholder source link', 'English source record'],
+    [hadithReaderSource, 'underlying rights scope disclosure', 'Repository-level licence metadata does not independently clear underlying text/translation rights.'],
+  ];
+  for (const [source, feature, marker] of malikProvenanceMarkers) {
+    if (!source.includes(marker)) problems.push({ file: 'hadith-reader-smoke', href: feature, pathname: 'pinned Malik provenance or placeholder disclosure missing' });
+  }
   const localBranchIndex = hadithApiSource.indexOf('if (book === "malik" || book === "riyad")');
   const externalEndpointIndex = hadithApiSource.indexOf('const endpoint = number');
   if (localBranchIndex < 0 || externalEndpointIndex < 0 || localBranchIndex > externalEndpointIndex) {
