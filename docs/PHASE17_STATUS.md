@@ -4104,3 +4104,24 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 - Independent Vercel alias listing confirms all three official aliases resolve to `dpl_EjDrDkgytmDX4g1WV7yHMJqmjgwk`: main application, team alias and main-branch alias.
 - Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m) returned no entries. These are scoped observations only.
 - No manual deployment, alias assignment, quota workaround or protection-bypass use/change occurred.
+
+
+## Phase 17 execution — Prophet Qur'an-reference duplicate audit and Seerah cross-check — 2026-11-29 09:13 Africa/Lagos
+
+- **GitHub main at run start:** `d0dc7290c3b01d2dbd8be8019b8830cb603478cd`; status blob `42994b796eca3dbba58a80b5d146317679db56a6`. Added read-only SQL audit in commit `5a069c367d9405589cc4244906c2651b0a2fb771`; fetched SQL blob `2d1dba1c578c13866c19746d3797676c512233f8`. Added evidence report in commit `66a0670e0221956f78cd9b1755f64d481734709e`.
+- **Schema-first inspection:** confirmed `ie_prophets.quran_references` and `ie_seerah_events.source_refs` are JSONB arrays; `ie_quran_verses` uses `surah_number` and `ayah_number`; Prophet stories, lessons, metadata and import FK were inspected. Direct count of public encyclopedia base tables: 20; RLS enabled: 20/20.
+- **Prophet reference integrity:** 25 Prophet records; 171 reference entries; all 171 match canonical local Qur'an verse coordinates; unresolved coordinates=0; external Quran.com URL mismatches=0; local-reader path mismatches=0. 146 entries are explicitly tagged `reference_index_only` and `pending_review`. All 25 stories and lessons are populated, all 25 remain pending editorial review/not scholarly verified, and all 25 retain source-import links.
+- **New duplicate finding:** 70 within-Prophet coordinate groups contain repeated references, with 82 excess entries beyond one per Prophet/verse pair. Of these, 54 groups contain exact duplicate JSONB objects (66 excess exact-object copies); 16 groups contain same-coordinate metadata variants (16 excess entries). There are 89 distinct Prophet/verse pairs and 87 distinct verse coordinates globally. Two coordinates are shared across Prophet entities: Qur'an 21:85 (Dhul-Kifl and Idris) and 38:48 (Al-Yasa and Dhul-Kifl). Shared cross-entity references are not treated as duplicates.
+- **Seerah cross-check:** 9 event records contain 11 Qur'an reference entries; all 11 resolve to canonical local verses, with zero external URL mismatches and zero local-reader path mismatches. This validates coordinate/link integrity only, not the scholarly event-to-verse association. Six previously documented Seerah source-import relationships remain unresolved.
+- **SQL execution:** fetched the exact committed audit file from GitHub and executed all seven SELECT statements individually against Supabase. Summary, duplicate detail, per-Prophet counts, cross-Prophet shared coordinates, Seerah reference checks, Prophet review/import coverage and exact RLS table counts all returned successfully. An initial read-only query failed SQLSTATE 42702 because `surah_number` was ambiguous; the column references were qualified and the corrected statement succeeded. No database write was attempted.
+- **Vercel current production at 09:13:** deployment `dpl_3VQKJcVFJm8BJdyPvnoUk9ACWVDU` directly verified `READY`, target `production`, exact SHA `d0dc7290c3b01d2dbd8be8019b8830cb603478cd`. Independent alias listing confirms main, team and main-branch aliases on this deployment. Runtime error aggregation (24h)=no clusters; production error/fatal logs (30m)=no entries. The previously pending documentation deployment is therefore now confirmed READY.
+- **Change boundary:** this run added a read-only SQL audit and evidence report plus this status update. No Prophet/Seerah references, content, metadata, source-import relationships, revisions, hashes, schema, DDL, grants, RLS policies, credentials, billing settings or aliases were changed. Historical Qur'an-import RLS restriction remains untouched. Authenticated reader/CMS tests remain SSO-blocked; no bypass attempted.
+
+### Next priorities after Prophet reference duplicate audit
+
+1. Review the 16 Prophet coordinate groups whose duplicate objects carry different metadata; do not collapse these automatically.
+2. Consider deduplicating exact repeated links at the presentation layer while preserving every raw JSONB object and review annotation.
+3. Keep all Prophet/Seerah drafts pending editorial review and not scholarly verified; coordinate existence alone is not scholarly verification.
+4. Continue the six missing Seerah source-import lineage investigations.
+5. Continue Hadith licensing, Qur'an transliteration/audio licensing, and CMS revision-history work.
+6. Complete authenticated reader/CMS regression only when approved SSO access is available.
