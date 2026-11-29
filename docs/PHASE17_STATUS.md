@@ -4281,3 +4281,13 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 3. Keep the six local Dua and six local Seerah rows unlinked until genuine historical provenance is found.
 4. Keep transliteration and Hadith additions blocked on exact edition and redistribution-rights evidence.
 5. Continue editorial review and authenticated reader regression only when approved SSO access is available.
+
+
+## Phase 17 post-commit production verification — 2026-11-29 14:38 Africa/Lagos
+
+- The SQL-audit update commit `37a5974261bffb22d71c279f44b07c7f86905929` completed as Vercel deployment `dpl_8UAEfG9qivMw51hEgs58QTQfN6Hx`, state READY, target production, exact matching Git SHA. Build events show the route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped), Next.js 15.5.29 compiled successfully, static generation completed 79/79, and deployment completed in 34 seconds.
+- Deployment-specific alias listing and three independent hostname lookups confirm all official aliases resolve to `dpl_8UAEfG9qivMw51hEgs58QTQfN6Hx`: main application, team alias and main-branch alias.
+- The subsequent status-document commit `800a31eb85bf39ac00ba8a4d85e72545c4eb6677` triggered deployment `dpl_2QhBon5RQfduKDQmhbUzKnib33oV`, state QUEUED at exact-SHA lookup. No build events were available at the time of check. It has not been confirmed READY and has not been assigned the official aliases.
+- Runtime error aggregation for the selected 24-hour window returned no clusters; production error/fatal runtime logs for the selected 30-minute window returned no entries after the READY deployment. These are scoped observations, not a guarantee of zero defects.
+- The main alias retains an expired shareable-link protection-bypass metadata entry. It was not used, extended, or modified.
+- No manual deployment, promotion, alias reassignment, quota workaround, billing change or deployment-setting change was used. The READY SQL-audit deployment remains live while the newer status-only deployment is queued.
