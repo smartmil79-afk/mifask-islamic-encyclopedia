@@ -186,3 +186,12 @@
 - The main application alias metadata contains an existing temporary shareable-link protection-bypass entry expiring `2026-11-30T14:22:22Z`. It was not used, extended or changed.
 - Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m sample ending approximately 19:16 UTC) returned no entries. These are scoped observations, not proof of zero defects.
 - No manual deployment, promotion, rollback, alias reassignment, quota workaround or billing change occurred.
+
+
+## Phase 17 final production recheck — 2026-11-29 20:20 Africa/Lagos
+
+- A later automatic Git deployment for the evidence-report commit `b79fac12fcdd70eaa9f15c357da9f41fa7dba2c3` completed as `dpl_DQroGe1775LdCe1XbNckLPpGWgKk`. Direct lookup confirms READY, target production, exact Git SHA match, and all three official aliases attached.
+- Fresh independent alias lookups for the main application, team alias and main-branch alias all resolve to `dpl_DQroGe1775LdCe1XbNckLPpGWgKk`. This supersedes the immediately earlier alias snapshot recorded above; no manual alias assignment or promotion was performed.
+- The latest prior status commit `5e1e57bbda2aa434c1a42dfa11a4bed4886e5ea3` has exact-SHA deployment `dpl_63abN4ee2aSSmKcyuhmvVLBJw5Lb` in `QUEUED` state at this check. It is not treated as READY and has no verified production alias.
+- Fresh project runtime error aggregation (24h) returned no clusters. Production error/fatal logs scoped to current READY deployment `dpl_DQroGe1775LdCe1XbNckLPpGWgKk` for the sampled 30 minutes ending 19:20 UTC returned no entries. These are scoped observations.
+- The existing main-alias shareable-link protection-bypass metadata remains present with expiry `2026-11-30T14:22:22Z`; it was not used, extended or modified.
