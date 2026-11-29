@@ -141,3 +141,12 @@
 4. Recover original source artifacts before adding historical hashes or import relationships.
 5. Continue Prophet, Seerah, Companion and Islamic-knowledge editorial review without changing unverified drafts.
 6. Complete authenticated reader/CMS regression only when approved SSO access becomes available.
+
+
+## Phase 17 post-commit deployment and alias reconciliation — 2026-11-29 19:10 Africa/Lagos
+
+- The final status commit `431c0f9fe7a36ebd070f56969dd4cb4e9b73dec3` triggered production Git deployment `dpl_CuQ6nULLTHotmQgxJDmDdcouet44`. Exact-SHA listing and direct deployment lookup confirm the deployment has reached `BUILDING`, not READY. Its build events confirm it cloned the exact main commit and the prebuild navigation smoke passed: 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, and required header/footer links plus category slugs checked. Compilation is still underway. No aliases have been assigned to this in-progress deployment.
+- Direct `get_alias` lookups for all three official hosts currently resolve to `dpl_D2fG7mWEUWef8PNEgm4U1TUww9JL`, state `READY`, exact Git SHA `f6c28a90bae8e2b5e9c85a1217f739b3d59f9c3c`. This is the latest verified READY deployment and the current alias target at this check. The earlier `dpl_9TfUdpPRzATSmryezLPyUwi9heH7` remains READY but no longer owns the live aliases.
+- The prior status commit's deployment `dpl_EKta3ZyDqrMXa4Mx75W85zf91i9u` is still QUEUED for exact SHA `5098bb29366ae0cd2875fe6c29c967eaf6c7ef96`; it has not been treated as READY.
+- All three official alias hosts were independently queried and resolved to the same READY target: main application, team alias and main-branch alias. No alias assignment, promotion, rollback, manual deployment, quota workaround or billing change was performed.
+- Runtime error aggregation for 24 hours returned no clusters; production error/fatal logs for the sampled 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
