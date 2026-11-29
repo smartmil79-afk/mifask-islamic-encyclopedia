@@ -71,3 +71,10 @@ The companion SQL file contains five read-only SELECT statements for aggregate g
 ## Reader implementation
 
 The Prophet reference index now groups references per Prophet by canonical `surah:ayah` coordinates. Each coordinate renders one local reader link and each unique external URL once. Repeated source-entry counts and distinct source-record variant counts are disclosed in the page. Raw JSONB records remain unchanged. The build-time route smoke script now guards this grouping and preservation contract.
+
+
+## Post-commit verification
+
+- The five SELECT statements in the committed SQL were fetched back by exact blob SHA and executed directly against Supabase. The aggregate returned 171 raw entries, 89 unique Prophet/verse coordinates, 70 repeated groups, 82 excess entries, 16 source-record variant groups, and zero conflicting URLs/local-reader links/labels. Canonical reference query returned 171 total, zero unresolved coordinates and zero URL mismatches. Cross-entity query returned Qur'an 21:85 and 38:48 only.
+- Reader implementation and smoke guard are in Git commit `e623e20178e60cbdcc5e9dea1753b5809b59e88d`. Vercel deployment `dpl_9nMdWysiL6Nf3rrbCDejREyokQ6d` is READY on that exact SHA. All three official aliases were individually verified on that deployment.
+- Build-time smoke passed with 73 internal literal links, 28 unique targets, 26 route templates and no dynamic hrefs skipped; Next.js compilation, type validation and static generation (79/79) completed. The existing edge-runtime static-generation warning remains.
