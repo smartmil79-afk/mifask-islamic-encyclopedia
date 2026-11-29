@@ -9,12 +9,12 @@
 -- 1. Source catalogue quality by source type.
 SELECT
   s.source_type,
-  COUNT(*) AS source_records,
-  COUNT(s.url) AS records_with_url,
+  COUNT(DISTINCT s.id) AS source_records,
+  COUNT(DISTINCT s.id) FILTER (WHERE s.url IS NOT NULL) AS records_with_url,
   COUNT(DISTINCT lower(btrim(s.url))) FILTER (WHERE s.url IS NOT NULL) AS distinct_normalized_urls,
-  COUNT(*) FILTER (WHERE s.citation IS NULL OR btrim(s.citation) = '') AS missing_citation,
-  COUNT(*) FILTER (WHERE s.notes IS NULL OR btrim(s.notes) = '') AS missing_notes,
-  COUNT(*) FILTER (WHERE s.reliability_note IS NULL OR btrim(s.reliability_note) = '') AS missing_reliability_note,
+  COUNT(DISTINCT s.id) FILTER (WHERE s.citation IS NULL OR btrim(s.citation) = '') AS missing_citation,
+  COUNT(DISTINCT s.id) FILTER (WHERE s.notes IS NULL OR btrim(s.notes) = '') AS missing_notes,
+  COUNT(DISTINCT s.id) FILTER (WHERE s.reliability_note IS NULL OR btrim(s.reliability_note) = '') AS missing_reliability_note,
   COUNT(DISTINCT l.source_id) AS linked_source_records,
   COUNT(l.source_id) AS article_link_rows
 FROM public.ie_sources s
@@ -47,7 +47,7 @@ GROUP BY lower(btrim(url))
 HAVING COUNT(*) > 1
 ORDER BY source_record_count DESC, normalized_url;
 
--- 4. Explicit source records without an article link; preserve NULL-URL placeholders.
+-- 4. Explicit source records without an article link; retain NULL-URL placeholders.
 SELECT
   s.id,
   s.source_type,
