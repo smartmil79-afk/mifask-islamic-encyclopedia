@@ -4095,3 +4095,12 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 3. Continue Qur'an transliteration/audio licensing and Seerah, Companion, Prophet and Islamic-knowledge editorial reviews.
 4. Continue CMS revision-history and import-provenance investigations without fabricating historical snapshots, hashes or import IDs.
 5. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 post-commit Vercel verification — 2026-11-29 08:07 Africa/Lagos
+
+- The audit/report/status commit `1313326fa275aab6a0a4fafbce7a0db6d0a89bed` triggered deployment `dpl_EjDrDkgytmDX4g1WV7yHMJqmjgwk`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match.
+- Build events: Git cloned the exact main commit; route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped); Next.js 15.5.29 compilation succeeded in 3.9 seconds; static generation completed 79/79; build traces and serverless functions completed; build completed in 33 seconds. Existing warning: an edge-runtime page is not statically generated.
+- Independent Vercel alias listing confirms all three official aliases resolve to `dpl_EjDrDkgytmDX4g1WV7yHMJqmjgwk`: main application, team alias and main-branch alias.
+- Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m) returned no entries. These are scoped observations only.
+- No manual deployment, alias assignment, quota workaround or protection-bypass use/change occurred.
