@@ -109,3 +109,10 @@ No database writes occurred; therefore no write-triggered logs were expected. Se
 4. Reconcile Malik book/chapter metadata against a verified edition-specific index; do not equate source sections with book numbering.
 5. Recover historical import artifacts before adding historical hashes.
 6. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Post-commit build validation and smoke-contract correction
+
+The first Git-integrated deployment for code commit 6a10e70be4a6ad6de9b731f28a4f4a8861ca6d1a reached Vercel state ERROR at the prebuild route/navigation smoke step. Build event evidence shows the only reported blocker was the existing Hadith smoke marker expecting the literal label "Source record" after the UI was intentionally made more precise with "Pinned source file". The command stopped before Next.js compilation, so this is a static test-contract mismatch, not evidence of a runtime failure.
+
+The smoke test is updated to require the new "Pinned source file" label and additionally assert the immutable Malik source revision, the upstream "Unknown" edition-author disclosure, and the use of the per-row pinned English edition URL. This preserves the source-link integrity guard while matching the corrected UI wording. The remediation is committed separately; its Vercel build and aliases must be verified independently. The failed deployment is not promoted and is not treated as production.

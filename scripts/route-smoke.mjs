@@ -194,7 +194,10 @@ if (!fs.existsSync(hadithLibraryFile) || !fs.existsSync(hadithReaderFile) || !fs
     [hadithReaderSource, 'missing Arabic text notice', 'Arabic text unavailable for this record.'],
     [hadithReaderSource, 'missing English translation notice', 'An English translation is not available in the returned source record for this narration.'],
     [hadithReaderSource, 'source dataset display', 'Source dataset: {sourceDataset(selected)}'],
-    [hadithReaderSource, 'source record link', 'Source record'],
+    [hadithReaderSource, 'pinned source file link', 'Pinned source file'],
+    [hadithReaderSource, 'immutable Malik source revision', 'df57907be35291c91ad6a6691180e22ca9920784'],
+    [hadithReaderSource, 'upstream edition author attribution limitation', 'author as "Unknown"'],
+    [hadithApiSource, 'immutable Malik English edition URL from row provenance', 'row.source_refs?.phase17_source_provenance?.edition_files?.english?.url'],
     [hadithReaderSource, 'local and external source policy distinction', 'Other collections use their configured source APIs.'],
   ];
   for (const [source, feature, marker] of requiredHadithMarkers) {

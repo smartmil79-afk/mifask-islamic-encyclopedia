@@ -323,3 +323,11 @@
 4. Keep Malik's two upstream empty placeholders visible and do not invent replacement Hadith text.
 5. Verify the new pinned-source API response through the public endpoint after the Git deployment is READY; authenticated browser tests remain SSO-blocked.
 6. Recover original import artifacts before adding historical hashes.
+
+
+## Phase 17 build-gate remediation — Hadith pinned-source label contract — 2026-11-29 23:53 Africa/Lagos
+
+- The first code/audit commit `6a10e70be4a6ad6de9b731f28a4f4a8861ca6d1a` triggered Vercel deployment `dpl_J9H6K6gnfSUK42k18wMmfqHyjZaq`. Exact-SHA listing and direct deployment lookup both report `ERROR`. Build events show the prebuild route smoke stopped because the existing Hadith smoke test required the literal UI label "Source record" while the intentional provenance fix changed it to the more accurate "Pinned source file". The build stopped before Next.js compilation; no runtime or production regression was observed.
+- **Remediation:** updated `scripts/route-smoke.mjs` to assert the new "Pinned source file" label, immutable Malik source revision, upstream "Unknown" edition-author disclosure, and the pinned English edition URL from per-row provenance. This updates the test contract to match the intended source-link behavior; it does not weaken the smoke test.
+- The failed deployment is not READY and is not promoted. The previously verified production deployment `dpl_4hMvy2zT6G98qPS7yL7vZaszWhTu` remains the confirmed live deployment with its three official aliases.
+- The evidence report now records this build-gate correction. A new Git-integrated deployment will be checked by exact commit SHA; no manual deployment, quota bypass, alias reassignment, or billing change is permitted.
