@@ -76,8 +76,9 @@ async function importedRecords(book: "malik" | "riyad", number?: string, q?: str
   return (data || []).map((row: any) => {
     const translation = row.translations?.en || row.translations?.english || row.translations?.["en-US"] || "";
     const dataset = row.source_refs?.dataset || row.metadata?.source_dataset || "Imported dataset";
+    const pinnedEnglishEditionUrl = row.source_refs?.phase17_source_provenance?.edition_files?.english?.url;
     const sourceUrl = dataset.includes("fawazahmed0")
-      ? "https://github.com/fawazahmed0/hadith-api/tree/1/editions"
+      ? pinnedEnglishEditionUrl || "https://github.com/fawazahmed0/hadith-api/tree/1/editions"
       : row.metadata?.imported_from || RIYAD_DATA_URL;
     return {
       ...row,
