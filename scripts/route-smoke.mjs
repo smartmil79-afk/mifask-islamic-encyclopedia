@@ -360,6 +360,33 @@ if (!fs.existsSync(duasPageFile)) {
   }
 }
 
+// Guard Prophet reference presentation against repeated raw JSONB entries
+// producing duplicate verse links. The database records remain untouched.
+const prophetsIndexFile = path.join(appDir, 'prophets', 'page.tsx');
+if (!fs.existsSync(prophetsIndexFile)) {
+  problems.push({ file: 'prophet-reference-smoke', href: 'Prophet reference index', pathname: 'missing page' });
+} else {
+  const prophetsIndexSource = fs.readFileSync(prophetsIndexFile, 'utf8');
+  const requiredProphetReferenceMarkers = [
+    ['coordinate grouping helper', 'function groupReferences(refs: ProphetReference[] | null)'],
+    ['per-Prophet Surah/Ayah grouping key', '`${ref.surah}:${ref.ayah}`'],
+    ['unique external reference URLs', 'externalUrls: Array.from(new Set('],
+    ['one canonical local reader link per coordinate', '`/quran?surah=${ref.surah}&ayah=${ref.ayah}`'],
+    ['source-entry count disclosure', 'Source-index entries for this verse:'],
+    ['source-record variant disclosure', 'Distinct source-record variants retained:'],
+    ['raw source preservation disclosure', 'Raw source records remain unchanged; editorial review is pending.'],
+    ['grouped reference rendering', 'references.map((ref) => ('],
+  ];
+  for (const [feature, marker] of requiredProphetReferenceMarkers) {
+    if (!prophetsIndexSource.includes(marker)) {
+      problems.push({ file: 'prophet-reference-smoke', href: feature, pathname: 'required reference grouping/preservation marker missing' });
+    }
+  }
+  if (prophetsIndexSource.includes('(prophet.quran_references || []).map(')) {
+    problems.push({ file: 'prophet-reference-smoke', href: 'raw Prophet reference list mapping', pathname: 'raw duplicate references must be grouped for presentation' });
+  }
+}
+
 if (problems.length) {
   console.error('Route/navigation smoke check FAILED:');
   for (const item of problems.slice(0, 30)) console.error('- ' + item.file + ': ' + item.href + ' -> ' + item.pathname);

@@ -66,3 +66,8 @@ The companion SQL file contains five read-only SELECT statements for aggregate g
 - No revision snapshots or import hashes were fabricated.
 - No RLS, policies, grants, credentials, billing, or deployment aliases were changed.
 - Authenticated reader/CMS testing remains SSO-blocked; no bypass was attempted.
+
+
+## Reader implementation
+
+The Prophet reference index now groups references per Prophet by canonical `surah:ayah` coordinates. Each coordinate renders one local reader link and each unique external URL once. Repeated source-entry counts and distinct source-record variant counts are disclosed in the page. Raw JSONB records remain unchanged. The build-time route smoke script now guards this grouping and preservation contract.
