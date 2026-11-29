@@ -247,3 +247,11 @@
 5. Keep all 43 articles unverified until a qualified review is actually recorded.
 6. Continue Qur'an transliteration, Hadith edition/rights, Prophet/Seerah editorial review and historical import provenance work.
 7. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 deployment reconciliation — 2026-11-29 21:50 Africa/Lagos
+
+- The SQL-audit commit `cb0262ffa03ad91642cdb73771b237afb746870f` subsequently completed as Vercel deployment `dpl_7yWV8HMm5T5hPv5rEc4WYTbMHw47`. Direct deployment lookup confirms `READY`, target `production`, and exact Git SHA match. Its direct deployment alias list confirms all three official aliases are attached. This supersedes the earlier run-start alias snapshot for `dpl_2ZsfkuUb2wqpLJA6bY4jKvYRQQCL`.
+- Runtime error/fatal logs scoped to the newly READY deployment `dpl_7yWV8HMm5T5hPv5rEc4WYTbMHw47` for the sampled 30-minute window ending approximately 20:50:54 UTC returned no entries. This is a scoped observation only.
+- The latest status-document commit `7ac6b644c7508d3e50e66ade22516eb2b5a7a4c9` triggered deployment `dpl_8t1ULw4osGQHPTuxTDA7uS6vdq2T`, exact SHA matched, state `QUEUED` at the final check. It is not treated as READY and is not claimed to have production aliases. The verified production deployment above remains the confirmed alias target.
+- No manual deployment, promotion, rollback, alias reassignment, quota workaround, or billing change occurred.
