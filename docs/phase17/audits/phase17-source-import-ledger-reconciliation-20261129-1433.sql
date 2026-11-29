@@ -142,3 +142,60 @@ join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public'
   and c.relkind = 'r'
   and left(c.relname, 3) = 'ie_';
+
+
+-- 6. QuranEnc completed batch ranges must partition Surahs 1 through 114 exactly once.
+with batch_ranges as (
+  select id,
+         (source_manifest->'batch'->>'start')::integer as start_surah,
+         (source_manifest->'batch'->>'end')::integer as end_surah
+  from public.ie_source_imports
+  where dataset_key = 'quran-english-saheeh'
+    and status = 'completed'
+),
+expected as (
+  select generate_series(1, 114)::integer as surah_number
+),
+coverage as (
+  select e.surah_number, count(b.id) as batch_matches
+  from expected e
+  left join batch_ranges b
+    on e.surah_number between b.start_surah and b.end_surah
+  group by e.surah_number
+)
+select
+  count(*) as expected_surahs,
+  count(*) filter (where batch_matches = 1) as exactly_one_batch,
+  count(*) filter (where batch_matches = 0) as missing_from_batches,
+  count(*) filter (where batch_matches > 1) as overlapping_batch_ranges,
+  min(surah_number) as first_surah,
+  max(surah_number) as last_surah
+from coverage;
+
+-- 7. Each QuranEnc batch must reconcile to its Surah ayah totals and linked verse rows.
+with batches as (
+  select id,
+         (source_manifest->'batch'->>'start')::integer as start_surah,
+         (source_manifest->'batch'->>'end')::integer as end_surah,
+         records_total,
+         records_imported,
+         records_skipped
+  from public.ie_source_imports
+  where dataset_key = 'quran-english-saheeh'
+    and status = 'completed'
+)
+select
+  b.start_surah,
+  b.end_surah,
+  (b.end_surah - b.start_surah + 1) as expected_surah_count,
+  count(distinct s.surah_number) as linked_surah_rows,
+  sum(s.ayah_count) as surah_ayah_sum,
+  b.records_total,
+  b.records_imported,
+  b.records_skipped,
+  (select count(*) from public.ie_quran_verses v where v.source_import_id = b.id) as linked_verse_rows
+from batches b
+left join public.ie_quran_surahs s
+  on s.source_import_id = b.id
+group by b.id, b.start_surah, b.end_surah, b.records_total, b.records_imported, b.records_skipped
+order by b.start_surah;
