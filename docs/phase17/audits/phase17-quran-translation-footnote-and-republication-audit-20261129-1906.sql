@@ -26,14 +26,14 @@ from public.ie_quran_verses;
 -- 2. Numeric footnote marker/text alignment. Footnotes are stored as text, not arrays.
 select
   count(*) as total_verses,
-  count(*) filter (where translations->'en'->>'text' ~ '\\[[0-9]+\\]') as text_with_numeric_footnote_markers,
+  count(*) filter (where translations->'en'->>'text' ~ E'\\[[0-9]+\\]') as text_with_numeric_footnote_markers,
   count(*) filter (where nullif(btrim(translations->'en'->>'footnotes'),'') is not null) as nonempty_footnote_text,
   count(*) filter (
-    where translations->'en'->>'text' ~ '\\[[0-9]+\\]'
+    where translations->'en'->>'text' ~ E'\\[[0-9]+\\]'
       and nullif(btrim(translations->'en'->>'footnotes'),'') is null
   ) as marker_without_footnote_text,
   count(*) filter (
-    where not (translations->'en'->>'text' ~ '\\[[0-9]+\\]')
+    where not (translations->'en'->>'text' ~ E'\\[[0-9]+\\]')
       and nullif(btrim(translations->'en'->>'footnotes'),'') is not null
   ) as footnote_text_without_marker,
   sum(length(translations->'en'->>'footnotes')) as total_footnote_characters
