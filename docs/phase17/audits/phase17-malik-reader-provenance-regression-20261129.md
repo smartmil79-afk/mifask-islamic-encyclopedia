@@ -60,3 +60,27 @@ Deployment `dpl_C5rsewEXMN5YXgoeSVd3MbSsHgT9` was directly verified READY on com
 ## Change boundary
 
 Only the Hadith reader page, static route-smoke guard, this read-only SQL audit, this evidence report, and the Phase 17 status document are changed. Supabase operations in this run are SELECT-only. No database content or metadata is written. No schema, DDL, RLS, policies, grants, credentials, billing, deployment settings or aliases are changed. The historical Qur'an-import RLS restriction remains untouched.
+
+
+## Post-commit verification
+
+The exact committed SQL blob `0f67233890a6e92a55ccb3be438f023cae9eb516` was fetched back from main and executed against Supabase. Direct aggregate result:
+
+- 1,858 total Malik rows.
+- 1,858 provenance objects and pinned-revision matches.
+- 1,856 mapped section objects and section numbers.
+- Two explicitly unsectioned empty-text placeholders.
+- 29 Arabic gaps and 40 English gaps remain unchanged.
+- All 1,858 original import links remain present.
+
+The separate placeholder-row query returned 958 and 1090 with empty Arabic/English text and their pinned placeholder evidence. The collection/import-manifest query returned both provenance objects present; the historical content/source hashes remain unavailable.
+
+The updated source and regression guard were tested in an isolated Vercel sandbox cloned at commit `22456c5a1f1326cc5189efe27ba69b829f56f73a`:
+
+- `node scripts/route-smoke.mjs`: passed, 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped; required header/footer links and category slugs passed.
+- `npm run lint` (`tsc --noEmit`): passed.
+- `npm run build`: passed with Next.js 15.5.29; optimized compilation succeeded and static generation completed 79/79 pages; exit code 0.
+- Existing non-blocking warning: edge-runtime pages are not statically generated.
+- The repository has no package lockfile; the disposable sandbox used `npm install --no-package-lock --ignore-scripts --no-audit --no-fund`. No lockfile was added to Git.
+
+These are source/static/build checks. Authenticated browser reader/CMS regression remains SSO-blocked and was not bypassed.
