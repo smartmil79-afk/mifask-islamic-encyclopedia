@@ -187,7 +187,7 @@ updated_hadith AS (
   CROSS JOIN shared_provenance AS p
   WHERE h.collection_key = m.collection_key
     AND h.hadith_number = m.hadith_number
-    AND m.section_match_count IN (0, 1)
+    AND (m.section_match_count = 1 OR (m.section_match_count = 0 AND m.hadith_number IN ('958', '1090')))
     AND m.source_import_id = '320df361-c563-4b5f-a438-4ede05a82b4e'::uuid
     AND m.source_refs->>'number' = m.hadith_number
     AND m.source_refs->>'edition' = 'ara-malik/eng-malik'
