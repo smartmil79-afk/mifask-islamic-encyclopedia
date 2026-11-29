@@ -273,7 +273,48 @@ SELECT
   count(*) AS total_records,
   count(*) FILTER (WHERE source_refs ? 'phase17_chapter_source') AS rows_with_pinned_chapter_file,
   count(*) FILTER (WHERE source_refs->>'chapter_id'='0') AS introduction_chapter_rows,
-  count(*) FILTER (WHERE source_refs->>'chapter_id' BETWEEN '1' AND '19') AS numbered_chapter_rows,
+  count(*) FILTER (WHERE NULLIF(source_refs->>'chapter_id','') ~ '^[1-9][0-9]*
+  count(*) FILTER (WHERE source_refs->>'chapter_id' IS NULL) AS remaining_missing_chapter_ids,
+  count(*) FILTER (WHERE source_refs->>'number'=hadith_number) AS source_number_matches,
+  count(*) FILTER (WHERE source_import_id='d221bccf-f44c-49c9-a1ce-d3142fb003b6'::uuid) AS original_manifest_links
+FROM public.ie_hadiths
+WHERE collection_key='riyad';
+
+-- Postflight: source chapter counts and database number ranges.
+SELECT
+  source_refs->>'chapter_id' AS chapter_id,
+  count(*) AS records,
+  min(hadith_number::integer) AS first_database_number,
+  max(hadith_number::integer) AS last_database_number,
+  count(*) FILTER (WHERE source_refs->'phase17_chapter_source'->>'git_blob_sha' IS NULL) AS missing_file_blob_refs
+FROM public.ie_hadiths
+WHERE collection_key='riyad'
+GROUP BY source_refs->>'chapter_id'
+ORDER BY (source_refs->>'chapter_id')::integer;
+
+-- Postflight: text and metadata gap baseline is intentionally unchanged.
+SELECT
+  count(*) AS records,
+  count(*) FILTER (WHERE nullif(btrim(arabic),'') IS NULL) AS arabic_gaps,
+  count(*) FILTER (WHERE nullif(btrim(translations->>'en'),'') IS NULL) AS english_gaps,
+  count(*) FILTER (WHERE nullif(btrim(narrator),'') IS NULL) AS narrator_gaps,
+  count(*) FILTER (WHERE book_number IS NULL) AS book_number_gaps,
+  count(*) FILTER (WHERE chapter_number IS NULL) AS chapter_number_gaps,
+  count(*) FILTER (WHERE nullif(btrim(chapter_title),'') IS NULL) AS chapter_title_gaps,
+  count(*) FILTER (WHERE grading='{}'::jsonb) AS empty_grading_objects
+FROM public.ie_hadiths
+WHERE collection_key='riyad';
+
+-- Postflight: historical hashes remain untouched; rights remain unresolved.
+SELECT
+  id,
+  dataset_key,
+  content_hash,
+  source_manifest->>'source_hash' AS source_hash,
+  source_manifest ? 'phase17_chapter_source_index' AS chapter_index_recorded
+FROM public.ie_source_imports
+WHERE id='d221bccf-f44c-49c9-a1ce-d3142fb003b6'::uuid;
+) AS numbered_chapter_rows,
   count(*) FILTER (WHERE source_refs->>'chapter_id' IS NULL) AS remaining_missing_chapter_ids,
   count(*) FILTER (WHERE source_refs->>'number'=hadith_number) AS source_number_matches,
   count(*) FILTER (WHERE source_import_id='d221bccf-f44c-49c9-a1ce-d3142fb003b6'::uuid) AS original_manifest_links
