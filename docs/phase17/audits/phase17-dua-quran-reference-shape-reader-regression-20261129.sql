@@ -24,7 +24,7 @@ WITH parsed AS (
 SELECT
   count(*) AS dua_records,
   count(*) FILTER (WHERE jsonb_typeof(reference) = 'object') AS object_shaped_references,
-  count(*) FILTER (WHERE surah_number BETWEEN 1 AND 114 AND ayah_number > 0) AS numeric_coordinates,
+  count(*) FILTER (WHERE p.surah_number BETWEEN 1 AND 114 AND p.ayah_number > 0) AS numeric_coordinates,
   count(v.ayah_number) AS canonical_verse_matches,
   count(*) FILTER (WHERE v.ayah_number IS NULL) AS unresolved_coordinates,
   (

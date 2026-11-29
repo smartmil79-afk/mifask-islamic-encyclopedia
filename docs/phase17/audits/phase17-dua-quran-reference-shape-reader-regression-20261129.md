@@ -87,3 +87,8 @@ This run adds a read-only SQL audit, an evidence report, and a build-time static
 4. Establish AlQuran Cloud reciter permissions and inspect CDN cache headers before considering audio caching.
 5. Continue recovery of original import artifacts before adding hashes or historical import links.
 6. Complete authenticated reader/CMS regression only after approved SSO access is available.
+
+
+## SQL execution correction
+
+The first execution of the committed SQL exposed an ambiguous unqualified `surah_number` reference in the aggregate because the parsed CTE was joined to `ie_quran_verses`, which has the same column names. The query failed read-only with PostgreSQL error 42702; no data was changed. The aggregate expression was corrected to qualify the parsed CTE columns as `p.surah_number` and `p.ayah_number`. The corrected SQL was committed in a follow-up commit, fetched back, and executed directly against Supabase. The final aggregate returned 40 object references, 40 numeric coordinates, 40 canonical verse matches, zero unresolved coordinates and zero duplicate reference groups; the exception query returned zero rows.

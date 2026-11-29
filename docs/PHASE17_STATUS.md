@@ -3975,3 +3975,11 @@ Last production verification: 2026-11-28 10:12 Africa/Lagos.
 5. Establish AlQuran Cloud reciter permissions and inspect CDN cache headers before considering audio caching.
 6. Recover original import artifacts before adding hashes or historical source-import links.
 7. Complete authenticated reader/CMS regression only when approved SSO access becomes available.
+
+
+## Phase 17 SQL audit correction — Dua reference aggregate — 2026-11-29 04:12 Africa/Lagos
+
+- The first execution of `phase17-dua-quran-reference-shape-reader-regression-20261129.sql` failed read-only with PostgreSQL error 42702 because `surah_number`/ `ayah_number` were unqualified in an aggregate after joining the parsed CTE to `ie_quran_verses`. No data was changed.
+- Corrected the aggregate to use `p.surah_number` and `p.ayah_number`, committed the corrected SQL and updated evidence note, fetched the exact new blob back from GitHub, and re-executed it against Supabase.
+- Corrected execution result: 40 Dua records; object references 40/40; numeric coordinates 40/40; canonical verse matches 40/40; unresolved coordinates 0; duplicate reference groups 0. The row-level exception query returned zero rows.
+- This is a query-only correction. No schema, data, RLS, policies or grants changed.
