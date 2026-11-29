@@ -118,3 +118,19 @@ JOIN public.ie_source_imports AS i ON i.id = c.source_import_id
 JOIN public.ie_hadiths AS h ON h.collection_key = c.collection_key
 WHERE c.collection_key = 'malik'
 GROUP BY c.collection_key, c.metadata, i.source_manifest;
+
+
+WITH sections AS (
+  SELECT DISTINCT
+    (source_refs->'phase17_source_provenance'->'section'->>'number')::integer AS section_number,
+    (source_refs->'phase17_source_provenance'->'section'->>'first_hadith_number')::integer AS first_no,
+    (source_refs->'phase17_source_provenance'->'section'->>'last_hadith_number')::integer AS last_no
+  FROM public.ie_hadiths
+  WHERE collection_key = 'malik'
+    AND jsonb_typeof(source_refs->'phase17_source_provenance'->'section') = 'object'
+)
+SELECT count(*) AS overlapping_section_pairs
+FROM sections AS a
+JOIN sections AS b
+  ON a.section_number < b.section_number
+ AND int4range(a.first_no, a.last_no, '[]') && int4range(b.first_no, b.last_no, '[]');
