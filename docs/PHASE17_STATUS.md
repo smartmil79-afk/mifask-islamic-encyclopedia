@@ -84,3 +84,12 @@
 5. Recover original import artifacts before adding historical hashes.
 6. Continue Qur'an transliteration licensing, Prophet/Seerah/Companion editorial review, and CMS revision-history recovery.
 7. Complete authenticated reader/CMS regression only when approved SSO access becomes available.
+
+
+## Phase 17 post-commit production verification — 2026-11-29 16:41 Africa/Lagos
+
+- The Hadith metadata audit status commit `9d5726403919c6a4eb6393ecefcb0a2d10f66832` triggered Git deployment `dpl_8yBwxqyYV1SbvjUYBmr4PxaqDjme`, target `production`. Exact-SHA deployment lookup first returned `QUEUED` and subsequently `BUILDING`; it is not READY and has no verified production aliases. No manual deployment or quota workaround was attempted.
+- The current live production deployment remains `dpl_HURthdXydLVE9qc73ZaYCmKRZhDH`, state `READY`, target `production`, exact Git SHA `962f0b981f8c93aae2328b6682d511bc54fc69b7`.
+- Unfiltered project alias inventory independently confirms all three official aliases resolve to `dpl_HURthdXydLVE9qc73ZaYCmKRZhDH`: main application, team alias and main-branch alias.
+- Runtime error aggregation (24h) returned no clusters. Production error/fatal runtime logs (30m sample: 2026-11-29T15:11:22Z–15:41:22Z) returned no entries. These are scoped observations.
+- No alias assignment, promotion, deployment-setting change, billing change or quota bypass was performed.
