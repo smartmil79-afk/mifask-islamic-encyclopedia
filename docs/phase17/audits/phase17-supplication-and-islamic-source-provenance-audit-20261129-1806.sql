@@ -21,9 +21,12 @@ select count(*) as imported_dua_rows,
        count(*) filter (where i.dataset_key='quranic-duas-english-saheeh-v1') as expected_dataset_key,
        count(*) filter (where i.import_version='1.1.2') as expected_import_version,
        count(*) filter (where i.status='completed' and i.records_imported=34 and i.records_skipped=0) as completed_manifest_matches,
-       count(*) filter (where nullif(btrim(d.translations->>'en'),'') is not null) as english_text_present,
-       count(*) filter (where nullif(btrim(d.transliteration),'') is not null) as transliteration_present,
-       count(*) filter (where nullif(btrim(d.metadata->>'source_url'),'') is not null) as row_source_url_present
+       count(*) filter (where nullif(btrim(d.translations->'en'->>'text'),'') is not null) as nested_english_text_present,
+       count(*) filter (where nullif(btrim(d.translations->'en'->>'edition'),'') is not null) as edition_present,
+       count(*) filter (where nullif(btrim(d.translations->'en'->>'version'),'') is not null) as version_present,
+       count(*) filter (where nullif(btrim(d.translations->'en'->>'publisher'),'') is not null) as publisher_present,
+       count(*) filter (where nullif(btrim(d.translations->'en'->>'source_url'),'') is not null) as translation_source_url_present,
+       count(*) filter (where nullif(btrim(d.transliteration),'') is not null) as transliteration_present
 from public.ie_duas d
 join public.ie_source_imports i on i.id=d.source_import_id;
 
