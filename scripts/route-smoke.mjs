@@ -462,7 +462,7 @@ if (!fs.existsSync(hadithProvenanceReaderFile)) {
   const requiredHadithSourceMarkers = [
     ['object-shaped Riyad source provenance', 'phase17_chapter_source'],
     ['pinned upstream commit', '70b83d6d21995bb32f8d7271cd75501be5a922a'],
-    ['restricted chapter JSON filename validation', 'allowedFile=/^(?:introduction|[1-9]|1[0-9])\\.json$/'],
+    ['restricted chapter JSON filename validation', 'allowedFile=/^(?:introduction|[1-9]|1[0-9])[.]json$/'],
     ['exact pinned raw-source URL validation', 'raw.githubusercontent.com/AhmedBaset/hadith-json/'],
     ['database number range validation', 'recordNumber<p.db_hadith_number_first||recordNumber>p.db_hadith_number_last'],
     ['upstream chapter provenance disclosure', 'Upstream chapter file (source provenance; not a local book-number claim):'],
