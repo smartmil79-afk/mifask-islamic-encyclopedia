@@ -963,3 +963,14 @@
 4. Continue Companion, Prophet and Seerah editorial review without promoting drafts.
 5. Continue Hadith rights/edition work and direct Tanzil transliteration-specific licence clarification.
 6. Recover original source artifacts before creating historical hashes or revisions.
+
+
+## Phase 17 post-commit production verification — 2026-11-30 19:08 Africa/Lagos
+
+- **CMS code deployment:** Git commit `081d9af89575ba3b1b18cd07e91366483dfb9592` deployed as `dpl_51S5cFFMt1eo43wUqLcUR3LamubA`. Direct Vercel lookup confirms `READY`, target `production`, exact Git SHA match and `aliasError=null`.
+- **Build evidence:** Vercel build events show the route/navigation smoke script passed, including all 11 editorial-reference gate cases; Next.js 15.5.29 compiled successfully; the production build completed static generation for 79/79 pages and deployment reached READY. No failed smoke or TypeScript/build error was reported.
+- **Aliases:** the READY code deployment's independent alias inventory lists all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app` and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. No manual alias action was used.
+- **Latest documentation commit:** status commit `4fa03a9591d0d26b7919d193a02358ba5f9180e0` triggered `dpl_3PL149888tdVqUZPH23TwcKHA29t`, currently `BUILDING` by direct lookup. It has not been treated as READY or assigned production aliases. The verified code deployment above remains the alias-owning deployment in the evidence inventory.
+- **Runtime monitoring:** 24-hour runtime error aggregation returned no clusters; sampled production error/fatal logs for 30 minutes returned no entries. These are scoped observations only.
+- **No manual deployment, promotion, alias reassignment, quota workaround or billing change.**
+
