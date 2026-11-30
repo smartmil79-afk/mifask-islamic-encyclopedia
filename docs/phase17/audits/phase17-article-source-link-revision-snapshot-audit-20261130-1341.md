@@ -57,3 +57,10 @@ The eight statements in the companion SQL file were executed individually as rea
 The first Git-integrated build for commit `bfc7c9756f7361b5aad9b5e4c7424c10b10522b0` failed during `prebuild`. Vercel build event `dpl_3PvxdRr3JrEPcTAQDk3LH29BMGQH` reports a route-smoke JavaScript syntax error: a misplaced parenthesis in the helper-boundary `indexOf` call caused the second argument to be parsed as a duplicate `const` declarator (`sourceSnapshotStart`). The route-smoke script did not execute; no Next.js compile occurred.
 
 The follow-up changes only the route-smoke boundary call to pass `sourceSnapshotStart` as the second argument to `indexOf`. The corrected file is committed separately and will be verified by its own Git-integrated deployment. The failed deployment was not promoted; production aliases remain on the previously verified READY deployment.
+
+
+## Successful Git-integrated deployment — 2026-11-30 13:43 Africa/Lagos
+
+Corrected commit `d0a7520490621da9dd9c025d10b7be107f086397` deployed as `dpl_8q8bgiLz9Ab4pnz1mKXxr1VNFh14`, directly verified READY, target production, no alias error. The deployment-specific alias inventory lists all three official aliases; independent main-alias lookup resolves to this deployment.
+
+Build evidence: route smoke passed (73 internal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped); Next.js compiled in 5.0 seconds; type validation completed; 79/79 static pages generated; build completed in 37 seconds; Vercel reported deployment completed. Runtime error aggregation (24h) had no clusters and sampled production error/fatal logs (30m) had no entries. These are scoped observations. Authenticated CMS behavior remains SSO-blocked and has not been manually tested.

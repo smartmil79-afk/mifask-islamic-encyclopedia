@@ -747,3 +747,14 @@
 - Corrected the call to pass `sourceSnapshotStart` as the second argument to `adminSource.indexOf`. The corrected route-smoke file is committed in the follow-up. The prior READY production deployment and its official aliases were not changed or manually promoted.
 - No Supabase writes, RLS changes, source/article/revision mutations, credentials, billing changes, or alias actions occurred.
 - The next Git-integrated deployment must pass the route smoke and Next.js build before the source-aware CMS change can be considered production-ready.
+
+
+## Phase 17 deployment verification — source-aware CMS revision snapshots — 2026-11-30 13:43 Africa/Lagos
+
+- **Corrected source-aware CMS commit:** `bfc7c9756f7361b5aad9b5e4c7424c10b10522b0` initially failed during route-smoke parsing. Follow-up commit `d0a7520490621da9dd9c025d10b7be107f086397` corrected the helper-boundary `indexOf` call. The failed deployment was not promoted.
+- **Successful Git-integrated deployment:** `dpl_8q8bgiLz9Ab4pnz1mKXxr1VNFh14` is directly verified `READY`, target `production`, exact Git SHA `d0a7520490621da9dd9c025d10b7be107f086397`, and `aliasError=null`.
+- **Build evidence:** route/navigation smoke passed 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, and required header/footer/category checks. Next.js compiled successfully in 5.0 seconds; type validation completed before page-data collection; static page generation completed 79/79; build output completed in 37 seconds; Vercel reported deployment completed.
+- **Alias verification:** deployment-specific alias inventory lists all three official aliases: main application, team alias and main-branch alias. Independent lookup of the main application alias resolves to this exact READY deployment. No manual promotion or alias reassignment was performed.
+- **Production monitoring:** runtime error aggregation (24h) returned no clusters; production error/fatal logs (sampled 30m) returned no entries. These are scoped observations, not proof of zero defects.
+- **Runtime limitation:** authenticated article edit and workflow transitions were not exercised in a signed-in CMS session because approved SSO access remains unavailable. The static build and route smoke do not replace authenticated regression.
+- **Database boundary:** the eight read-only Supabase statements passed; database writes=0. All 35 existing revision snapshots remain unchanged; source/article rows, DDL, grants, policies and RLS remain unchanged. Historical Qur'an-import RLS restriction remains untouched.
