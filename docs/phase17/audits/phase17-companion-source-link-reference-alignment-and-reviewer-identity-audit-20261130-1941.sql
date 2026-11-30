@@ -84,3 +84,17 @@ select count(*)::int total_ie_tables,
  count(*) filter(where not c.relrowsecurity)::int rls_disabled
 from pg_class c join pg_namespace n on n.oid=c.relnamespace
 where n.nspname='public' and c.relkind in ('r','p') and left(c.relname,3)='ie_';
+
+
+-- Statement 11: exact policy inventory for reviewer-role records
+select policyname,cmd,roles,qual,with_check
+from pg_policies
+where schemaname='public' and tablename='ie_admins'
+order by policyname,cmd;
+
+-- Statement 12: table grants (interpret together with RLS policies; grants alone do not bypass RLS)
+select grantee,privilege_type,is_grantable
+from information_schema.role_table_grants
+where table_schema='public' and table_name='ie_admins'
+and grantee in ('anon','authenticated','service_role')
+order by grantee,privilege_type;

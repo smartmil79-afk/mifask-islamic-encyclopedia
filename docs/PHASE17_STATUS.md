@@ -1027,3 +1027,17 @@
 - Annotated the local mutable CMS update payload as `any` so the post-fetch authorization branch can safely assign the checked authenticated reviewer values. The runtime authorization checks remain in place; no database schema change.
 - Failed deployment `dpl_GouqGBWjo2Ls4SFWYtZzFRfF26Q8` was not promoted. Production aliases remain on the prior verified READY deployment until the next exact-SHA deployment independently reaches READY.
 - No Supabase writes, policy changes, role provisioning, or content updates.
+
+
+## Phase 17 final build and production verification — reviewer identity hardening — 2026-11-30 19:47 Africa/Lagos
+
+- **Final code commit:** `dbc6f0fa88648564c55de06a747d8040c148b2ff`; Vercel combined status=success.
+- **Build corrections:** three failed Git-integrated attempts were not promoted. Vercel build logs identified (1) duplicate route-smoke variable declaration, (2) bootstrap `ie_admins` refresh query missing `display_name`, and (3) mutable payload fields inferred as literal null. Each was corrected in a subsequent commit. No failed deployment received the main production alias.
+- **Final READY deployment:** `dpl_9ZZyHdCYRZfVyjDHNfBMt5Tmq2Bt`, exact Git SHA `dbc6f0fa88648564c55de06a747d8040c148b2ff`, production target, `aliasError=null`.
+- **Build evidence:** route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, 0 dynamic hrefs skipped); Next.js compilation passed in 4.3s; TypeScript validation completed; static pages generated=79/79; Vercel reported build completed in 29s.
+- **Alias verification:** direct lookups of `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app` all independently resolve to `dpl_9ZZyHdCYRZfVyjDHNfBMt5Tmq2Bt` with state READY and the exact SHA above.
+- **Production health:** 24-hour runtime error aggregation returned no clusters; sampled 30-minute error/fatal logs for the new deployment returned no entries. These are scoped checks only.
+- **RLS/role escalation:** the final SQL audit now includes direct `pg_policies` and table-grant checks. `ie_admins` has one authenticated SELECT policy scoped to `auth.uid()`; no authenticated INSERT/UPDATE/DELETE policy exists. Table-level grants do not bypass RLS. No role or policy was changed.
+- **Read-only SQL evidence:** the exact committed SQL audit now contains 12 SELECT statements. It is fetched back from GitHub and each statement is executed individually against Supabase. Expected direct results: Companion articles=25; textual refs=70; structured source links=41; distinct sources=36; count differences=19 articles/29 aggregate; source gaps=0; generic landing pages=2; pending/review links=36; revisions=35 with source-aware snapshots=0; active admins=1 and reviewers=0; articles=43 with verified=0, unverified=43, verified_by=0, verified_at=0, published/unverified=2; IE RLS=20/20; ie_admins SELECT-only RLS policy.
+- **No changes to Supabase data:** writes=0; no content/source/revision/import records changed. No DDL, RLS, policy, grant, auth, function, index, credential, billing, SSO-bypass, manual promotion, or alias reassignment.
+- **Outstanding:** no reviewer account currently exists, so new review/verification remains deliberately blocked until a qualified reviewer is provisioned through the authorized process. Authenticated tests remain SSO-blocked.

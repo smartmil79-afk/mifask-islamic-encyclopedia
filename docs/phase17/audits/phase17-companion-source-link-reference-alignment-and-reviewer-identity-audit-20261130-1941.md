@@ -67,3 +67,33 @@ The SQL file was fetched back from GitHub and each statement was executed indivi
 3. Reconcile textual references and structured links only where original citation evidence establishes a mapping; do not infer missing links from counts.
 4. Replace the two generic landing-page references only after precise report/verse/edition locators are verified.
 5. Continue Qur'an transliteration licensing, Hadith rights/metadata, Prophet, Seerah, and Companion editorial work.
+
+
+## Reviewer-role RLS and grants detail
+
+Two additional read-only statements were added to the committed SQL audit and re-executed:
+
+- `pg_policies` returns exactly one policy on `public.ie_admins`: SELECT for authenticated users with `user_id = auth.uid()`. No INSERT, UPDATE, or DELETE policy is defined.
+- `information_schema.role_table_grants` shows table-level grants for anon/authenticated/service_role, including DML privileges for authenticated. Those grants do not bypass RLS; with RLS enabled and no matching authenticated write policy, a client cannot insert/update/delete its reviewer role row. The service_role is privileged and bypasses RLS by design; it was not used.
+- No policy, grant, role, or table change was made.
+
+## Build and production deployment verification
+
+Three early Git-integrated attempts failed, each diagnosed from Vercel build logs and not promoted:
+1. `dpl_HYeNxqxKSsZgoT4bYy4no36CsCth`: duplicate `adminPageFile` declaration in route-smoke.
+2. `dpl_EcvgxdYoGLM3NWqi9wAjsH9sFEb5`: bootstrap refresh query omitted `display_name`, causing a TypeScript row-shape mismatch.
+3. `dpl_GouqGBWjo2Ls4SFWYtZzFRfF26Q8`: mutable payload fields inferred as literal null; fixed with an explicit local payload annotation.
+
+The corrected commit `dbc6f0fa88648564c55de06a747d8040c148b2ff` deployed as `dpl_9ZZyHdCYRZfVyjDHNfBMt5Tmq2Bt` and reached **READY** with `aliasError=null`.
+
+Build evidence:
+- Route/navigation smoke passed: 73 internal literal links, 28 unique targets, 26 route templates, 0 dynamic hrefs skipped.
+- Next.js compilation passed in 4.3 seconds.
+- Type validation completed successfully.
+- Static generation completed: 79/79 pages.
+- Vercel reported `Build Completed in /vercel/output [29s]`.
+- Vercel combined commit status: success.
+- All three official aliases independently resolve to the exact READY deployment: main, team, and main-branch alias.
+- Runtime error aggregation for 24 hours: no clusters. Sampled production error/fatal logs for the new deployment over 30 minutes: no entries. These are scoped observations, not proof of zero defects.
+
+The deployment was created through the existing Git integration. No manual promotion, alias reassignment, quota bypass, or billing change occurred.
