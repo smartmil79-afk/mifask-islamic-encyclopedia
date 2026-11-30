@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { usableReferenceCount } from '../lib/editorial-reference-gate.mjs';
 
 const root = process.cwd();
 const appDir = path.join(root, 'app');
@@ -511,6 +512,24 @@ if (fs.existsSync(quranTransliterationReaderFile)) {
   for (const [feature, marker] of requiredTransliterationMarkers) if (!quranTransliterationReaderSource.includes(marker)) problems.push({ file: 'quran-transliteration-smoke', href: feature, pathname: 'required runtime validation or attribution marker missing' });
 } else {
   problems.push({ file: 'quran-transliteration-smoke', href: 'Qur’an reader', pathname: 'missing reader component' });
+}
+
+const editorialReferenceGateCases = [
+  { label: 'Qur’an chapter and ayah locator', refs: ['Qur’an 9:40'], expected: 1 },
+  { label: 'numbered Hadith collection locator', refs: ['Riyad as-Salihin 1468'], expected: 1 },
+  { label: 'bibliographic volume and page locator', refs: ["Ibn Sa’d, al-Tabaqat, II, 336, 346"], expected: 1 },
+  { label: 'specific encyclopedia article URL', refs: ['Mustafa Fayda, “Aishe,” TDV, https://islamansiklopedisi.org.tr/aise'], expected: 1 },
+  { label: 'generic collection title', refs: ['Sahih al-Bukhari — reports on Uthman'], expected: 0 },
+  { label: 'generic collection landing URL', refs: ['Sahih al-Bukhari https://sunnah.com/bukhari'], expected: 0 },
+  { label: 'generic Qur’an landing URL', refs: ['The Qur’an https://quran.com'], expected: 0 },
+  { label: 'no-direct-verse placeholder', refs: ['Qur’an: no direct verse naming Ammar identified; avoid inferred verse link.'], expected: 0 },
+  { label: 'pending source-audit placeholder', refs: ['Hadith links: exact report-level selection pending source audit.'], expected: 0 },
+  { label: 'review-tagged locator', refs: ['Riyad as-Salihin 1468 — source pointer; review'], expected: 0 },
+  { label: 'duplicate exact citation', refs: ['Qur’an 9:40', 'Qur’an 9:40'], expected: 1 },
+];
+for (const testCase of editorialReferenceGateCases) {
+  const actual = usableReferenceCount(testCase.refs);
+  if (actual !== testCase.expected) problems.push({ file: 'editorial-reference-gate-smoke', href: testCase.label, pathname: 'expected ' + testCase.expected + ' usable references, received ' + actual });
 }
 
 if (problems.length) {
