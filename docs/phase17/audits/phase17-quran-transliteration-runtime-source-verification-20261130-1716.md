@@ -49,3 +49,8 @@ The committed SQL has eight read-only SELECT statements covering schema, canonic
 3. Test the reader only through approved SSO.
 4. Do not populate database transliteration or create an import manifest until separate rights review and import approval.
 5. Continue Hadith, Prophet, Seerah and Companion editorial verification.
+
+
+### SQL RLS relation-filter correction
+
+The final RLS query filters `pg_class.relkind` to ordinary/partitioned tables (`r`,`p`) so index and constraint relations whose names also begin with `ie_` are excluded. The corrected direct Supabase query returned exactly 20 public `ie_*` tables, all with RLS enabled. No policy or table setting was changed.

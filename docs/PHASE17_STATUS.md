@@ -875,3 +875,10 @@
 3. Seek direct clarification of transliteration-specific terms from Tanzil; keep the upstream attribution caveat visible.
 4. Do not populate database transliteration or create an import manifest until a separate rights review and import decision are documented.
 5. Continue Hadith edition/licensing and Prophet, Seerah and Companion editorial verification.
+
+
+### 17:19 follow-up — SQL relation filter precision
+
+- The initial execution of audit statement 8 used a `pg_class` name-prefix filter that also returned indexes and constraints. This did not alter the database or weaken security, but it was broader than the intended table-only inventory.
+- Tightened the committed statement to `c.relkind in ('r','p')` so only ordinary/partitioned tables are included. Re-ran the corrected query directly against Supabase: exactly 20 public `ie_*` tables returned; all 20 report `rls_enabled=true`.
+- This correction changes only the read-only audit SQL and evidence documentation. No DDL, RLS, grants, policies or data writes occurred.
