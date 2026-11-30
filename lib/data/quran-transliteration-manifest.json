@@ -16,7 +16,7 @@
   "attributionBlobSha": "cff4b33253ad320f06e59a079273bb7b907d5dc7",
   "sourceUrl": "https://tanzil.net/",
   "licenseClaim": "CC-BY-3.0",
-  "licenseEvidenceStatus": "Pinned UmmahLibrary data attribution identifies this as verbatim Tanzil CC-BY-3.0; direct Tanzil transliteration-specific confirmation not independently obtained.",
+  "licenseEvidenceStatus": "Pinned UmmahLibrary data attribution identifies ara-quran-la as verbatim Tanzil transliteration under CC-BY-3.0. Its applied notice differs by year range from Tanzil's current general Text License page; direct transliteration-specific confirmation has not been obtained.",
   "requiredNotice": "Tanzil Quran Text. Copyright (C) 2007–2024 Tanzil Project. License: Creative Commons Attribution 3.0. Check updates at https://tanzil.net/updates/",
   "sourceUrls": {
     "editionCatalogue": "https://github.com/fawazahmed0/quran-api/blob/1/editions.json",
@@ -595,5 +595,7 @@
       "ayahCount": 6,
       "blobSha": "d310d3dbb45c9b2be4473274f6a5efb5ed8e8129"
     }
-  ]
+  ],
+  "officialTanzilTextLicenseNotice": "Tanzil Quran Text. Copyright (C) 2007–2021 Tanzil Project. License: Creative Commons Attribution 3.0.",
+  "noticeDiscrepancyStatus": "Pinned UmmahLibrary attribution applies its 2007–2024 Arabic-text notice to ara-quran-la; the live Tanzil general Text License page displays 2007–2021. The page does not explicitly identify this transliteration edition. Direct transliteration-specific clarification remains pending."
 }

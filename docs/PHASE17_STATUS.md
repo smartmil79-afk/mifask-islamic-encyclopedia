@@ -891,3 +891,11 @@
 - **Alias verification:** the latest READY deployment inventory lists all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Direct hostname lookups for the main and team aliases both resolve to `dpl_GREbnPJwR7irL8Y2GGPe7acjZKT8`; the deployment alias inventory also includes the main-branch alias.
 - **Runtime monitoring after deployment:** 24-hour runtime error aggregation returned no clusters. The sampled production error/fatal log query for the last 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
 - **Browser limitation:** no authenticated browser session was used. The transliteration reader's external fetch/hash validation is build-verified and source-manifest-verified, but a live in-browser transliteration display still requires an approved test session; SSO was not bypassed.
+
+
+### 17:23 follow-up — Tanzil copyright-notice discrepancy
+
+- Re-read the pinned UmmahLibrary attribution file at commit `2e0250d136553d0363fc00b6ef247c3cfa7e2f1a`, blob `cff4b33253ad320f06e59a079273bb7b907d5dc7`. Its transliteration section explicitly says `ara-quran-la` uses the same notice as its Arabic-text entry; that notice states Copyright (C) 2007–2024 Tanzil Project, CC-BY 3.0.
+- Opened Tanzil's current general [Text License](https://tanzil.net/docs/Text_License) page. It displays Copyright (C) 2007–2021 Tanzil Project for Tanzil Quran text. The page does not explicitly identify the `ara-quran-la` transliteration edition.
+- This is a source-attribution notice discrepancy, not a resolved legal interpretation. Updated the manifest and reader disclosure to preserve both statements and keep direct transliteration-specific clarification pending. No text, licence claim, source file, or database row was changed. The runtime reader still displays the source verbatim with attribution and no local storage/import.
+- The official page's general text-license terms state verbatim copies only, no changes, clear Tanzil attribution, a link to Tanzil, and preservation of the notice. See the official page for the full terms. <https://tanzil.net/docs/Text_License>

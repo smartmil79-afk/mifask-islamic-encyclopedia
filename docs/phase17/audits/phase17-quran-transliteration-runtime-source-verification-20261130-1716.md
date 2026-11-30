@@ -40,7 +40,7 @@ The committed SQL has eight read-only SELECT statements covering schema, canonic
 - [quran-api transliteration files](https://github.com/fawazahmed0/quran-api/tree/1/editions/ara-quran-la)
 - [Pinned UmmahLibrary attribution](https://github.com/UmmahLibrary/ummah-library/blob/2e0250d136553d0363fc00b6ef247c3cfa7e2f1a/packages/data/ATTRIBUTION.md)
 - [Tanzil](https://tanzil.net/)
-- [Tanzil text licence](https://tanzil.net/docs/Text_License)
+- [Tanzil text licence](https://tanzil.net/docs/Text_License) — currently displays the 2007–2021 general Quran-text notice
 
 ## Next
 
