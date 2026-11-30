@@ -111,3 +111,33 @@ join pg_namespace n on n.oid=c.relnamespace
 where n.nspname='public'
   and c.relkind='r'
   and c.relname like 'ie_%';
+
+
+-- 10. Validate every Riyad chapter source against the pinned repository, commit, path, URL, blob, and selected record range.
+select count(*) as records,
+       count(*) filter (where jsonb_typeof(source_refs->'phase17_chapter_source')='object') as provenance_objects,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'repository'='AhmedBaset/hadith-json') as expected_repository,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'commit_sha'='70b83d6d21995bb32f8d7271cd75501be5a922a') as pinned_commit,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'file_path' ~ '^db/by_chapter/other_books/riyad_assalihin/(introduction|[1-9]|1[0-9])[.]json$') as allowlisted_paths,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'file_path' = 'db/by_chapter/other_books/riyad_assalihin/' || case when (source_refs->'phase17_chapter_source'->>'chapter_id')::integer=0 then 'introduction.json' else (source_refs->'phase17_chapter_source'->>'chapter_id') || '.json' end) as chapter_path_matches_id,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'file_url' = 'https://raw.githubusercontent.com/AhmedBaset/hadith-json/70b83d6d21995bb32f8d7271cd75501be5a922a/' || (source_refs->'phase17_chapter_source'->>'file_path')) as exact_pinned_urls,
+       count(*) filter (where source_refs->'phase17_chapter_source'->>'git_blob_sha' ~ '^[0-9a-f]{40}$') as valid_blob_shas,
+       count(*) filter (where hadith_number::integer between (source_refs->'phase17_chapter_source'->>'db_hadith_number_first')::integer and (source_refs->'phase17_chapter_source'->>'db_hadith_number_last')::integer) as selected_record_ranges
+from public.ie_hadiths
+where collection_key='riyad';
+
+-- 11. Compare each Riyad chapter's live row count with the declared pinned source-file record count and Hadith range.
+select (source_refs->'phase17_chapter_source'->>'chapter_id')::integer as chapter_id,
+       count(*) as database_records,
+       max((source_refs->'phase17_chapter_source'->>'record_count')::integer) as declared_file_records,
+       min((source_refs->'phase17_chapter_source'->>'db_hadith_number_first')::integer) as db_first,
+       max((source_refs->'phase17_chapter_source'->>'db_hadith_number_last')::integer) as db_last,
+       count(*) filter (
+         where hadith_number::integer between
+           (source_refs->'phase17_chapter_source'->>'db_hadith_number_first')::integer
+           and (source_refs->'phase17_chapter_source'->>'db_hadith_number_last')::integer
+       ) as records_inside_declared_range
+from public.ie_hadiths
+where collection_key='riyad'
+group by 1
+order by 1;
