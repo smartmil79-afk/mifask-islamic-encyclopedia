@@ -808,3 +808,26 @@
 4. Keep Hadith rights unresolved until text/translation permissions and edition attribution are established.
 5. Continue licensed-source investigation for Malik text/narrator/book/chapter gaps and Riyad narrator/book-number metadata.
 6. Continue Qur'an transliteration rights and Prophet/Seerah/Companion editorial review.
+
+
+## Phase 17 deployment follow-up — Riyad chapter provenance reader build and correction — 2026-11-30 15:16 Africa/Lagos
+
+- **Schema-backed reader data check:** inspected the current Riyad `phase17_chapter_source` JSON object for all 1,896 records. Repository, pinned commit, allowlisted file path, path/chapter-ID agreement, exact pinned raw URL, 40-character Git blob SHA, and selected-record database range all matched on 1,896/1,896.
+- **Chapter reconciliation:** all 20 Riyad chapter groups match their declared source-file record counts and database Hadith-number ranges. Introduction: 679 rows, database numbers 1218–1896. Chapters 1–19 reconcile exactly to their declared counts and ranges.
+- **Audit artifact extended:** the Hadith source_refs SQL audit now has 11 read-only statements, including two explicit reader-path validation queries. The exact file was fetched back from GitHub and all 11 statements were executed individually; 11/11 succeeded. Matching evidence report updated.
+- **Build failure 1:** deployment `dpl_J4X21AJMnu4Shvkf5kMTvLqbSH7w` on commit `8bb9ab227832cfc971d16ecd756055347050a79c` failed in `prebuild` because the new smoke block redeclared the existing `hadithReaderFile` constant. Renamed the new block variables to `hadithProvenanceReaderFile` and `hadithProvenanceReaderSource`.
+- **Build failure 2:** deployment `dpl_2L179j5W5CkajZvVJjR3kMKVNbTR` on commit `15c9bf471ab168d9f1cb2df03e0c90b244dcd67e` failed because the route-smoke filename-regex marker did not match the reader regex. Simplified the reader allowlist to use `[.]json` and aligned the smoke marker. Both failed deployments were left unpromoted.
+- **Corrected production code commit:** `2763b7592b4b14d258742df374e1179a6f001db0`. It contains the Riyad source chapter provenance UI, exact pinned-file validation, redistribution-rights disclosure, and matching route smoke.
+- **Successful deployment:** `dpl_FyL3DsUKcQnc76QpQ83yvyzb8HqF` is directly verified READY, target production, exact SHA `2763b7592b4b14d258742df374e1179a6f001db0`, `aliasError=null`. Build logs show route/navigation smoke passed (73 links, 28 unique targets, 26 route templates, 0 dynamic links skipped), Next.js compiled successfully, type validation completed, and static page generation reached 79/79. Build completed in 33 seconds.
+- **Alias verification:** deployment alias inventory lists all three official aliases; independent lookup of `mifask-islamic-encyclopedia-liha.vercel.app` resolves to this exact READY deployment. No manual promotion or alias reassignment.
+- **Runtime health:** 24-hour runtime error aggregation returned no clusters; sampled production error/fatal logs over 30 minutes returned no entries. These are scoped observations.
+- **Data and rights boundary:** no Hadith text, narrator, grading, source metadata, import manifest, hash, book row, collection row, article, or revision was changed. No database writes, DDL, RLS/policy/grant changes, credentials, billing, or SSO bypass. The Riyad repository's redistribution rights remain unresolved, and the reader's link is provenance only. The existing main-alias shareable-link protection-bypass metadata was not used or changed. Historical Qur'an-import RLS restriction remains untouched.
+- **Authenticated limitation:** the new Riyad provenance UI has passed static smoke and production build, but signed-in reader testing remains SSO-blocked. Do not treat build success as authenticated runtime verification.
+
+### Next priorities after 15:16 Riyad reader deployment
+
+1. Exercise the Riyad reader through approved authenticated SSO and verify the introduction and chapters 1–19 links in a real session.
+2. Obtain redistribution-rights and edition attribution clarification for the pinned Riyad dataset before any further content import or republication.
+3. Investigate Malik's missing Arabic/English text and narrator/book/chapter metadata only from licensed, edition-matched sources.
+4. Continue Qur'an transliteration licensing and Prophet/Seerah/Companion editorial verification.
+5. Preserve all existing Hadith source-import records and NULL content hashes; do not fabricate historical hashes.
