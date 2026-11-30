@@ -146,3 +146,12 @@ SELECT i.dataset_key, i.records_total, i.records_imported, i.records_skipped,
 FROM public.ie_source_imports i
 WHERE i.dataset_key IN ('malik','riyad')
 ORDER BY i.dataset_key;
+
+-- Statement 7
+SELECT collection_key, count(*) AS records,
+       count(*) FILTER (WHERE arabic IS NULL OR btrim(arabic) = '') AS arabic_text_gaps,
+       count(*) FILTER (WHERE jsonb_typeof(translations) <> 'object' OR jsonb_typeof(translations->'en') <> 'string' OR translations->>'en' IS NULL OR btrim(translations->>'en') = '') AS english_text_or_shape_gaps,
+       count(*) FILTER (WHERE translations->>'en' = '' AND (arabic IS NULL OR btrim(arabic) = '')) AS both_texts_empty
+FROM public.ie_hadiths
+GROUP BY collection_key
+ORDER BY collection_key;;
