@@ -100,7 +100,7 @@ html[data-theme="dark"] .dictionary-search input{background:var(--surface)}
 
 /* Qur'an translations and personal verse bookmarks */
 .quran-controls label{display:grid;gap:6px;font-size:11px;font-weight:700;max-width:560px;width:100%}.quran-controls select{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px;border-radius:9px;font:inherit}
-.ayah-bookmark{border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--green2);padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}.ayah-translation{font-size:14px;line-height:1.9;margin:14px 0 0;color:var(--text);max-width:900px}.quran-ayah-list .quran-ayah{padding:23px 0}.quran-controls{flex-wrap:wrap}
+.ayah-bookmark{border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--green2);padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}.ayah-translation{font-size:14px;line-height:1.9;margin:14px 0 0;color:var(--text);max-width:900px}.ayah-transliteration{font-size:13px;line-height:1.8;margin:10px 0 0;color:var(--muted);max-width:900px}.quran-transliteration-attribution{font-size:10px;line-height:1.7;color:var(--muted);margin:12px 0 0;max-width:900px}.quran-transliteration-attribution a{color:var(--green2);font-weight:700}.quran-ayah-list .quran-ayah{padding:23px 0}.quran-controls{flex-wrap:wrap}
 html[data-theme="dark"] .quran-controls select{background:var(--surface)}
 
 /* Phase 8: Advanced Islamic Search */

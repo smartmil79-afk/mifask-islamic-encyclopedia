@@ -854,3 +854,24 @@
 3. Verify QuranEnc's current version and terms before any translation update; do not alter the existing Saheeh text.
 4. Keep source-aware CMS snapshot testing blocked until approved authenticated SSO access is available.
 5. Continue Prophet, Seerah, Companion and Hadith rights/metadata audits without unlicensed imports or invented lineage.
+
+
+## Phase 17 execution — 114-Surah Tanzil transliteration reconciliation and runtime reader integration — 2026-11-30 17:16 Africa/Lagos
+
+- **GitHub baseline:** inspected main at `eb5720c41ba539443d3f1775e816b267ac47bd39`; current status blob `85c63d2853216b057e12bd45eda34f984d0b60f7`. Earlier whole-edition file retrieval was empty; this run successfully retrieved the 114 individual chapter JSON files from `fawazahmed0/quran-api` ref `1`.
+- **External source verification:** all 114 `editions/ara-quran-la/{surah}.json` files were fetched individually. Every file parsed, had the expected chapter number, sequential verse coordinates beginning at 1, non-empty text in every row and a valid 40-character Git blob SHA. Source counts sum to 6,236. Per-file SHA pins are committed in `lib/data/quran-transliteration-manifest.json`; no transliteration text is bundled.
+- **Direct Supabase comparison:** inspected schemas for `ie_quran_surahs`, `ie_quran_verses`, and `ie_source_imports`. A read-only SQL comparison embedded all 114 source counts/blob SHAs and compared them to the live database. Result: 114 source Surahs, 6,236 source rows, invalid blob SHAs=0, source/database Surah mismatches=0, stored verse rows=6,236, missing database transliteration=6,236. Arabic gaps=0; nested English text gaps=0. English JSON path remains `translations->'en'->>'text'`.
+- **Attribution:** quran-api edition catalogue blob `4024ab3e68a6071c9d15fddc24289c706b62e2e9` identifies `ara-quran-la`, LTR, source Tanzil. Pinned UmmahLibrary attribution commit `2e0250d136553d0363fc00b6ef247c3cfa7e2f1a`, blob `cff4b33253ad320f06e59a079273bb7b907d5dc7`, identifies this verbatim edition as Tanzil CC-BY-3.0 and runtime-fetched. Direct Tanzil transliteration-specific confirmation was not independently obtained; this caveat is preserved in the manifest and reader disclosure. The quran-api repository Unlicense is not treated as a licence for third-party text.
+- **Runtime reader change:** `app/quran/page.tsx` fetches only the selected Surah from jsDelivr, with raw GitHub fallback. Before display it computes the Git blob SHA-1 over exact response bytes and compares the pinned SHA; it also validates chapter number, row count, sequential verse numbers and non-empty text. A failed request/hash/shape check displays no transliteration. The text is not stored in MIFASK or Supabase. Saved verses can retain the verified runtime transliteration. Attribution, copyright notice and licensing caveat are displayed.
+- **Regression guard:** `scripts/route-smoke.mjs` checks 114 unique manifest entries, total 6,236 ayahs, 40-character blob SHAs, pinned attribution, Git blob validation, fallback source and failure disclosure. CSS adds a restrained transliteration style.
+- **Read-only SQL audit:** eight SELECT statements in `docs/phase17/audits/phase17-quran-transliteration-runtime-source-verification-20261130-1716.sql` cover schema, canonical counts, Arabic/English/transliteration coverage, 114-source-manifest comparison, per-Surah gaps, QuranEnc import manifests, verse import linkage and project-wide RLS. No writes, DDL, grants, policies or security changes.
+- **Rights/content boundary:** no transliteration text was imported into Supabase or bundled in Git. QuranEnc Arabic/English, source manifests, hashes and historical revisions remain unchanged. The historical Qur'an-import RLS restriction remains untouched. No SSO bypass, credentials, billing or manual deployment/alias action.
+- **Vercel at run start:** direct lookup confirms `dpl_3jBSDQtNxev2yJcs4dE2yEvMfcLt` READY, production target, exact Git SHA `eb5720c41ba539443d3f1775e816b267ac47bd39`, `aliasError=null`. Deployment inventory lists all three official aliases. Runtime error aggregation (24h) returned no clusters; sampled production error/fatal logs (30m) returned no entries. These are scoped observations.
+
+### Next priorities after 17:16 transliteration reconciliation
+
+1. Verify the new Git-integrated production build and all aliases only after the exact commit reaches READY.
+2. Complete authenticated reader testing only through approved SSO.
+3. Seek direct clarification of transliteration-specific terms from Tanzil; keep the upstream attribution caveat visible.
+4. Do not populate database transliteration or create an import manifest until a separate rights review and import decision are documented.
+5. Continue Hadith edition/licensing and Prophet, Seerah and Companion editorial verification.

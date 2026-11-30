@@ -476,6 +476,42 @@ if (!fs.existsSync(hadithProvenanceReaderFile)) {
   }
 }
 
+// Verify the per-Surah transliteration manifest and its immutable source pins.
+const quranTransliterationManifestFile = path.join(root, 'lib', 'data', 'quran-transliteration-manifest.json');
+if (!fs.existsSync(quranTransliterationManifestFile)) {
+  problems.push({ file: 'quran-transliteration-smoke', href: 'source manifest', pathname: 'missing pinned transliteration manifest' });
+} else {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(quranTransliterationManifestFile, 'utf8'));
+    const entries = Array.isArray(manifest.surahs) ? manifest.surahs : [];
+    const totalAyahs = entries.reduce((sum, entry) => sum + (Number(entry.ayahCount) || 0), 0);
+    if (manifest.editionId !== 'ara-quran-la') problems.push({ file: 'quran-transliteration-smoke', href: 'edition id', pathname: 'unexpected transliteration edition' });
+    if (entries.length !== 114 || new Set(entries.map((entry) => entry.surah)).size !== 114) problems.push({ file: 'quran-transliteration-smoke', href: '114 Surah manifest', pathname: 'manifest must contain 114 unique Surahs' });
+    if (totalAyahs !== 6236) problems.push({ file: 'quran-transliteration-smoke', href: '6,236 verse inventory', pathname: 'manifest ayah total mismatch' });
+    if (entries.some((entry, index) => entry.surah !== index + 1 || !Number.isInteger(entry.ayahCount) || entry.ayahCount < 1 || !/^[0-9a-f]{40}$/.test(entry.blobSha || ''))) problems.push({ file: 'quran-transliteration-smoke', href: 'per-Surah blob pins', pathname: 'invalid Surah order, ayah count or Git blob SHA' });
+    if (manifest.attributionCommit !== '2e0250d136553d0363fc00b6ef247c3cfa7e2f1a' || manifest.licenseClaim !== 'CC-BY-3.0') problems.push({ file: 'quran-transliteration-smoke', href: 'pinned attribution evidence', pathname: 'source attribution pin or license claim changed' });
+  } catch {
+    problems.push({ file: 'quran-transliteration-smoke', href: 'manifest JSON', pathname: 'invalid JSON' });
+  }
+}
+const quranTransliterationReaderFile = path.join(appDir, 'quran', 'page.tsx');
+if (fs.existsSync(quranTransliterationReaderFile)) {
+  const quranTransliterationReaderSource = fs.readFileSync(quranTransliterationReaderFile, 'utf8');
+  const requiredTransliterationMarkers = [
+    ['Git blob SHA verification', "crypto.subtle.digest('SHA-1'"],
+    ['per-Surah source validation', 'fetchVerifiedTransliteration'],
+    ['CDN source path', 'cdnBaseUrl'],
+    ['fallback source path', 'fallbackBaseUrl'],
+    ['transliteration status disclosure', "transliterationStatus==='unavailable'"],
+    ['Tanzil attribution', 'Tanzil Project'],
+    ['CC BY attribution caveat', 'direct Tanzil transliteration-specific confirmation has not been independently obtained'],
+    ['no local data import disclosure', 'it is not stored in MIFASK'],
+  ];
+  for (const [feature, marker] of requiredTransliterationMarkers) if (!quranTransliterationReaderSource.includes(marker)) problems.push({ file: 'quran-transliteration-smoke', href: feature, pathname: 'required runtime validation or attribution marker missing' });
+} else {
+  problems.push({ file: 'quran-transliteration-smoke', href: 'Qur’an reader', pathname: 'missing reader component' });
+}
+
 if (problems.length) {
   console.error('Route/navigation smoke check FAILED:');
   for (const item of problems.slice(0, 30)) console.error('- ' + item.file + ': ' + item.href + ' -> ' + item.pathname);

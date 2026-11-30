@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "editionId": "ara-quran-la",
+  "editionName": "Quran Transliteration",
+  "language": "Arabic",
+  "direction": "ltr",
+  "repository": "fawazahmed0/quran-api",
+  "sourceRef": "1",
+  "sourcePathTemplate": "editions/ara-quran-la/{surah}.json",
+  "cdnBaseUrl": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quran-la",
+  "fallbackBaseUrl": "https://raw.githubusercontent.com/fawazahmed0/quran-api/1/editions/ara-quran-la",
+  "editionCatalogueBlobSha": "4024ab3e68a6071c9d15fddc24289c706b62e2e9",
+  "attributionRepository": "UmmahLibrary/ummah-library",
+  "attributionCommit": "2e0250d136553d0363fc00b6ef247c3cfa7e2f1a",
+  "attributionFile": "packages/data/ATTRIBUTION.md",
+  "attributionBlobSha": "cff4b33253ad320f06e59a079273bb7b907d5dc7",
+  "sourceUrl": "https://tanzil.net/",
+  "licenseClaim": "CC-BY-3.0",
+  "licenseEvidenceStatus": "Pinned UmmahLibrary data attribution identifies this as verbatim Tanzil CC-BY-3.0; direct Tanzil transliteration-specific confirmation not independently obtained.",
+  "requiredNotice": "Tanzil Quran Text. Copyright (C) 2007–2024 Tanzil Project. License: Creative Commons Attribution 3.0. Check updates at https://tanzil.net/updates/",
+  "sourceUrls": {
+    "editionCatalogue": "https://github.com/fawazahmed0/quran-api/blob/1/editions.json",
+    "attribution": "https://github.com/UmmahLibrary/ummah-library/blob/2e0250d136553d0363fc00b6ef247c3cfa7e2f1a/packages/data/ATTRIBUTION.md",
+    "tanzil": "https://tanzil.net/",
+    "tanzilLicense": "https://tanzil.net/docs/Text_License"
+  },
+  "surahs": [
+    {
+      "surah": 1,
+      "ayahCount": 7,
+      "blobSha": "523b932c92c85886b28500f1baf229b2cf6a079d"
+    },
+    {
+      "surah": 2,
+      "ayahCount": 286,
+      "blobSha": "4e6feaa39212b4e9805c7a9af9d235f0f9166ce5"
+    },
+    {
+      "surah": 3,
+      "ayahCount": 200,
+      "blobSha": "830c1a852991ef7c84cf563eb78798c91a3e23f4"
+    },
+    {
+      "surah": 4,
+      "ayahCount": 176,
+      "blobSha": "5df36877b889bd461f69071fa6da8cb69906f020"
+    },
+    {
+      "surah": 5,
+      "ayahCount": 120,
+      "blobSha": "e98a70df61526eead3143edb082224f209770627"
+    },
+    {
+      "surah": 6,
+      "ayahCount": 165,
+      "blobSha": "aac4f553c11dee84af9a1a798c47043931b841e2"
+    },
+    {
+      "surah": 7,
+      "ayahCount": 206,
+      "blobSha": "229095d5f777757b5ab610cf8ab98c7c03a7248f"
+    },
+    {
+      "surah": 8,
+      "ayahCount": 75,
+      "blobSha": "8583bc7c5975808f061adc63f67195e786bf00fa"
+    },
+    {
+      "surah": 9,
+      "ayahCount": 129,
+      "blobSha": "f7a1cf3d4b6c7c9a3a94135796ea500b9f1ca790"
+    },
+    {
+      "surah": 10,
+      "ayahCount": 109,
+      "blobSha": "f15fecfe5d415cb1a0d3dc96f39678fdc642dc02"
+    },
+    {
+      "surah": 11,
+      "ayahCount": 123,
+      "blobSha": "14d1925b3604912cd965e3e294ed1c1587ec2dca"
+    },
+    {
+      "surah": 12,
+      "ayahCount": 111,
+      "blobSha": "9b09d5c3b6678ea11cb7c0fe5df5b2c93c022ba8"
+    },
+    {
+      "surah": 13,
+      "ayahCount": 43,
+      "blobSha": "f76c68a111cd92cfa792bc7d784d31f70d43e99d"
+    },
+    {
+      "surah": 14,
+      "ayahCount": 52,
+      "blobSha": "2296676054586fa1afb1d1be682c5a4d3aa934f4"
+    },
+    {
+      "surah": 15,
+      "ayahCount": 99,
+      "blobSha": "960ef730c5e9b2b3b9a9cedba78a28c1e92e56dc"
+    },
+    {
+      "surah": 16,
+      "ayahCount": 128,
+      "blobSha": "cdb075f69427cd77b3c3ef58e88a0e462a1492f3"
+    },
+    {
+      "surah": 17,
+      "ayahCount": 111,
+      "blobSha": "6338459d209aff30945fc3a703d738c340b6fd9e"
+    },
+    {
+      "surah": 18,
+      "ayahCount": 110,
+      "blobSha": "4f9c8b6956fa0a206470eb2c6a72da0d1cda63e5"
+    },
+    {
+      "surah": 19,
+      "ayahCount": 98,
+      "blobSha": "1f799c70e285d3fb2fe80713439c872f62acf419"
+    },
+    {
+      "surah": 20,
+      "ayahCount": 135,
+      "blobSha": "081570ff67c6c8fc3eb3efc4018fd1a4e4782916"
+    },
+    {
+      "surah": 21,
+      "ayahCount": 112,
+      "blobSha": "f1ce65379ae8989b7ae0eee414743b3cd7dbc014"
+    },
+    {
+      "surah": 22,
+      "ayahCount": 78,
+      "blobSha": "65b968bc0b7c3b08c9fcb955c21d2477fe09c531"
+    },
+    {
+      "surah": 23,
+      "ayahCount": 118,
+      "blobSha": "3f6b7e45fe6899e834efc273c8550f4eb4cad1ef"
+    },
+    {
+      "surah": 24,
+      "ayahCount": 64,
+      "blobSha": "54149a40fc0293c81031f601fd696eb4fd6becf4"
+    },
+    {
+      "surah": 25,
+      "ayahCount": 77,
+      "blobSha": "8056eb8bcbc2fbda8859ffcd0239bda370f19c2d"
+    },
+    {
+      "surah": 26,
+      "ayahCount": 227,
+      "blobSha": "1da0746504e4d88c75497fe1eb8842b666a6ac59"
+    },
+    {
+      "surah": 27,
+      "ayahCount": 93,
+      "blobSha": "718d9c185415c98e1aa0e7a81ab6608ddaf1d5da"
+    },
+    {
+      "surah": 28,
+      "ayahCount": 88,
+      "blobSha": "e8bbed9596b2e4647f497845efb5ea64e390de67"
+    },
+    {
+      "surah": 29,
+      "ayahCount": 69,
+      "blobSha": "8139d383083d96334296f0ac38d0b5f9d6b46531"
+    },
+    {
+      "surah": 30,
+      "ayahCount": 60,
+      "blobSha": "e70d4f867b53249280dffb0eec56182622ff7143"
+    },
+    {
+      "surah": 31,
+      "ayahCount": 34,
+      "blobSha": "d18cb963b24b6ddeb2f919cddf32291e24eefef9"
+    },
+    {
+      "surah": 32,
+      "ayahCount": 30,
+      "blobSha": "b5c08b4d0f76ff497fa354a440a0a39f5db09b37"
+    },
+    {
+      "surah": 33,
+      "ayahCount": 73,
+      "blobSha": "3ce39a435328abdd02f80cbd0b0029f75ca72b7c"
+    },
+    {
+      "surah": 34,
+      "ayahCount": 54,
+      "blobSha": "7ed5cb5feb226ec6fb49b39aab2ce6e38357787c"
+    },
+    {
+      "surah": 35,
+      "ayahCount": 45,
+      "blobSha": "1db63f8a4f807a37a50e46a9a2a736e2150cb8fd"
+    },
+    {
+      "surah": 36,
+      "ayahCount": 83,
+      "blobSha": "ed8783f0f8c40a2b91797f1fe28bb9c31b006894"
+    },
+    {
+      "surah": 37,
+      "ayahCount": 182,
+      "blobSha": "829e9f3f2251c12b213f03ca7a16574177ff8086"
+    },
+    {
+      "surah": 38,
+      "ayahCount": 88,
+      "blobSha": "7b15aa405d02706969a234a3471c0b5589667ffb"
+    },
+    {
+      "surah": 39,
+      "ayahCount": 75,
+      "blobSha": "86cb87a9e46b825983413be8d63a7d3b301d3c2d"
+    },
+    {
+      "surah": 40,
+      "ayahCount": 85,
+      "blobSha": "349b97e6778b12c1ca1a488c9260def113596075"
+    },
+    {
+      "surah": 41,
+      "ayahCount": 54,
+      "blobSha": "7946fc3f9714d32fa2fb0c8dde7ced270801db0f"
+    },
+    {
+      "surah": 42,
+      "ayahCount": 53,
+      "blobSha": "2da8e7acd87f15ac5b6b6eeb6cd6446d7c5ba7cb"
+    },
+    {
+      "surah": 43,
+      "ayahCount": 89,
+      "blobSha": "093ef92d1fd545459c64ba9cad0d643ea5fc2476"
+    },
+    {
+      "surah": 44,
+      "ayahCount": 59,
+      "blobSha": "93d51aecc3e1f29bb751f897ec75c9f8316eaf05"
+    },
+    {
+      "surah": 45,
+      "ayahCount": 37,
+      "blobSha": "9b4669a7d8741d8341acd0c1faffa5afd932ac12"
+    },
+    {
+      "surah": 46,
+      "ayahCount": 35,
+      "blobSha": "da84555b30fd608b68e17c690079f357ac8272e5"
+    },
+    {
+      "surah": 47,
+      "ayahCount": 38,
+      "blobSha": "a5a8492fa19bde6174c6e82e1475f26b573333ac"
+    },
+    {
+      "surah": 48,
+      "ayahCount": 29,
+      "blobSha": "ad6d610aeb68c67e944873352ca4b3fd83cbef15"
+    },
+    {
+      "surah": 49,
+      "ayahCount": 18,
+      "blobSha": "be9189e8e6268a9cec5b74ca5dc824d7e1a3b1eb"
+    },
+    {
+      "surah": 50,
+      "ayahCount": 45,
+      "blobSha": "7b912dfac660a1afa5d22afeac36be3fe4eb8e41"
+    },
+    {
+      "surah": 51,
+      "ayahCount": 60,
+      "blobSha": "13fa6de0c6cf38c09b97f96f5316e024a3d4b20b"
+    },
+    {
+      "surah": 52,
+      "ayahCount": 49,
+      "blobSha": "2c29d666b221d39cc58ea236ce916e5c0e909d24"
+    },
+    {
+      "surah": 53,
+      "ayahCount": 62,
+      "blobSha": "e6822d2bbc022d5096f0a5d8e274eb00e2faa275"
+    },
+    {
+      "surah": 54,
+      "ayahCount": 55,
+      "blobSha": "6ad0250f48286a084b41fd20c5dda7a81801c403"
+    },
+    {
+      "surah": 55,
+      "ayahCount": 78,
+      "blobSha": "53dd03728fd4391a44261434f6bce5cd85a61e17"
+    },
+    {
+      "surah": 56,
+      "ayahCount": 96,
+      "blobSha": "44dc497e5614ece55f6dfef33c123aab6cf5d2e7"
+    },
+    {
+      "surah": 57,
+      "ayahCount": 29,
+      "blobSha": "7eaa85a55be787bd6717b532d2275601c6a257ed"
+    },
+    {
+      "surah": 58,
+      "ayahCount": 22,
+      "blobSha": "6127af2f75e26bc87206ebc080ceec87c3f31a60"
+    },
+    {
+      "surah": 59,
+      "ayahCount": 24,
+      "blobSha": "eefdc3a1a0c7f56681fc555afbdb6fa9267cc512"
+    },
+    {
+      "surah": 60,
+      "ayahCount": 13,
+      "blobSha": "587fd3937e1309cf674c608207ca746d5c7eb62c"
+    },
+    {
+      "surah": 61,
+      "ayahCount": 14,
+      "blobSha": "b961d20861046cc9f60e24a45e24a90649da6bbf"
+    },
+    {
+      "surah": 62,
+      "ayahCount": 11,
+      "blobSha": "00b1aaa276483ebd152382bd1b0833fd0bcc1322"
+    },
+    {
+      "surah": 63,
+      "ayahCount": 11,
+      "blobSha": "c9a9d2405f7c3e0fabcf8452909feb423bc318b2"
+    },
+    {
+      "surah": 64,
+      "ayahCount": 18,
+      "blobSha": "5154afa88da3f45c017fd7bececcd8d9d7003ad4"
+    },
+    {
+      "surah": 65,
+      "ayahCount": 12,
+      "blobSha": "91da2f9e5ff829b65a68edea275767d55520b658"
+    },
+    {
+      "surah": 66,
+      "ayahCount": 12,
+      "blobSha": "08ea84fe30223d432717e4b5b3b923d23d5c2066"
+    },
+    {
+      "surah": 67,
+      "ayahCount": 30,
+      "blobSha": "2d64f0ce266fb0ee69b38f0e6d2358212f640f22"
+    },
+    {
+      "surah": 68,
+      "ayahCount": 52,
+      "blobSha": "c035028723195b9c1e4b7c8e1b72db968661151e"
+    },
+    {
+      "surah": 69,
+      "ayahCount": 52,
+      "blobSha": "c246e51bd218144c76c005f82aed6e32a39ab083"
+    },
+    {
+      "surah": 70,
+      "ayahCount": 44,
+      "blobSha": "4afd06046a3496b507cf8a25fb15aed1bb2158d6"
+    },
+    {
+      "surah": 71,
+      "ayahCount": 28,
+      "blobSha": "7330c7fb874bf65c70559b7fb08cef902cc7343b"
+    },
+    {
+      "surah": 72,
+      "ayahCount": 28,
+      "blobSha": "1ab6545f5cedde43951690d7eedc70d1c8d7c67d"
+    },
+    {
+      "surah": 73,
+      "ayahCount": 20,
+      "blobSha": "14fbe99106a79b993340d90acd48df7ae9cd60bd"
+    },
+    {
+      "surah": 74,
+      "ayahCount": 56,
+      "blobSha": "514da8a0d8a0d7b4ab544616c08add573469413a"
+    },
+    {
+      "surah": 75,
+      "ayahCount": 40,
+      "blobSha": "2033ccb14c77e95c19779ea83b8d1c471e181cee"
+    },
+    {
+      "surah": 76,
+      "ayahCount": 31,
+      "blobSha": "e8922ee79f57f2010a96345e94837a327e2ced0c"
+    },
+    {
+      "surah": 77,
+      "ayahCount": 50,
+      "blobSha": "a5bad6f106f7c59a69e5c4790e6e8cdfd4fbe4e3"
+    },
+    {
+      "surah": 78,
+      "ayahCount": 40,
+      "blobSha": "28322f2cae6761895f060d52af8b9138e0b75b7c"
+    },
+    {
+      "surah": 79,
+      "ayahCount": 46,
+      "blobSha": "2255f72cb12a1d397070a08b7a081468808dbf4d"
+    },
+    {
+      "surah": 80,
+      "ayahCount": 42,
+      "blobSha": "4b12ff8f25384472a7e0ef79cb6633a1c433832c"
+    },
+    {
+      "surah": 81,
+      "ayahCount": 29,
+      "blobSha": "5520beaf149a48a3f48f217abd51ae03ffb88471"
+    },
+    {
+      "surah": 82,
+      "ayahCount": 19,
+      "blobSha": "1436281becfc7b26c5fdfb296a72553e0d7a1fcf"
+    },
+    {
+      "surah": 83,
+      "ayahCount": 36,
+      "blobSha": "fd5810533a3d84eedd85f347ca992bd0f82a1d09"
+    },
+    {
+      "surah": 84,
+      "ayahCount": 25,
+      "blobSha": "55eb17168e34bfca49aff12fdbd70db71af8778c"
+    },
+    {
+      "surah": 85,
+      "ayahCount": 22,
+      "blobSha": "b752a9f0b3cddc523fb3b1dddacf9284309d4faa"
+    },
+    {
+      "surah": 86,
+      "ayahCount": 17,
+      "blobSha": "f63f037a46d821ed83653ce28aa50dc82611d7d7"
+    },
+    {
+      "surah": 87,
+      "ayahCount": 19,
+      "blobSha": "c7f4f38dd36924df57a3acf40aaf21bce382206c"
+    },
+    {
+      "surah": 88,
+      "ayahCount": 26,
+      "blobSha": "20595a1abb087e31e3ed11658e8585c18a5cef4a"
+    },
+    {
+      "surah": 89,
+      "ayahCount": 30,
+      "blobSha": "618ff99c92db1621bc5564655c30d164e58641ec"
+    },
+    {
+      "surah": 90,
+      "ayahCount": 20,
+      "blobSha": "cdd71ad7d24656a832dd748601bed83c5105e664"
+    },
+    {
+      "surah": 91,
+      "ayahCount": 15,
+      "blobSha": "96215fdd46476564a781dac0e107f6b5c23a84a9"
+    },
+    {
+      "surah": 92,
+      "ayahCount": 21,
+      "blobSha": "dfc36349029e289eb1f92c850ebb9400f895043e"
+    },
+    {
+      "surah": 93,
+      "ayahCount": 11,
+      "blobSha": "d6f463a1494ec772fcc47d39ee2dc3bac819f2dd"
+    },
+    {
+      "surah": 94,
+      "ayahCount": 8,
+      "blobSha": "2bd61777e09f28d1c0d2e2456d64170692ac1da2"
+    },
+    {
+      "surah": 95,
+      "ayahCount": 8,
+      "blobSha": "59a8aa485bd95cb07be6c5f33f11e0bf59c4b17d"
+    },
+    {
+      "surah": 96,
+      "ayahCount": 19,
+      "blobSha": "3403af8383316c7386523a443184d6cb7c310ce5"
+    },
+    {
+      "surah": 97,
+      "ayahCount": 5,
+      "blobSha": "6bc56bb706015eb4e16ce6614b6ff77c1e5b7dd3"
+    },
+    {
+      "surah": 98,
+      "ayahCount": 8,
+      "blobSha": "111d531150912f35de7835f88fdd666b44283ef6"
+    },
+    {
+      "surah": 99,
+      "ayahCount": 8,
+      "blobSha": "db75e7effdaee77357672152841707619742eec0"
+    },
+    {
+      "surah": 100,
+      "ayahCount": 11,
+      "blobSha": "ce969fe3cad684e95e1daf1bdce663bb2c82a593"
+    },
+    {
+      "surah": 101,
+      "ayahCount": 11,
+      "blobSha": "5d24e2e4ca20643673645ebd3a1b987b17fd02d4"
+    },
+    {
+      "surah": 102,
+      "ayahCount": 8,
+      "blobSha": "04f4c425a485c049fc3378a37351b7a4122335e3"
+    },
+    {
+      "surah": 103,
+      "ayahCount": 3,
+      "blobSha": "245bb3add62dff2710986c05f26571552b104faf"
+    },
+    {
+      "surah": 104,
+      "ayahCount": 9,
+      "blobSha": "7314e8e6d77d493b1d0db0384bf197a2ac89ffd2"
+    },
+    {
+      "surah": 105,
+      "ayahCount": 5,
+      "blobSha": "5ec405ea3a03c70f388d587ff45b5308059ebe01"
+    },
+    {
+      "surah": 106,
+      "ayahCount": 4,
+      "blobSha": "13ba78b9975cbc69fa06515760023d1e670a8e8c"
+    },
+    {
+      "surah": 107,
+      "ayahCount": 7,
+      "blobSha": "a653e808ce54ca211e31bb61295dead125e4760a"
+    },
+    {
+      "surah": 108,
+      "ayahCount": 3,
+      "blobSha": "aa6b4ee184be6d137a11a10c1ae14a56b6d850f8"
+    },
+    {
+      "surah": 109,
+      "ayahCount": 6,
+      "blobSha": "58386f54e8794ddfaf44f06f8b6380709b30cae2"
+    },
+    {
+      "surah": 110,
+      "ayahCount": 3,
+      "blobSha": "17c57b4810d72fde88f383bb29c773d87f0c4f3c"
+    },
+    {
+      "surah": 111,
+      "ayahCount": 5,
+      "blobSha": "03e052d54d6eb8f41a45d8410fde8e18286a92dd"
+    },
+    {
+      "surah": 112,
+      "ayahCount": 4,
+      "blobSha": "690e3a3a9e315af9759f3f882e84ddc84da0fd3d"
+    },
+    {
+      "surah": 113,
+      "ayahCount": 5,
+      "blobSha": "65f46dd7f2705d6c9a242f43ec01d4ae2ce634e8"
+    },
+    {
+      "surah": 114,
+      "ayahCount": 6,
+      "blobSha": "d310d3dbb45c9b2be4473274f6a5efb5ed8e8129"
+    }
+  ]
+}
