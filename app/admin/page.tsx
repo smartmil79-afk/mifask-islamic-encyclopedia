@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react';
 import { getSupabaseClient } from '@/lib/supabase';
 import EditorialIntegrity from '@/components/EditorialIntegrity';
 import EncyclopediaDatasetAudit from '@/components/EncyclopediaDatasetAudit';
+import { usableReferenceCount } from '@/lib/editorial-reference-gate.mjs';
 
 type AdminTab = 'overview' | 'new' | 'edit' | 'history' | 'analytics' | 'review' | 'integrity';
 type Category = { id: string; name: string; slug: string };
 type Article = { id: string; title: string; slug: string; summary: string|null; content: any; status: string; created_at: string; updated_at: string; category_id: string|null; reference_texts?: string[]; author_name?: string|null; reviewer_name?: string|null; verification_status?: string; verified_by?: string|null; verified_at?: string|null; verification_notes?: string|null; reading_minutes?: number|null; tags?: string[]; featured?: boolean; arabic_text?: string|null; published_at?: string|null; source_count?: number|null };
 const makeSlug = (value:string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const paragraphsOf = (content:any) => Array.isArray(content) ? content.map(x=>typeof x==='string'?x:(x?.text||'')).join('\n\n') : typeof content==='string' ? content : '';
-function usableReferenceCount(refs:string[]|null|undefined){return new Set((refs||[]).map(r=>r.trim()).filter(r=>r&&!/(placeholder|to be verified|specific edition|add during editorial review)/i.test(r)).map(r=>r.toLowerCase())).size;}
+
 export default function AdminPage() {
   const supabase = getSupabaseClient();
   const [session,setSession] = useState<any>(null);
