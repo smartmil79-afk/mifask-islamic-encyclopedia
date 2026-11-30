@@ -572,3 +572,10 @@
 3. Keep all 25 Prophet entries pending qualified editorial review and not scholarly verified.
 4. Continue Qur'an transliteration/licensing, Hadith edition/rights and Seerah/Companion source verification.
 5. Complete authenticated reader regression only when approved SSO access is available.
+
+
+## Phase 17 post-commit Vercel verification — 2026-11-30 08:56 Africa/Lagos
+
+- The main status/audit commit `a2607ac1549bc65381f16b76ae22835b3204349c` has a Git-integrated production deployment `dpl_GVm4WbyT7JqPutnyKnPguABYV3oG`, currently `QUEUED` per the deployment list filtered by its exact SHA. GitHub's Vercel status is `pending`. It has not been treated as READY and has not received production aliases.
+- The currently verified production deployment remains `dpl_BzKMLuqpqLAW7Asv8tcwA4Sixdn1` (READY, exact SHA `e5e10d7ccc60532c5ff2ee6bc1df4254a041d3f4)); its deployment-specific alias inventory confirms the main application, team and main-branch aliases.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
