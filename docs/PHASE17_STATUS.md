@@ -906,3 +906,12 @@
 - Vercel deployment for commit `13bd0cb3682b971359df9cf580cea35b87ef3c72` failed in the prebuild route-smoke step. The only reported failure was a case-sensitive marker mismatch: the reader disclosure begins `Direct Tanzil clarification...` while the smoke test expected lowercase `direct Tanzil clarification...`.
 - Corrected the smoke marker to match the actual reader disclosure exactly. No runtime code, source text, manifest data, database content, security setting or deployment alias was changed by this correction.
 - The failed deployment was not promoted. The prior READY deployment remains the production alias target until the corrected commit independently reaches READY and aliases are verified.
+
+
+### 17:28 final deployment verification — attribution disclosure correction
+
+- **Corrected commit:** `ae8b78704eb9bed440d9d192a45b609a9a710d76` deployed as `dpl_GrNm3fQXjPDyCW7mbjbSfv4kmnkV`. Direct lookup confirms `READY`, production target, exact Git SHA and `aliasError=null`.
+- **Build evidence:** route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped). Next.js 15.5.29 compiled successfully in 4.5 seconds. Vercel reports `Build Completed in /vercel/output [30s]` and deployment READY.
+- **Aliases:** deployment inventory lists all three official aliases. Direct lookups for the main application and main-branch alias resolve to `dpl_GrNm3fQXjPDyCW7mbjbSfv4kmnkV`; team alias is present in the same deployment alias inventory.
+- **Runtime monitoring:** 24-hour error aggregation returned no clusters; sampled production error/fatal logs for 30 minutes returned no entries. These are scoped observations.
+- **Browser limitation:** the runtime transliteration fetch has not been verified in a signed-in browser session. SSO remains blocked; no bypass was attempted. Build and static smoke success do not substitute for live reader testing.
