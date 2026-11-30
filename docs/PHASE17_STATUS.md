@@ -1,3 +1,12 @@
+## Phase 17 post-commit Vercel verification — 2026-11-30 07:20 Africa/Lagos
+
+- The final seven-statement Hadith audit SQL commit `39bbfc2819cfa75b12110a9fcc6621dd4a3e4210` triggered Git-integrated production deployment `dpl_4qNhmytdPXoSzLgrZhzYMpBeDdZM`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, and no alias error.
+- Independent alias inventory for that READY deployment lists all three official aliases: main application, team alias and main-branch alias. The earlier deployment `dpl_4mCjKFFxgwN2hmLZSKb14dPv8beV` no longer owns aliases; no manual reassignment was performed.
+- Runtime error aggregation for the latest READY deployment/project (24h) returned no clusters; error/fatal runtime logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The preceding status-document commit `e0305743f607311ab1df88e2b2224c6455957588` has its own Git deployment `dpl_9SXQ2rf4YZSntQjFCyDqVoKkUrza`, currently `QUEUED`; GitHub's Vercel status is pending. It has not been treated as READY and has not been assigned aliases. Existing production aliases remain verified on `dpl_4qNhmytdPXoSzLgrZhzYMpBeDdZM`.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
 ## Phase 17 execution — Hadith cross-collection provenance and numbering audit — 2026-11-30 07:16 Africa/Lagos
 
 - **GitHub main/repository:** inspected `smartmil79-afk/mifask-islamic-encyclopedia` on `main`. Pre-run main was `3869077e1ba6e31f3301af84ac1acf1070a8b7ac`; pre-run status blob was `727bac10619ad7567b1f6001a9c87595314dea21`. Added the schema-first read-only audit SQL at `docs/phase17/audits/phase17-hadith-cross-collection-provenance-and-numbering-audit-20261130-0716.sql`: initial commit `d4db864d89a1c14fb64156dc081f36a9113183c6`, final seven-statement update commit `39bbfc2819cfa75b12110a9fcc6621dd4a3e4210`, final SQL blob `5875ed688c580b0c321550b7aa6a0dac8a4211c6`. Detailed evidence report was committed as `112912f02f6912414bde48c0f3cc3ccbe96a442c` at `docs/phase17/audits/phase17-hadith-cross-collection-provenance-and-numbering-audit-20261130-0716.md`.
