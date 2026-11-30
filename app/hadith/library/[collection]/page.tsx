@@ -48,7 +48,7 @@ export default function HadithCollectionPage(){
   const commit="70b83d6d21995bb32f8d7271cd75501be5a922a";
   const pathPrefix="db/by_chapter/other_books/riyad_assalihin/";
   const fileName=typeof p?.file_path==="string"?p.file_path.split("/").pop():"";
-  const allowedFile=/^(?:introduction|[1-9]|1[0-9])\\.json$/.test(fileName||"");
+  const allowedFile=/^(?:introduction|[1-9]|1[0-9]).\.json$/.test(fileName||"");
   const expectedUrl="https://raw.githubusercontent.com/AhmedBaset/hadith-json/"+commit+"/"+pathPrefix+fileName;
   const recordNumber=Number(r.hadith_number||r.number);
   if(p?.repository!=="AhmedBaset/hadith-json"||p?.commit_sha!==commit||p?.file_path!==pathPrefix+fileName||!allowedFile||p?.file_url!==expectedUrl||! /^[0-9a-f]{40}$/.test(p?.git_blob_sha||"")||!Number.isInteger(p?.chapter_id)||!Number.isInteger(p?.record_count)||!Number.isInteger(p?.source_local_id_first)||!Number.isInteger(p?.source_local_id_last)||!Number.isInteger(p?.db_hadith_number_first)||!Number.isInteger(p?.db_hadith_number_last)||!Number.isInteger(recordNumber)||recordNumber<p.db_hadith_number_first||recordNumber>p.db_hadith_number_last)return null;
