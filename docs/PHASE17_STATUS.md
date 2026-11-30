@@ -882,3 +882,12 @@
 - The initial execution of audit statement 8 used a `pg_class` name-prefix filter that also returned indexes and constraints. This did not alter the database or weaken security, but it was broader than the intended table-only inventory.
 - Tightened the committed statement to `c.relkind in ('r','p')` so only ordinary/partitioned tables are included. Re-ran the corrected query directly against Supabase: exactly 20 public `ie_*` tables returned; all 20 report `rls_enabled=true`.
 - This correction changes only the read-only audit SQL and evidence documentation. No DDL, RLS, grants, policies or data writes occurred.
+
+
+### 17:20 post-deployment verification — runtime transliteration reader
+
+- **Feature commit:** `2ea39976ce46e1382cf6afa5f9248be851a13d7b` deployed as `dpl_CEwLnXhSnSjjpR7RkyfPM93L3JZN`. Direct deployment lookup confirms `READY`, production target, exact Git SHA, and `aliasError=null`. Build events show the new route/navigation smoke check passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped), Next.js compilation succeeded in 5.7 seconds, and type validation started without an error event. The deployment reached READY.
+- **Audit/status correction commit:** `ed83d574ec3818084a759d05eb9a407739f8d659` deployed as `dpl_GREbnPJwR7irL8Y2GGPe7acjZKT8`. Direct lookup confirms `READY`, production target, exact Git SHA and `aliasError=null`.
+- **Alias verification:** the latest READY deployment inventory lists all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Direct hostname lookups for the main and team aliases both resolve to `dpl_GREbnPJwR7irL8Y2GGPe7acjZKT8`; the deployment alias inventory also includes the main-branch alias.
+- **Runtime monitoring after deployment:** 24-hour runtime error aggregation returned no clusters. The sampled production error/fatal log query for the last 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
+- **Browser limitation:** no authenticated browser session was used. The transliteration reader's external fetch/hash validation is build-verified and source-manifest-verified, but a live in-browser transliteration display still requires an approved test session; SSO was not bypassed.
