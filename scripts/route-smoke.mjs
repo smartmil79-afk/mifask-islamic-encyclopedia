@@ -6,7 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { usableReferenceCount } from '../lib/editorial-reference-gate.mjs';
+import { usableReferenceCount, verificationAuthorization, hasArticleContentChanged } from '../lib/editorial-reference-gate.mjs';
 
 const root = process.cwd();
 const appDir = path.join(root, 'app');
@@ -530,6 +530,57 @@ const editorialReferenceGateCases = [
 for (const testCase of editorialReferenceGateCases) {
   const actual = usableReferenceCount(testCase.refs);
   if (actual !== testCase.expected) problems.push({ file: 'editorial-reference-gate-smoke', href: testCase.label, pathname: 'expected ' + testCase.expected + ' usable references, received ' + actual });
+}
+
+const verificationAuthorizationCases = [
+  { label: 'admin cannot newly verify', role: 'admin', status: 'verified', currentStatus: 'unverified', email: 'admin@example.com', contentChanged: true, expected: false },
+  { label: 'editor cannot mark reviewed', role: 'editor', status: 'reviewed', currentStatus: 'unverified', email: 'editor@example.com', contentChanged: true, expected: false },
+  { label: 'reviewer can mark sources checked', role: 'reviewer', status: 'sources_checked', currentStatus: 'unverified', email: 'reviewer@example.com', contentChanged: true, expected: true },
+  { label: 'reviewer can mark reviewed', role: 'reviewer', status: 'reviewed', currentStatus: 'unverified', email: 'reviewer@example.com', contentChanged: true, expected: true },
+  { label: 'reviewer verification binds authenticated email', role: 'reviewer', status: 'verified', currentStatus: 'unverified', email: 'reviewer@example.com', contentChanged: true, expected: true, verifiedBy: 'reviewer@example.com' },
+  { label: 'reviewer cannot verify without authenticated email', role: 'reviewer', status: 'verified', currentStatus: 'unverified', email: '', contentChanged: true, expected: false },
+  { label: 'non-reviewer preserves unchanged verified state', role: 'admin', status: 'verified', currentStatus: 'verified', email: 'admin@example.com', contentChanged: false, expected: true, preserveExisting: true },
+  { label: 'non-reviewer cannot preserve verified state after content change', role: 'admin', status: 'verified', currentStatus: 'verified', email: 'admin@example.com', contentChanged: true, expected: false },
+  { label: 'editor can explicitly reset to unverified', role: 'editor', status: 'unverified', currentStatus: 'verified', email: 'editor@example.com', contentChanged: true, expected: true },
+];
+for (const testCase of verificationAuthorizationCases) {
+  const actual = verificationAuthorization({
+    role: testCase.role,
+    requestedStatus: testCase.status,
+    currentStatus: testCase.currentStatus,
+    authenticatedEmail: testCase.email,
+    contentChanged: testCase.contentChanged,
+  });
+  if (actual.allowed !== testCase.expected) problems.push({ file: 'verification-authorization-smoke', href: testCase.label, pathname: 'authorization result mismatch' });
+  if (testCase.verifiedBy && actual.verifiedBy !== testCase.verifiedBy) problems.push({ file: 'verification-authorization-smoke', href: testCase.label, pathname: 'verified_by is not bound to authenticated reviewer email' });
+  if (testCase.preserveExisting && !actual.preserveExisting) problems.push({ file: 'verification-authorization-smoke', href: testCase.label, pathname: 'existing verification metadata should be preserved' });
+}
+
+const unchangedArticle = {
+  title: 'Example', slug: 'example', summary: null, category_id: null,
+  content: ['Original text'], arabic_text: null,
+  reference_texts: ['Qur’an 1:1'], featured: false,
+};
+if (hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, featured: true })) problems.push({ file: 'verification-content-change-smoke', href: 'metadata-only change', pathname: 'should not invalidate scholarly verification' });
+if (!hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, content: ['Changed text'] })) problems.push({ file: 'verification-content-change-smoke', href: 'article body change', pathname: 'must invalidate prior verification' });
+if (!hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, reference_texts: ['Qur’an 1:2'] })) problems.push({ file: 'verification-content-change-smoke', href: 'reference change', pathname: 'must invalidate prior verification' });
+
+const adminPageFile = path.join(appDir, 'admin', 'page.tsx');
+if (!fs.existsSync(adminPageFile)) {
+  problems.push({ file: 'verification-workflow-smoke', href: 'CMS admin page', pathname: 'missing admin page' });
+} else {
+  const adminPageSource = fs.readFileSync(adminPageFile, 'utf8');
+  const requiredVerificationMarkers = [
+    ['authenticated reviewer authorization', 'verificationAuthorization({role,requestedStatus:form.verification_status'],
+    ['content-change detection', 'hasArticleContentChanged(old,payload)'],
+    ['verified actor from authenticated email', 'payload.verified_by=verificationAuth.verifiedBy'],
+    ['reviewer-only status options', 'disabled={!canVerify}'],
+    ['read-only reviewer identity', 'readOnly disabled'],
+    ['published content re-review guard', 'Content changes to a published article must move it to review or draft'],
+    ['fresh verification notes after content changes', 'A reviewer must record new verification notes'],
+    ['authenticated verification required for publication', '!old.verified_by?.trim()||!old.verified_at'],
+  ];
+  for (const [feature, marker] of requiredVerificationMarkers) if (!adminPageSource.includes(marker)) problems.push({ file: 'verification-workflow-smoke', href: feature, pathname: 'required CMS verification safeguard missing' });
 }
 
 if (problems.length) {
