@@ -1009,3 +1009,12 @@
 - Corrected the new block to use the unique names `reviewerWorkflowAdminFile` and `reviewerWorkflowAdminSource`; the test behavior is unchanged.
 - The failed deployment `dpl_HYeNxqxKSsZgoT4bYy4no36CsCth` was not promoted and owns no production aliases. The previous READY production deployment remains the alias target until a corrected commit independently reaches READY and aliases are verified.
 - No database writes or policy/security changes. The corrected route-smoke commit triggers the normal Git-integrated build; final build status remains pending.
+
+
+## Phase 17 build correction — reviewer bootstrap identity type — 2026-11-30 19:44 Africa/Lagos
+
+- After the duplicate route-smoke declaration was corrected, the next Vercel build passed route/navigation smoke (73 links, 28 unique targets, 26 route templates, 0 dynamic hrefs skipped) and Next.js compilation (4.1s), then failed TypeScript validation at `app/admin/page.tsx:48`.
+- The normal `ie_admins` lookup selected `display_name`, but the first-admin bootstrap refresh query still selected only `user_id,active,role`. TypeScript correctly rejected assigning that narrower row shape to the wider inferred result.
+- Corrected the bootstrap refresh select to `user_id,active,role,display_name` and added a route-smoke source marker for the matching select shape. No database schema or data change was needed.
+- The failed deployment `dpl_EcvgxdYoGLM3NWqi9wAjsH9sFEb5` was not promoted and does not own the main production alias. The prior READY deployment remains production until a corrected exact-SHA deployment reaches READY and aliases are independently verified.
+- Direct policy inspection confirmed `ie_admins` has only a SELECT policy scoped to `user_id = auth.uid()`; no INSERT/UPDATE/DELETE policies are defined. Although table grants exist, RLS blocks authenticated users from self-changing their role through the client. No policy or grant was modified.

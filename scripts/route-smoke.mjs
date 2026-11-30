@@ -576,6 +576,7 @@ if (!fs.existsSync(reviewerWorkflowAdminFile)) {
     ['verified actor from authenticated email', 'payload.verified_by=verificationAuth.verifiedBy'],
     ['reviewer-only status options', 'disabled={!canVerify}'],
     ['read-only reviewer identity', 'readOnly disabled'],
+    ['bootstrap identity query includes display name', "select('user_id,active,role,display_name')"],
     ['published content re-review guard', 'Content changes to a published article must move it to review or draft'],
     ['fresh verification notes after content changes', 'A reviewer must record new verification notes'],
     ['authenticated verification required for publication', '!old.verified_by?.trim()||!old.verified_at'],
