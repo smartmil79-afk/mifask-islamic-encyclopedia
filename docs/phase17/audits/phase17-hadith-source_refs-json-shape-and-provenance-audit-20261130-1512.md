@@ -101,7 +101,7 @@ No additional Hadith text was imported. Exact rights and edition attribution rem
 
 ## Executed SQL
 
-The companion `.sql` file contains nine read-only statements. The exact file was fetched back from GitHub and each statement was executed individually against Supabase; all nine returned successfully.
+The companion `.sql` file contains eleven read-only statements. The exact file was fetched back from GitHub and each statement was executed individually against Supabase; all eleven returned successfully.
 
 ## Next priorities
 
@@ -113,3 +113,35 @@ The companion `.sql` file contains nine read-only statements. The exact file was
 6. Preserve all existing source imports and NULL content hashes; do not invent historical hashes.
 7. Continue Qur'an transliteration rights and Prophet/Seerah/Companion editorial review.
 8. Exercise source-aware article revisions only through approved authenticated SSO; never bypass access controls.
+
+
+## Reader provenance validation and UI change
+
+A further schema-backed audit validated the exact per-record source path that the Riyad reader now exposes.
+
+- Riyad records with a `phase17_chapter_source` object: 1,896/1,896.
+- Expected repository and pinned commit: 1,896/1,896.
+- Allowlisted `introduction.json` or chapter 1–19 file paths: 1,896/1,896.
+- File path agrees with the stored chapter ID: 1,896/1,896.
+- Exact raw GitHub URL agrees with pinned commit plus stored path: 1,896/1,896.
+- Valid 40-character Git blob SHA: 1,896/1,896.
+- Selected database Hadith number falls within the recorded source range: 1,896/1,896.
+
+All 20 chapter groups were reconciled. For every group, the live database row count equals the declared source-file record count and every record falls within the recorded database Hadith-number range. This includes the introduction group (chapter ID 0, 679 rows, database numbers 1218–1896) and chapters 1–19.
+
+The reader now displays the upstream source chapter label, file record count, source-local ID range, database Hadith-number range and a link to the exact pinned chapter JSON. It validates the repository, commit, path allowlist, URL, blob SHA, integer fields and selected record range before rendering that link. The internal upstream `book_id=13` is not treated as a MIFASK book number.
+
+### Build and deployment history
+
+Two Git-integrated attempts failed before the corrected implementation was ready:
+
+1. Deployment `dpl_J4X21AJMnu4Shvkf5kMTvLqbSH7w` on commit `8bb9ab227832cfc971d16ecd756055347050a79c` failed because the smoke script redeclared `hadithReaderFile`; this was fixed by using a distinct variable name.
+2. Deployment `dpl_2L179j5W5CkajZvVJjR3kMKVNbTR` on commit `15c9bf471ab168d9f1cb2df03e0c90b244dcd67e` failed because the filename-regex smoke marker did not match the reader's regex. The reader allowlist was simplified to use `[.]json`, and the smoke marker was aligned to the exact expression.
+
+The corrected code and smoke test are in commit `2763b7592b4b14d258742df374e1179a6f001db0`.
+
+Successful deployment `dpl_FyL3DsUKcQnc76QpQ83yvyzb8HqF` is directly verified READY, production target, exact Git SHA `2763b7592b4b14d258742df374e1179a6f001db0`, aliasError=null. Build evidence: route/navigation smoke passed 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic links skipped; Next.js compiled successfully, type validation completed, and static page generation completed 79/79. Build completed in 33 seconds.
+
+The deployment alias inventory lists all three official aliases, and an independent lookup of the main application alias resolves to this exact deployment. Runtime error aggregation over 24 hours returned no clusters; sampled production error/fatal logs over 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
+
+Authenticated reader tests remain SSO-blocked. The build and source-path checks do not replace a signed-in runtime test. No Supabase writes, Hadith text imports, rights changes, RLS changes, or alias reassignment occurred.
