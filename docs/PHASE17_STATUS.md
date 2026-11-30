@@ -616,3 +616,12 @@
 4. Attach the three unlinked source candidates only after claim-level review; retain the two NULL-URL placeholders until exact bibliographic citations are supplied.
 5. Continue Hadith, Qur'an, Prophet, Seerah and Companion licensing/editorial work.
 6. Complete authenticated reader/CMS regression only when approved SSO access becomes available.
+
+
+## Phase 17 post-commit deployment state refresh — 2026-11-30 10:20 Africa/Lagos
+
+- The SQL audit commit `9a737b6f1773c86aa1db353cc0bf2bb1d2c1b422` has Git-integrated deployment `dpl_DbkTqAvFnxtZoSMYVwKMJWqPqv63`, state READY, target production, exact SHA match. Its deployment-specific alias inventory is empty; it has not been treated as the current alias target.
+- The evidence-report commit `c1cea44b57d2cdc862d2703cade501143168417b` has Git-integrated deployment `dpl_BbaA6NWNYrhWYQbeXMb42yVqeHPy`, state READY, target production, exact SHA match. Its deployment-specific alias inventory independently lists all three official aliases (main application, team alias, main-branch alias). This is the current verified official-alias target at this check.
+- The first status-document commit `40a293cd92193d3bb43f90c20a363ffa9ba056cb` has deployment `dpl_2Ju7DzYsoAK3Lf9NFpZeeREM4P1d`, currently BUILDING by exact-SHA lookup. It has not been treated as READY or assigned aliases. The latest follow-up status commit will have its own independent deployment state checked separately.
+- The prior deployment `dpl_7ZRU9UpR24Kvd9cFJFnxNoTMgM2e` (commit `1e60190f60e74d1b589dedafaf57f46182ac3b9a`) remains READY but its deployment-specific alias inventory is now empty, superseded by the report deployment above.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
