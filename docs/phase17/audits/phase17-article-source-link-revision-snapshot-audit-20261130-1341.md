@@ -50,3 +50,10 @@ The eight statements in the companion SQL file were executed individually as rea
 2. Exercise article edit and workflow history in an approved authenticated CMS session.
 3. Keep legacy revision snapshots immutable; do not fabricate past source-link states.
 4. Continue Qur'an transliteration licensing, Hadith edition/rights, and Prophet/Seerah/Companion editorial verification.
+
+
+## Build follow-up — 2026-11-30 13:42 Africa/Lagos
+
+The first Git-integrated build for commit `bfc7c9756f7361b5aad9b5e4c7424c10b10522b0` failed during `prebuild`. Vercel build event `dpl_3PvxdRr3JrEPcTAQDk3LH29BMGQH` reports a route-smoke JavaScript syntax error: a misplaced parenthesis in the helper-boundary `indexOf` call caused the second argument to be parsed as a duplicate `const` declarator (`sourceSnapshotStart`). The route-smoke script did not execute; no Next.js compile occurred.
+
+The follow-up changes only the route-smoke boundary call to pass `sourceSnapshotStart` as the second argument to `indexOf`. The corrected file is committed separately and will be verified by its own Git-integrated deployment. The failed deployment was not promoted; production aliases remain on the previously verified READY deployment.

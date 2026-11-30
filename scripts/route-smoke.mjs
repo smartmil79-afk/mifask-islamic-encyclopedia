@@ -317,7 +317,7 @@ if (!fs.existsSync(adminPageFile) || !fs.existsSync(editorialIntegrityFile) || !
     problems.push({ file: 'editorial-source-smoke', href: 'workflow source-aware snapshot concurrency guard', pathname: 'source-link snapshot or compare-and-swap guard missing' });
   }
   const sourceSnapshotStart = adminSource.indexOf('async function captureArticleSourceSnapshot(');
-  const sourceSnapshotEnd = adminSource.indexOf('\n  async function save('), sourceSnapshotStart);
+  const sourceSnapshotEnd = adminSource.indexOf('\n  async function save(', sourceSnapshotStart);
   const sourceSnapshotSource = sourceSnapshotStart >= 0 && sourceSnapshotEnd > sourceSnapshotStart ? adminSource.slice(sourceSnapshotStart, sourceSnapshotEnd) : '';
   const sourceSnapshotMarkers = [
     "from('ie_article_sources').select('source_id,citation_detail,ie_sources!ie_article_sources_source_id_fkey",

@@ -738,3 +738,12 @@
 2. Exercise a real article edit and workflow transition in an approved authenticated CMS session; SSO remains a blocker.
 3. Preserve all 35 legacy revision snapshots unchanged; future revisions alone gain source-link snapshots.
 4. Continue Qur'an transliteration rights, Hadith edition/rights/metadata, and Prophet/Seerah/Companion editorial verification.
+
+
+## Phase 17 deployment follow-up — route-smoke syntax correction — 2026-11-30 13:42 Africa/Lagos
+
+- The first Git-integrated deployment for source-link revision snapshots, `dpl_3PvxdRr3JrEPcTAQDk3LH29BMGQH` on exact SHA `bfc7c9756f7361b5aad9b5e4c7424c10b10522b0`, reached `ERROR` during `prebuild`. The new route-smoke block had a misplaced closing parenthesis in the helper-boundary `indexOf` call; Node parsed the second argument as a duplicate `const` declarator and reported `Identifier 'sourceSnapshotStart' has already been declared`.
+- The build logs confirm dependency installation succeeded and `npm run build` entered `prebuild`; the route-smoke module failed to parse before any Next.js compile. This was a test-script syntax issue, not a Supabase or content failure.
+- Corrected the call to pass `sourceSnapshotStart` as the second argument to `adminSource.indexOf`. The corrected route-smoke file is committed in the follow-up. The prior READY production deployment and its official aliases were not changed or manually promoted.
+- No Supabase writes, RLS changes, source/article/revision mutations, credentials, billing changes, or alias actions occurred.
+- The next Git-integrated deployment must pass the route smoke and Next.js build before the source-aware CMS change can be considered production-ready.
