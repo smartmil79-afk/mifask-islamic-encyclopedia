@@ -716,3 +716,25 @@
 3. Keep all 99 English meanings pending qualified scholarly review; preserve the enumeration caveat.
 4. Continue Qur'an transliteration licensing, Hadith edition/rights and metadata, and Prophet/Seerah/Companion editorial audits.
 5. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 execution — source-link relationship revision snapshots — 2026-11-30 13:41 Africa/Lagos
+
+- **GitHub main/repository:** inspected the public repository and re-read main at `bad62bb24ddaf43bb3ef355f04141ca3fc965894`; status document blob before this run was `71f5c2b2deb57fdc85bcb7b599cf724202719253`. Inspected current `app/admin/page.tsx`, `scripts/route-smoke.mjs`, and the latest README. Main is the default branch; repository push permission is available.
+- **Schema-first Supabase review:** inspected exact columns and foreign keys for `ie_articles`, `ie_article_sources`, `ie_sources`, and `ie_article_revisions`. Confirmed `ie_article_revisions.snapshot` is JSONB; source relationship columns are `article_id`, `source_id`, `citation_detail`; source records expose `source_type`, `title`, `citation`, `url`, `notes`, `reliability_note`, `created_at`. The FK `ie_article_sources_source_id_fkey` permits one joined read for an exact source snapshot.
+- **Direct Supabase baseline:** 43 articles, 70 article-source links, 43 articles with linked sources, 51 distinct linked sources, 56 source-catalogue records. The 35 historical revisions all lack a `source_links` key; zero contain a non-array value. No retrospective source relationships were inferred.
+- **RLS/policy review:** all four relevant tables retain RLS. Existing authenticated admin/editor/reviewer policies permit CMS source-link reads, source reads, and revision inserts; public reads remain scoped to published article relationships. No RLS, policy, grant, or schema change.
+- **CMS improvement committed:** both normal article-edit save and workflow shortcut paths now capture source relationship rows and their linked source metadata before inserting a pre-change revision. Each new snapshot adds `source_links_snapshot_version: 1` and a `source_links` array containing source ID/type/title/citation/URL/notes/reliability note/source creation timestamp plus relationship `citation_detail`. The query uses the schema-confirmed FK in one joined SELECT. If any linked source cannot be read, the CMS aborts the update instead of creating an incomplete revision.
+- **Concurrency protection:** article edit now fetches the current database row, compares it to the editor's loaded `updated_at`, and updates only if `updated_at` still matches. Workflow status changes retain their existing compare-and-swap guard. A failed post-snapshot update leaves the pre-change evidence intact.
+- **History UI:** revision history now displays source titles and citation details captured in the snapshot. Legacy revisions without the key are explicitly identified as predating source-link snapshots. No old snapshot was rewritten or backfilled.
+- **Regression coverage:** `scripts/route-smoke.mjs` now checks the FK-backed source query, snapshot completeness guard, source snapshot version, save/workflow snapshot-before-update order, optimistic concurrency guard, and legacy-history notice.
+- **Supabase audit:** eight read-only SELECT statements inspect exact schemas/FKs, RLS/policies, article/source-link counts, historical snapshot coverage, a source-record example, and editorial status. No database writes; no write-triggered logs.
+- **Vercel at run start:** direct lookup confirms `dpl_2caUqg62gkSYyuMRyXu4BXEsnVr1` READY, target production, exact Git SHA `bad62bb24ddaf43bb3ef355f04141ca3fc965894`. Its deployment-specific alias inventory lists all three official aliases. Runtime error aggregation (24h) returned no clusters; production error/fatal logs (sampled 30m) returned no entries. These are scoped observations.
+- **Change boundary:** Supabase writes=0; articles/sources/revisions changed=0; DDL/RLS/grants/policies changed=0; no content, references, imports, hashes, or historical snapshots altered. No credentials, billing, or alias changes. Authenticated CMS/browser regression remains SSO-blocked; no bypass. Historical Qur'an-import RLS restriction untouched.
+
+### Next priorities after 13:41 source-link snapshot work
+
+1. Verify the Git-integrated Vercel build and deployment for this code change before claiming production readiness.
+2. Exercise a real article edit and workflow transition in an approved authenticated CMS session; SSO remains a blocker.
+3. Preserve all 35 legacy revision snapshots unchanged; future revisions alone gain source-link snapshots.
+4. Continue Qur'an transliteration rights, Hadith edition/rights/metadata, and Prophet/Seerah/Companion editorial verification.

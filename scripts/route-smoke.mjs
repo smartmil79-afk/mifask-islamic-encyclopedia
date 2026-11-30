@@ -313,8 +313,30 @@ if (!fs.existsSync(adminPageFile) || !fs.existsSync(editorialIntegrityFile) || !
   if (snapshotWriteIndex < 0 || statusWriteIndex < 0 || snapshotWriteIndex > statusWriteIndex) {
     problems.push({ file: 'editorial-source-smoke', href: 'workflow status pre-change snapshot', pathname: 'status updates must save the old article snapshot first' });
   }
-  if (!quickStatusSource.includes('snapshot:old') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)") || !quickStatusSource.includes("change_note:'Workflow status change: '+old.status+' → '+status")) {
-    problems.push({ file: 'editorial-source-smoke', href: 'workflow snapshot concurrency guard', pathname: 'pre-change snapshot or compare-and-swap guard missing' });
+  if (!quickStatusSource.includes('source_links_snapshot_version:1') || !quickStatusSource.includes('source_links:sourceLinks') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)") || !quickStatusSource.includes("change_note:'Workflow status change: '+old.status+' → '+status")) {
+    problems.push({ file: 'editorial-source-smoke', href: 'workflow source-aware snapshot concurrency guard', pathname: 'source-link snapshot or compare-and-swap guard missing' });
+  }
+  const sourceSnapshotStart = adminSource.indexOf('async function captureArticleSourceSnapshot(');
+  const sourceSnapshotEnd = adminSource.indexOf('\n  async function save('), sourceSnapshotStart);
+  const sourceSnapshotSource = sourceSnapshotStart >= 0 && sourceSnapshotEnd > sourceSnapshotStart ? adminSource.slice(sourceSnapshotStart, sourceSnapshotEnd) : '';
+  const sourceSnapshotMarkers = [
+    "from('ie_article_sources').select('source_id,citation_detail,ie_sources!ie_article_sources_source_id_fkey",
+    'source_created_at:source.created_at',
+    'A linked source record could not be read; no revision was created.',
+  ];
+  for (const marker of sourceSnapshotMarkers) {
+    if (!sourceSnapshotSource.includes(marker)) problems.push({ file: 'editorial-source-smoke', href: 'linked-source snapshot capture', pathname: 'source snapshot helper or completeness guard missing' });
+  }
+  const saveStart = adminSource.indexOf('async function save(');
+  const saveEnd = adminSource.indexOf('\n  async function loadAnalytics', saveStart);
+  const saveSource = saveStart >= 0 && saveEnd > saveStart ? adminSource.slice(saveStart, saveEnd) : '';
+  const saveSnapshotIndex = saveSource.indexOf(".from('ie_article_revisions').insert(");
+  const saveUpdateIndex = saveSource.indexOf(".from('ie_articles').update(");
+  if (saveSnapshotIndex < 0 || saveUpdateIndex < 0 || saveSnapshotIndex > saveUpdateIndex || !saveSource.includes('source_links_snapshot_version:1') || !saveSource.includes('source_links:sourceLinks') || !saveSource.includes(".eq('updated_at',old.updated_at)")) {
+    problems.push({ file: 'editorial-source-smoke', href: 'article edit source-aware snapshot', pathname: 'article edits must snapshot linked sources before compare-and-swap update' });
+  }
+  if (!adminSource.includes('r.snapshot?.source_links') || !adminSource.includes('Legacy revision: linked-source relationships were not captured.')) {
+    problems.push({ file: 'editorial-source-smoke', href: 'revision source history display', pathname: 'source snapshot details and legacy history notice missing' });
   }
 }
 
