@@ -69,7 +69,7 @@ from public.ie_hadiths
 group by collection_key
 order by collection_key;
 
--- 6. Text and editorial metadata gaps; English translation is a JSON string.
+-- 6. Text and editorial metadata gaps. English translation is a JSON string.
 select collection_key,
        count(*) filter (where arabic is null or btrim(arabic)='') as arabic_gaps,
        count(*) filter (where coalesce(btrim(translations->>'en'),'')='') as english_gaps,
