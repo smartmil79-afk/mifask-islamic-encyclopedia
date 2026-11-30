@@ -899,3 +899,10 @@
 - Opened Tanzil's current general [Text License](https://tanzil.net/docs/Text_License) page. It displays Copyright (C) 2007–2021 Tanzil Project for Tanzil Quran text. The page does not explicitly identify the `ara-quran-la` transliteration edition.
 - This is a source-attribution notice discrepancy, not a resolved legal interpretation. Updated the manifest and reader disclosure to preserve both statements and keep direct transliteration-specific clarification pending. No text, licence claim, source file, or database row was changed. The runtime reader still displays the source verbatim with attribution and no local storage/import.
 - The official page's general text-license terms state verbatim copies only, no changes, clear Tanzil attribution, a link to Tanzil, and preservation of the notice. See the official page for the full terms. <https://tanzil.net/docs/Text_License>
+
+
+### 17:24 build correction — attribution smoke marker
+
+- Vercel deployment for commit `13bd0cb3682b971359df9cf580cea35b87ef3c72` failed in the prebuild route-smoke step. The only reported failure was a case-sensitive marker mismatch: the reader disclosure begins `Direct Tanzil clarification...` while the smoke test expected lowercase `direct Tanzil clarification...`.
+- Corrected the smoke marker to match the actual reader disclosure exactly. No runtime code, source text, manifest data, database content, security setting or deployment alias was changed by this correction.
+- The failed deployment was not promoted. The prior READY deployment remains the production alias target until the corrected commit independently reaches READY and aliases are verified.

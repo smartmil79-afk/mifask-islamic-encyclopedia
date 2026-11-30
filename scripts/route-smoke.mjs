@@ -504,7 +504,7 @@ if (fs.existsSync(quranTransliterationReaderFile)) {
     ['fallback source path', 'fallbackBaseUrl'],
     ['transliteration status disclosure', "transliterationStatus==='unavailable'"],
     ['Tanzil attribution', 'Tanzil Project'],
-    ['CC BY attribution caveat', 'direct Tanzil clarification has not been independently obtained'],
+    ['CC BY attribution caveat', 'Direct Tanzil clarification has not been independently obtained'],
     ['source notice mismatch disclosure', '2007–2021 notice'],
     ['no local data import disclosure', 'it is not stored in MIFASK'],
   ];
