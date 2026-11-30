@@ -587,3 +587,11 @@
 - The subsequent status commit `a2607ac1549bc65381f16b76ae22835b3204349c` has deployment `dpl_GVm4WbyT7JqPutnyKnPguABYV3oG`, currently `QUEUED` by exact-SHA lookup. The latest status-only follow-up commit `cd9ac5b2c370c35fe89bfca0d495604164f20282` has deployment `dpl_4fyPfrLWnAroFCRj8mCXW9uExXxt`, currently `BUILDING` by exact-SHA lookup. Neither is claimed READY or assigned aliases.
 - A fresh project alias inventory independently confirms all three official aliases currently resolve to `dpl_3xkzTKDTyYqsVV6TgdCS65YoXMTt`. This supersedes the earlier 08:56 note that still named the previous production deployment `dpl_BzKMLuqpqLAW7Asv8tcwA4Sixdn1`.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+## Phase 17 post-commit deployment state refresh — 2026-11-30 08:59 Africa/Lagos
+
+- A fresh direct deployment lookup now confirms `dpl_4fyPfrLWnAroFCRj8mCXW9uExXxt` has reached `READY`, target `production`, exact Git SHA `cd9ac5b2c370c35fe89bfca0d495604164f20282`, and no alias error. Its deployment-specific alias inventory confirms all three official aliases.
+- This supersedes the earlier transient `BUILDING` observation for `dpl_4fyPfrLWnAroFCRj8mCXW9uExXxt` and the previous alias target `dpl_3xkzTKDTyYqsVV6TgdCS65YoXMTt`.
+- The newest status-reconciliation commit `a29b775db35ca419d00cc99e5d0a51ce6535fb31` has deployment `dpl_GrXqgwXUfpRKTnJhvmd1DXfQs86W`, currently `BUILDING` by exact-SHA lookup. It has not been treated as READY or assigned aliases.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
