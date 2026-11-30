@@ -166,3 +166,14 @@ WHERE n.nspname = 'public'
   AND c.relname IN ('ie_seerah_events','ie_source_imports','ie_quran_surahs','ie_quran_verses','ie_sources')
   AND c.relkind = 'r'
 ORDER BY c.relname;
+
+-- 8. Project-wide encyclopedia RLS coverage (all public ie_* base tables).
+SELECT
+  COUNT(*) AS ie_tables,
+  COUNT(*) FILTER (WHERE c.relrowsecurity) AS rls_enabled,
+  COUNT(*) FILTER (WHERE NOT c.relrowsecurity) AS rls_disabled
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public'
+  AND c.relkind = 'r'
+  AND c.relname LIKE 'ie\\_%' ESCAPE '\\';
