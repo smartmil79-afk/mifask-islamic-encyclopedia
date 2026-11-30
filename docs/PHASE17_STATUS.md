@@ -758,3 +758,30 @@
 - **Production monitoring:** runtime error aggregation (24h) returned no clusters; production error/fatal logs (sampled 30m) returned no entries. These are scoped observations, not proof of zero defects.
 - **Runtime limitation:** authenticated article edit and workflow transitions were not exercised in a signed-in CMS session because approved SSO access remains unavailable. The static build and route smoke do not replace authenticated regression.
 - **Database boundary:** the eight read-only Supabase statements passed; database writes=0. All 35 existing revision snapshots remain unchanged; source/article rows, DDL, grants, policies and RLS remain unchanged. Historical Qur'an-import RLS restriction remains untouched.
+
+
+## Phase 17 execution — Hadith source_refs JSON shape and provenance audit — 2026-11-30 15:12 Africa/Lagos
+
+- **GitHub baseline:** inspected main at `3472c3c6f8ea05fbf05a09d423ad69901fd7f0f7`, current CMS source, route smoke, and prior Phase 17 evidence. Vercel project is `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE` in team `team_3XjjDHHVl6aENUEflRIXXWzd`.
+- **Schema-first Hadith review:** inspected `ie_hadith_collections` and `ie_hadith_books` columns, plus the previously inspected `ie_hadiths` schema. `ie_hadiths.source_refs` is non-null JSONB with an **object** shape; `translations` is JSONB with `translations->'en'` as a string; `grading` and `metadata` are JSONB objects. `ie_hadith_books` has 0 rows; `ie_hadith_collections` has 2.
+- **Important audit correction:** an earlier exploratory metric counted non-array `source_refs` values. That was an incorrect expectation for this schema and must not be described as missing references. The correct object-shaped source reference is present on all 3,754 Hadith rows.
+- **Source-reference coverage:** Malik 1,858/1,858 and Riyad 1,896/1,896 have object-shaped `source_refs`; all four core keys (`number`, `dataset`, `edition`, `source_url`) are present; source number matches `hadith_number` on every row; source URLs are HTTPS. All 1,858 Malik rows have `phase17_source_provenance`; all 1,896 Riyad rows have `phase17_chapter_source`.
+- **Import lineage:** each collection uses one distinct `source_import_id`; both IDs resolve to completed manifests (`malik` and `riyad`, version `2026-11-21`). Dangling IDs=0; non-completed manifests=0. All 3,754 import manifest content hashes remain NULL; no hashes were fabricated.
+- **Metadata shape:** all 3,754 rows have `imported_at`, `imported_from`, `source_dataset`, `independent_copy`, and `reader_api_source` in object-shaped metadata.
+- **Text/editorial gaps:** Malik: Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,858, chapter-number gaps=1,858, chapter-title gaps=1,858, empty grading objects=1,858. Riyad: Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0, empty grading objects=1,896. These gaps were not filled.
+- **Numbering:** Malik has 1,858 distinct numeric Hadith numbers spanning 1–1,858; Riyad has 1,896 spanning 1–1,896. Non-numeric numbers=0. No duplicate numbers.
+- **Rights:** pinned Fawaz Ahmed Hadith API revision `df57907be35291c91ad6a6691180e22ca9920784` contains an Unlicense file, but this does not independently settle rights in underlying Arabic texts and translations. Pinned AhmedBaset/hadith-json revision `70b83d6d21995bb32f8d7271cd75501be5a922a` README says its data was scraped from Sunnah.com; LICENSE lookup at that revision returned 404. Redistribution remains unresolved for Riyad. No Hadith imports or text changes.
+- **Committed audit:** `docs/phase17/audits/phase17-hadith-source_refs-json-shape-and-provenance-audit-20261130-1512.sql` and matching Markdown evidence report. The SQL file was fetched back from GitHub and all 9 read-only statements were executed individually against Supabase; 9/9 returned successfully.
+- **Direct Supabase security check:** 20 public `ie_*` tables, 20 RLS-enabled, 0 disabled. Health advisor lints=0. Security advisor: 30 anonymous-executable SECURITY DEFINER warnings, 31 authenticated-executable warnings, and one RLS-enabled/no-policy finding on `ie_reminder_delivery_logs`. No RLS, policies, grants, DDL, or permissions changed.
+- **Vercel at run time:** direct deployment lookup confirms `dpl_AA733zdDHeWmwt6PqJbC546qwAoq` READY, production target, exact SHA `3472c3c6f8ea05fbf05a09d423ad69901fd7f0f7`, `aliasError=null`. Deployment alias inventory lists all three official aliases. Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m) returned no entries. These are scoped observations. Alias metadata showed an existing shareable-link protection-bypass entry on the main alias; it was not used, created, renewed, exposed, or modified.
+- **Change boundary:** Supabase writes=0; Hadith text/metadata/import records/books/collections changed=0; content hashes/revisions changed=0; DDL/RLS/grants/policies changed=0; no credentials, billing, or alias changes. Authenticated reader/CMS tests remain SSO-blocked; no bypass. Historical Qur'an-import RLS restriction remains untouched.
+
+### Next priorities after 15:12 Hadith provenance audit
+
+1. Use the confirmed JSON object shape for all future `source_refs` audits; do not count non-array objects as missing provenance.
+2. Resolve source rights/edition attribution before further Hadith redistribution or imports.
+3. Investigate Malik's missing text and narrator/book/chapter metadata from licensed, edition-matched sources.
+4. Find authoritative Riyad narrator metadata and resolve local book-number mapping; do not infer it from upstream internal `bookId=13`.
+5. Keep all grading objects empty until authoritative grading evidence is obtained.
+6. Continue Qur'an transliteration rights and Prophet/Seerah/Companion editorial review.
+7. Exercise source-aware CMS revisions only through approved authenticated SSO; never bypass access controls.
