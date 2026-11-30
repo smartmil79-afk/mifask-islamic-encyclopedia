@@ -122,3 +122,23 @@ These are scoped observations, not proof of zero defects. The new Git commit wil
 ## Build failure and correction
 
 The first Git-integrated build for commit 5521199671a7bf5f35443b333a1cd324263844f2 failed in the Next.js compile step with an unexpected end-of-file syntax error in app/admin/page.tsx. The prebuild route/navigation smoke itself passed (73 internal literal links, 28 unique targets, 26 route templates, and required navigation links present). Inspection isolated the syntax error to backslash-escaped template-literal delimiters introduced in the workflow change-note expression. The corrective revision uses ordinary string concatenation and adds an explicit smoke marker for that exact change-note construction. The failed deployment was not promoted and did not replace the existing READY production deployment. The corrected commit must be checked independently before any readiness claim.
+
+
+## Corrective deployment verification
+
+The corrected commit acdd9f5d22400baf5e00ece218f63fd8d45a6ad5 reached Vercel READY as deployment dpl_G38S9XoVGFBdZtjAizaFRdFHDxEf, target production, with no alias error. The deployment-specific alias inventory lists all three official aliases: main application, team alias, and main-branch alias.
+
+Build evidence:
+- Prebuild route/navigation smoke passed: 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, required header/footer links present, category slugs checked.
+- Next.js compilation completed successfully.
+- Type-checking completed sufficiently to proceed to page-data collection.
+- Static page generation completed 79/79.
+- Build completed in 32 seconds and deployment outputs were deployed.
+- The earlier failed deployment dpl_F2Sbamn6FZdksAoyodxejztc6eUs was not promoted and is superseded by the corrected READY deployment.
+
+Production monitoring after deployment:
+- Runtime error aggregation, 24 hours: no clusters.
+- Production error/fatal logs, sampled 30 minutes: no entries.
+These are scoped observations, not proof of zero defects.
+
+The deployment alias inventory includes existing shareable-link protection-bypass metadata on the main alias. This run did not use, create, renew, or modify any bypass. Authenticated reader/CMS testing remains SSO-blocked and was not attempted through a bypass.

@@ -671,3 +671,23 @@
 3. Preserve the two legacy published/unverified rows until an authorized editorial decision is made.
 4. Continue source rights and transliteration licensing, Hadith metadata, and Prophet/Seerah/Companion review.
 5. Complete authenticated reader/CMS regression only with approved SSO access.
+
+
+## Phase 17 execution follow-up — corrected CMS workflow snapshot deployment verified — 2026-11-30 11:32 Africa/Lagos
+
+- **Corrective GitHub main:** commit acdd9f5d22400baf5e00ece218f63fd8d45a6ad5. Corrected app/admin/page.tsx to use a valid string-concatenated workflow change note; route-smoke now checks the exact note, pre-change snapshot-before-update order, and updated_at compare-and-swap guard. Corrected source files and audit report were fetched back from main and blob SHAs verified.
+- **First build attempt:** commit 5521199671a7bf5f35443b333a1cd324263844f2 produced Vercel deployment dpl_F2Sbamn6FZdksAoyodxejztc6eUs in ERROR due an escaped template-literal syntax error in the first patch. Its route smoke passed, but Next.js compile failed. It was not promoted and did not replace production.
+- **Corrected deployment:** dpl_G38S9XoVGFBdZtjAizaFRdFHDxEf reached READY, target production, exact SHA acdd9f5d22400baf5e00ece218f63fd8d45a6ad5, aliasError=null. Its deployment-specific alias inventory independently lists all three official aliases: mifask-islamic-encyclopedia-liha.vercel.app, mifask-islamic-encyclopedia-liha-mifask-team.vercel.app, and mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app.
+- **Build evidence:** route smoke passed 73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, required header/footer links and category slugs. Next.js compiled successfully; type-checking proceeded to page-data collection; static page generation completed 79/79; build outputs deployed in 32 seconds. The build includes /admin, /article/[slug], /companions, /prophets, /quran, /seerah and Hadith routes.
+- **Production monitoring:** runtime error aggregation (24h) returned no clusters; production error/fatal logs (sampled 30m) returned no entries. These are scoped observations.
+- **Alias protection note:** deployment alias metadata reports an existing shareable-link protection-bypass entry on the main alias. This run did not use, create, renew or modify any bypass. Authenticated reader/CMS tests remain SSO-blocked and were not attempted via a bypass.
+- **Supabase advisor snapshot (observed 2026-11-30 10:39 UTC):** health lints=0; security warnings=30 anonymous-executable SECURITY DEFINER and 31 authenticated-executable SECURITY DEFINER, plus one RLS-enabled/no-policy informational finding for ie_reminder_delivery_logs; performance findings=26 unindexed foreign keys, 18 RLS init-plan warnings, nine unused-index notices and 18 multiple-permissive-policy warnings. All 20 public ie_* tables remain RLS-enabled. No security or policy changes.
+- **Change boundary remains:** Supabase writes=0; content/source/revision rows changed=0; schema/RLS/grants/policies changed=0; imports=0; credentials/billing/aliases changed=0. Historical Qur'an-import RLS restriction untouched.
+
+### Next priorities after corrected CMS workflow deployment
+
+1. Design source-link relationship snapshots for future CMS revisions without rewriting existing history.
+2. Keep the 43 article records unverified until qualified reviewers are recorded.
+3. Reconcile the two legacy published/unverified articles through authorized editorial review.
+4. Continue Qur'an transliteration rights, Hadith edition/rights metadata and Prophet/Seerah/Companion review.
+5. Complete authenticated reader/CMS regression only when approved SSO access is available.
