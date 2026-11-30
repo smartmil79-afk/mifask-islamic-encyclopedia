@@ -1018,3 +1018,12 @@
 - Corrected the bootstrap refresh select to `user_id,active,role,display_name` and added a route-smoke source marker for the matching select shape. No database schema or data change was needed.
 - The failed deployment `dpl_EcvgxdYoGLM3NWqi9wAjsH9sFEb5` was not promoted and does not own the main production alias. The prior READY deployment remains production until a corrected exact-SHA deployment reaches READY and aliases are independently verified.
 - Direct policy inspection confirmed `ie_admins` has only a SELECT policy scoped to `user_id = auth.uid()`; no INSERT/UPDATE/DELETE policies are defined. Although table grants exist, RLS blocks authenticated users from self-changing their role through the client. No policy or grant was modified.
+
+
+## Phase 17 build correction — mutable verification payload typing — 2026-11-30 19:45 Africa/Lagos
+
+- The corrected bootstrap query allowed route/navigation smoke to pass again (73 internal links, 28 unique targets, 26 route templates, 0 dynamic hrefs skipped), and Next.js compilation succeeded in 4.4 seconds.
+- TypeScript then reported that the inferred payload's `reviewer_name`, `verified_by`, and `verified_at` fields were typed as the literal `null`, because the initial object intentionally initializes those values to null before the authenticated reviewer decision is applied.
+- Annotated the local mutable CMS update payload as `any` so the post-fetch authorization branch can safely assign the checked authenticated reviewer values. The runtime authorization checks remain in place; no database schema change.
+- Failed deployment `dpl_GouqGBWjo2Ls4SFWYtZzFRfF26Q8` was not promoted. Production aliases remain on the prior verified READY deployment until the next exact-SHA deployment independently reaches READY.
+- No Supabase writes, policy changes, role provisioning, or content updates.
