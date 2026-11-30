@@ -579,3 +579,11 @@
 - The main status/audit commit `a2607ac1549bc65381f16b76ae22835b3204349c` has a Git-integrated production deployment `dpl_GVm4WbyT7JqPutnyKnPguABYV3oG`, currently `QUEUED` per the deployment list filtered by its exact SHA. GitHub's Vercel status is `pending`. It has not been treated as READY and has not received production aliases.
 - The currently verified production deployment remains `dpl_BzKMLuqpqLAW7Asv8tcwA4Sixdn1` (READY, exact SHA `e5e10d7ccc60532c5ff2ee6bc1df4254a041d3f4)); its deployment-specific alias inventory confirms the main application, team and main-branch aliases.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+## Phase 17 post-commit production alias reconciliation — 2026-11-30 08:58 Africa/Lagos
+
+- After the evidence-report commit `3dd7d87d7a3cabc0d4b7edda791eb0d69c5dbc9e`, Git integration created deployment `dpl_3xkzTKDTyYqsVV6TgdCS65YoXMTt`. Direct lookup confirms `READY`, target `production`, exact Git SHA match and no alias error. Its deployment-specific alias inventory lists all three official aliases: main application, team alias and main-branch alias.
+- The subsequent status commit `a2607ac1549bc65381f16b76ae22835b3204349c` has deployment `dpl_GVm4WbyT7JqPutnyKnPguABYV3oG`, currently `QUEUED` by exact-SHA lookup. The latest status-only follow-up commit `cd9ac5b2c370c35fe89bfca0d495604164f20282` has deployment `dpl_4fyPfrLWnAroFCRj8mCXW9uExXxt`, currently `BUILDING` by exact-SHA lookup. Neither is claimed READY or assigned aliases.
+- A fresh project alias inventory independently confirms all three official aliases currently resolve to `dpl_3xkzTKDTyYqsVV6TgdCS65YoXMTt`. This supersedes the earlier 08:56 note that still named the previous production deployment `dpl_BzKMLuqpqLAW7Asv8tcwA4Sixdn1`.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
