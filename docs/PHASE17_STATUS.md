@@ -785,3 +785,26 @@
 5. Keep all grading objects empty until authoritative grading evidence is obtained.
 6. Continue Qur'an transliteration rights and Prophet/Seerah/Companion editorial review.
 7. Exercise source-aware CMS revisions only through approved authenticated SSO; never bypass access controls.
+
+
+## Phase 17 execution — Riyad reader pinned chapter provenance display — 2026-11-30 15:12–15:16 Africa/Lagos
+
+- **Hadith data-shape correction:** the schema-first audit confirms `ie_hadiths.source_refs` is a JSONB object, not an array. All 3,754 rows have object shape, `number`, `dataset`, `edition`, `source_url`; all source numbers match `hadith_number`, and all source URLs are HTTPS. Malik has `phase17_source_provenance` on 1,858/1,858 rows; Riyad has `phase17_chapter_source` on 1,896/1,896. Earlier non-array counts were an incorrect shape expectation, not missing references.
+- **Reader improvement:** `app/hadith/library/[collection]/page.tsx` now displays the pinned Riyad chapter-file provenance for a selected record: upstream introduction/chapter label, file record count, source-local ID range, database Hadith-number range, and a link to the pinned chapter JSON.
+- **Link safety:** the reader accepts only repository `AhmedBaset/hadith-json`, pinned commit `70b83d6d21995bb32f8d7271cd75501be5a922a`, exact `db/by_chapter/other_books/riyad_assalihin/` path, allowlisted `introduction.json` or chapter 1–19 filename, exact raw GitHub URL, 40-character Git blob SHA, integer metadata and a database Hadith number inside the recorded source range. It does not infer a MIFASK book number from upstream internal `book_id=13`.
+- **Rights disclosure:** the Riyad reader now states that the pinned README describes data scraped from Sunnah.com and no LICENSE file was found at the pinned revision; redistribution rights remain unresolved. No Hadith text was added or redistributed by this change.
+- **Regression guard:** `scripts/route-smoke.mjs` checks the object-shaped provenance key, pinned commit, exact chapter filename allowlist, pinned raw URL, selected-record range validation, source-link label and rights warning. A double-escaped filename regex was caught during source inspection and corrected before the latest deployment attempt; the smoke test now checks the exact regex expression.
+- **GitHub commits:** reader implementation `aeb015188efb2eafb650245094fcb2f37d7dd062`; regex correction `6737469241f99b8900847320022384879ec613b9`; exact allowlist regression guard `8bb9ab227832cfc971d16ecd756055347050a79c`. Main and all three modified files were re-read from GitHub.
+- **Supabase verification:** the 9-statement committed SQL audit was fetched back and executed individually; 9/9 succeeded. Malik/Riyad import lineage, metadata keys, source-reference objects, source-number equality, numeric ranges and 20/20 encyclopedia RLS were directly verified. No database writes or Hadith metadata changes occurred.
+- **Vercel:** the prior verified production deployment `dpl_AA733zdDHeWmwt6PqJbC546qwAoq` remains READY on exact SHA `3472c3c6f8ea05fbf05a09d423ad69901fd7f0f7`, with all three official aliases in its deployment inventory. The latest reader/smoke commit `8bb9ab227832cfc971d16ecd756055347050a79c` triggered `dpl_J4X21AJMnu4Shvkf5kMTvLqbSH7w`, currently QUEUED; build events are not yet available. Do not claim the reader change is deployed until this exact-SHA deployment reaches READY and aliases are independently checked.
+- **Runtime health:** current verified production's 24-hour error aggregation returned no clusters; production error/fatal logs in the sampled 30-minute window returned no entries. These are scoped observations. The main alias has an existing shareable-link protection-bypass metadata entry; it was not used, created, renewed, exposed, or modified.
+- **Security/change boundary:** 20/20 public encyclopedia tables retain RLS; health advisor lints=0; security advisor still shows 30 anonymous and 31 authenticated SECURITY DEFINER warnings and one default-deny RLS-enabled/no-policy finding on `ie_reminder_delivery_logs`. No DDL, policies, grants, permissions, credentials, billing or aliases changed. Authenticated reader/CMS testing remains SSO-blocked; no bypass. Historical Qur'an-import RLS restriction remains untouched.
+
+### Next priorities after 15:16 Riyad reader provenance work
+
+1. Verify the exact-SHA Vercel build for `8bb9ab227832cfc971d16ecd756055347050a79c`; inspect build logs if it fails.
+2. Only after READY, independently verify the three official aliases and inspect production runtime health again.
+3. Complete authenticated Riyad reader/CMS regression only with approved SSO access.
+4. Keep Hadith rights unresolved until text/translation permissions and edition attribution are established.
+5. Continue licensed-source investigation for Malik text/narrator/book/chapter gaps and Riyad narrator/book-number metadata.
+6. Continue Qur'an transliteration rights and Prophet/Seerah/Companion editorial review.
