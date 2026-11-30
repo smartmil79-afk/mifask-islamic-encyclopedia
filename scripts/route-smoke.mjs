@@ -450,6 +450,32 @@ if (!fs.existsSync(prophetsIndexFile)) {
   }
 }
 
+
+ // Guard the Riyad reader's per-record chapter provenance link. The database
+ // stores source_refs as an object; only exact pinned chapter paths at the
+ // reviewed commit may be exposed as links. This does not imply redistribution rights.
+const hadithReaderFile = path.join(appDir, 'hadith', 'library', '[collection]', 'page.tsx');
+if (!fs.existsSync(hadithReaderFile)) {
+  problems.push({ file: 'hadith-source-provenance-smoke', href: 'Hadith collection reader', pathname: 'missing page' });
+} else {
+  const hadithReaderSource = fs.readFileSync(hadithReaderFile, 'utf8');
+  const requiredHadithSourceMarkers = [
+    ['object-shaped Riyad source provenance', 'phase17_chapter_source'],
+    ['pinned upstream commit', '70b83d6d21995bb32f8d7271cd75501be5a922a'],
+    ['restricted chapter JSON filename validation', 'introduction|[1-9]|1[0-9]'],
+    ['exact pinned raw-source URL validation', 'raw.githubusercontent.com/AhmedBaset/hadith-json/'],
+    ['database number range validation', 'recordNumber<p.db_hadith_number_first||recordNumber>p.db_hadith_number_last'],
+    ['upstream chapter provenance disclosure', 'Upstream chapter file (source provenance; not a local book-number claim):'],
+    ['pinned chapter file link label', 'Pinned chapter JSON'],
+    ['Riyad redistribution rights warning', 'redistribution rights remain unresolved'],
+  ];
+  for (const [feature, marker] of requiredHadithSourceMarkers) {
+    if (!hadithReaderSource.includes(marker)) {
+      problems.push({ file: 'hadith-source-provenance-smoke', href: feature, pathname: 'pinned source provenance validation or reader disclosure missing' });
+    }
+  }
+}
+
 if (problems.length) {
   console.error('Route/navigation smoke check FAILED:');
   for (const item of problems.slice(0, 30)) console.error('- ' + item.file + ': ' + item.href + ' -> ' + item.pathname);
