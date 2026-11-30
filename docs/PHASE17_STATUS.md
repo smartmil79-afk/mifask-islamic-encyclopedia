@@ -541,3 +541,12 @@
 5. Preserve the five snapshots missing only the slug key.
 6. Continue Hadith rights/metadata, Qur’an transliteration licensing, and Prophet/Seerah editorial work.
 7. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 post-audit deployment verification — 2026-11-30 08:19 Africa/Lagos
+
+- The eight-statement Companion audit commit `9277e6d980ac2380b57c7ea5b46983de6840c629` produced Git-integrated production deployment `dpl_5ZL94yhu7eFSap2b1aDtpyR2x9ao`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, and no alias error.
+- Independent deployment alias inventory lists all three official aliases on that READY deployment: main application, team alias and main-branch alias. No manual alias reassignment or promotion occurred.
+- Runtime error aggregation for the project (24h) returned no clusters; error/fatal runtime logs scoped to deployment `dpl_5ZL94yhu7eFSap2b1aDtpyR2x9ao` (sampled 30m) returned no entries. These are scoped observations only.
+- The preceding Phase 17 status commit `7cb4005f0790fd2c565267068662142321a80105` has a separate Git deployment `dpl_3YsRgY22tG42ztMtdzMxxH9gE8xd`, currently `QUEUED` by exact-SHA deployment lookup. It has not been treated as READY or assigned aliases. The three official production aliases remain verified on `dpl_5ZL94yhu7eFSap2b1aDtpyR2x9ao`.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
