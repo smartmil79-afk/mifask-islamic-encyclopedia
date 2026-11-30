@@ -1001,3 +1001,11 @@
 4. Reconcile Companion textual references and structured source links only with original citation evidence; do not infer missing mappings from count differences.
 5. Replace the two generic landing-page citations only after precise report/verse/edition locators are established.
 6. Continue Qur'an transliteration licensing, Hadith rights/metadata, Prophet, Seerah, and Companion source review.
+
+
+## Phase 17 build correction — reviewer-identity regression smoke — 2026-11-30 19:43 Africa/Lagos
+
+- The first Git-integrated build for `b14aa2c867f01ecc9c201007a298684502a5afd9` failed before Next.js compilation. Vercel build logs identify a JavaScript parse error in `scripts/route-smoke.mjs`: `Identifier 'adminPageFile' has already been declared`. The new reviewer workflow smoke block reused a variable already declared by the existing editorial-integrity smoke.
+- Corrected the new block to use the unique names `reviewerWorkflowAdminFile` and `reviewerWorkflowAdminSource`; the test behavior is unchanged.
+- The failed deployment `dpl_HYeNxqxKSsZgoT4bYy4no36CsCth` was not promoted and owns no production aliases. The previous READY production deployment remains the alias target until a corrected commit independently reaches READY and aliases are verified.
+- No database writes or policy/security changes. The corrected route-smoke commit triggers the normal Git-integrated build; final build status remains pending.

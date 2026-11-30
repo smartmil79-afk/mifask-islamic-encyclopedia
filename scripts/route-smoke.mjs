@@ -565,11 +565,11 @@ if (hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, featured: 
 if (!hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, content: ['Changed text'] })) problems.push({ file: 'verification-content-change-smoke', href: 'article body change', pathname: 'must invalidate prior verification' });
 if (!hasArticleContentChanged(unchangedArticle, { ...unchangedArticle, reference_texts: ['Qur’an 1:2'] })) problems.push({ file: 'verification-content-change-smoke', href: 'reference change', pathname: 'must invalidate prior verification' });
 
-const adminPageFile = path.join(appDir, 'admin', 'page.tsx');
-if (!fs.existsSync(adminPageFile)) {
+const reviewerWorkflowAdminFile = path.join(appDir, 'admin', 'page.tsx');
+if (!fs.existsSync(reviewerWorkflowAdminFile)) {
   problems.push({ file: 'verification-workflow-smoke', href: 'CMS admin page', pathname: 'missing admin page' });
 } else {
-  const adminPageSource = fs.readFileSync(adminPageFile, 'utf8');
+  const reviewerWorkflowAdminSource = fs.readFileSync(reviewerWorkflowAdminFile, 'utf8');
   const requiredVerificationMarkers = [
     ['authenticated reviewer authorization', 'verificationAuthorization({role,requestedStatus:form.verification_status'],
     ['content-change detection', 'hasArticleContentChanged(old,payload)'],
@@ -580,7 +580,7 @@ if (!fs.existsSync(adminPageFile)) {
     ['fresh verification notes after content changes', 'A reviewer must record new verification notes'],
     ['authenticated verification required for publication', '!old.verified_by?.trim()||!old.verified_at'],
   ];
-  for (const [feature, marker] of requiredVerificationMarkers) if (!adminPageSource.includes(marker)) problems.push({ file: 'verification-workflow-smoke', href: feature, pathname: 'required CMS verification safeguard missing' });
+  for (const [feature, marker] of requiredVerificationMarkers) if (!reviewerWorkflowAdminSource.includes(marker)) problems.push({ file: 'verification-workflow-smoke', href: feature, pathname: 'required CMS verification safeguard missing' });
 }
 
 if (problems.length) {
