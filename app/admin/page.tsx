@@ -57,7 +57,26 @@ export default function AdminPage() {
   }
   async function loadAnalytics(){if(!canViewAnalytics){setError('Analytics access is restricted to administrators.');return;}if(!supabase)return;setTab('analytics');const {data,error:e}=await supabase.from('ie_analytics_daily').select('day,event_type,article_slug,event_count').order('day',{ascending:false}).limit(500);if(e)setError('Analytics unavailable: '+e.message);else setAnalyticsRows(data||[]);}
   async function viewHistory(a:Article){if(!supabase)return;setHistoryArticle(a);setHistory([]);setTab('history');const {data,error:e}=await supabase.from('ie_article_revisions').select('revision_number,changed_by,change_note,created_at,snapshot').eq('article_id',a.id).order('revision_number',{ascending:false});if(e)setError(e.message);else setHistory(data||[]);}
-  async function quickStatus(a:Article,status:string){if(!canEdit){setError('Your CMS role does not permit workflow changes.');return;}if(!supabase)return;const usableRefs=usableReferenceCount(a.reference_texts||[]);if(status==='published'&&(a.verification_status!=='verified'||usableRefs<2||!a.reviewer_name?.trim()||!a.verification_notes?.trim())){setError('Publishing requires verified status, at least two references, a named reviewer, and verification notes.');return;}setError('');const {error:e}=await supabase.from('ie_articles').update({status,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq('id',a.id);if(e)setError(e.message);else{setNotice('Status updated: '+status);await loadLibrary();}}
+  async function quickStatus(a:Article,status:string){
+    if(!canEdit){setError('Your CMS role does not permit workflow changes.');return;}
+    if(!supabase)return;
+    setError('');
+    const {data:old,error:loadError}=await supabase.from('ie_articles').select('*').eq('id',a.id).maybeSingle();
+    if(loadError||!old){setError(loadError?.message||'Article not found. Reload the library and retry.');return;}
+    if(old.status===status){setNotice('Article is already in that workflow status.');return;}
+    const usableRefs=usableReferenceCount(old.reference_texts||[]);
+    if(status==='published'&&(old.verification_status!=='verified'||usableRefs<2||!old.reviewer_name?.trim()||!old.verification_notes?.trim())){setError('Publishing requires verified status, at least two references, a named reviewer, and verification notes.');return;}
+    const {data:rev,error:historyError}=await supabase.from('ie_article_revisions').select('revision_number').eq('article_id',a.id).order('revision_number',{ascending:false}).limit(1);
+    if(historyError){setError('Could not load revision history: '+historyError.message);return;}
+    const revision=(rev?.[0]?.revision_number||0)+1;
+    const {error:revisionError}=await supabase.from('ie_article_revisions').insert({article_id:a.id,revision_number:revision,snapshot:old,changed_by:session?.user?.email||'CMS Editor',change_note:\`Workflow status change: \${old.status} → \${status}\`});
+    if(revisionError){setError('Could not create revision snapshot: '+revisionError.message);return;}
+    const {data:updated,error:updateError}=await supabase.from('ie_articles').update({status,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq('id',a.id).eq('updated_at',old.updated_at).select('id').maybeSingle();
+    if(updateError){setError(updateError.message);return;}
+    if(!updated){setError('Article changed after the pre-change snapshot was saved. No workflow update was applied; reload and review history before retrying.');return;}
+    setNotice('Status updated and revision snapshot saved: '+status);
+    await loadLibrary();
+  }
   const shown=articles.filter(a=>(filter==='all'||a.status===filter)&&(!search.trim()||[a.title,a.slug,a.summary||'',a.tags||[]].join(' ').toLowerCase().includes(search.trim().toLowerCase())));
   if(!supabase)return <div className="admin-wrap"><div className="admin-panel"><h1>CMS setup required</h1><p>Set Supabase environment variables in Vercel, then redeploy.</p></div></div>;
   if(checking)return <div className="admin-wrap"><div className="admin-panel">Checking CMS access…</div></div>;

@@ -300,6 +300,44 @@ if (!fs.existsSync(adminPageFile) || !fs.existsSync(editorialIntegrityFile) || !
   for (const [source, feature, marker] of requiredEditorialMarkers) {
     if (!source.includes(marker)) problems.push({ file: 'editorial-source-smoke', href: feature, pathname: 'required editorial audit feature missing' });
   }
+
+  // Workflow shortcut actions must preserve the exact pre-change article row
+  // before changing status and must guard against a concurrent article edit.
+  const quickStatusStart = adminSource.indexOf('async function quickStatus(');
+  const quickStatusEnd = adminSource.indexOf('\n  const shown=', quickStatusStart);
+  const quickStatusSource = quickStatusStart >= 0 && quickStatusEnd > quickStatusStart
+    ? adminSource.slice(quickStatusStart, quickStatusEnd)
+    : '';
+  const snapshotWriteIndex = quickStatusSource.indexOf(".from('ie_article_revisions').insert(");
+  const statusWriteIndex = quickStatusSource.indexOf(".from('ie_articles').update(");
+  if (snapshotWriteIndex < 0 || statusWriteIndex < 0 || snapshotWriteIndex > statusWriteIndex) {
+    problems.push({ file: 'editorial-source-smoke', href: 'workflow status pre-change snapshot', pathname: 'status updates must save the old article snapshot first' });
+  }
+  if (!quickStatusSource.includes('snapshot:old') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)")) {
+    problems.push({ file: 'editorial-source-smoke', href: 'workflow snapshot concurrency guard', pathname: 'pre-change snapshot or compare-and-swap guard missing' });
+  }
+}
+
+// Legacy published/unverified rows remain visible only with an explicit
+// not-verified badge and the article-level editorial limitation notice.
+const articlePageFile = path.join(appDir, 'article', '[slug]', 'page.tsx');
+const publishedContentFile = path.join(root, 'lib', 'published-content.ts');
+if (!fs.existsSync(articlePageFile) || !fs.existsSync(publishedContentFile)) {
+  problems.push({ file: 'published-article-review-smoke', href: 'article page and published-content loader', pathname: 'required file missing' });
+} else {
+  const articlePageSource = fs.readFileSync(articlePageFile, 'utf8');
+  const publishedContentSource = fs.readFileSync(publishedContentFile, 'utf8');
+  const requiredPublishedReviewMarkers = [
+    [publishedContentSource, 'published-only database query', ".eq('status','published')"],
+    [publishedContentSource, 'verification status propagated to reader', "verificationStatus:row.verification_status||'unverified'"],
+    [articlePageSource, 'unverified badge text', 'Sources not yet verified'],
+    [articlePageSource, 'editorial limitations notice', 'not a fatwa or a claim of scholarly consensus'],
+  ];
+  for (const [source, feature, marker] of requiredPublishedReviewMarkers) {
+    if (!source.includes(marker)) {
+      problems.push({ file: 'published-article-review-smoke', href: feature, pathname: 'legacy published review disclosure missing' });
+    }
+  }
 }
 
 // Keep the Adhkar route in a review-only holding state until source rights,
