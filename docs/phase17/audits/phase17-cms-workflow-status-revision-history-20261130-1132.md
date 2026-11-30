@@ -118,3 +118,7 @@ These are scoped observations, not proof of zero defects. The new Git commit wil
 4. Recover historical source and import artifacts before adding hashes or retrospective revisions.
 5. Continue Qur'an transliteration licensing, Hadith edition/rights reconciliation, and Prophet/Seerah/Companion editorial review.
 6. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+## Build failure and correction
+
+The first Git-integrated build for commit 5521199671a7bf5f35443b333a1cd324263844f2 failed in the Next.js compile step with an unexpected end-of-file syntax error in app/admin/page.tsx. The prebuild route/navigation smoke itself passed (73 internal literal links, 28 unique targets, 26 route templates, and required navigation links present). Inspection isolated the syntax error to backslash-escaped template-literal delimiters introduced in the workflow change-note expression. The corrective revision uses ordinary string concatenation and adds an explicit smoke marker for that exact change-note construction. The failed deployment was not promoted and did not replace the existing READY production deployment. The corrected commit must be checked independently before any readiness claim.

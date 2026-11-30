@@ -313,7 +313,7 @@ if (!fs.existsSync(adminPageFile) || !fs.existsSync(editorialIntegrityFile) || !
   if (snapshotWriteIndex < 0 || statusWriteIndex < 0 || snapshotWriteIndex > statusWriteIndex) {
     problems.push({ file: 'editorial-source-smoke', href: 'workflow status pre-change snapshot', pathname: 'status updates must save the old article snapshot first' });
   }
-  if (!quickStatusSource.includes('snapshot:old') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)")) {
+  if (!quickStatusSource.includes('snapshot:old') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)") || !quickStatusSource.includes("change_note:'Workflow status change: '+old.status+' → '+status")) {
     problems.push({ file: 'editorial-source-smoke', href: 'workflow snapshot concurrency guard', pathname: 'pre-change snapshot or compare-and-swap guard missing' });
   }
 }

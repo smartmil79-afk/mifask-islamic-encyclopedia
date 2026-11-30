@@ -69,7 +69,7 @@ export default function AdminPage() {
     const {data:rev,error:historyError}=await supabase.from('ie_article_revisions').select('revision_number').eq('article_id',a.id).order('revision_number',{ascending:false}).limit(1);
     if(historyError){setError('Could not load revision history: '+historyError.message);return;}
     const revision=(rev?.[0]?.revision_number||0)+1;
-    const {error:revisionError}=await supabase.from('ie_article_revisions').insert({article_id:a.id,revision_number:revision,snapshot:old,changed_by:session?.user?.email||'CMS Editor',change_note:\`Workflow status change: \${old.status} → \${status}\`});
+    const {error:revisionError}=await supabase.from('ie_article_revisions').insert({article_id:a.id,revision_number:revision,snapshot:old,changed_by:session?.user?.email||'CMS Editor',change_note:'Workflow status change: '+old.status+' → '+status});
     if(revisionError){setError('Could not create revision snapshot: '+revisionError.message);return;}
     const {data:updated,error:updateError}=await supabase.from('ie_articles').update({status,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq('id',a.id).eq('updated_at',old.updated_at).select('id').maybeSingle();
     if(updateError){setError(updateError.message);return;}
