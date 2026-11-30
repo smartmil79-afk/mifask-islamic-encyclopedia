@@ -454,11 +454,11 @@ if (!fs.existsSync(prophetsIndexFile)) {
  // Guard the Riyad reader's per-record chapter provenance link. The database
  // stores source_refs as an object; only exact pinned chapter paths at the
  // reviewed commit may be exposed as links. This does not imply redistribution rights.
-const hadithReaderFile = path.join(appDir, 'hadith', 'library', '[collection]', 'page.tsx');
-if (!fs.existsSync(hadithReaderFile)) {
+const hadithProvenanceReaderFile = path.join(appDir, 'hadith', 'library', '[collection]', 'page.tsx');
+if (!fs.existsSync(hadithProvenanceReaderFile)) {
   problems.push({ file: 'hadith-source-provenance-smoke', href: 'Hadith collection reader', pathname: 'missing page' });
 } else {
-  const hadithReaderSource = fs.readFileSync(hadithReaderFile, 'utf8');
+  const hadithProvenanceReaderSource = fs.readFileSync(hadithProvenanceReaderFile, 'utf8');
   const requiredHadithSourceMarkers = [
     ['object-shaped Riyad source provenance', 'phase17_chapter_source'],
     ['pinned upstream commit', '70b83d6d21995bb32f8d7271cd75501be5a922a'],
@@ -470,7 +470,7 @@ if (!fs.existsSync(hadithReaderFile)) {
     ['Riyad redistribution rights warning', 'redistribution rights remain unresolved'],
   ];
   for (const [feature, marker] of requiredHadithSourceMarkers) {
-    if (!hadithReaderSource.includes(marker)) {
+    if (!hadithProvenanceReaderSource.includes(marker)) {
       problems.push({ file: 'hadith-source-provenance-smoke', href: feature, pathname: 'pinned source provenance validation or reader disclosure missing' });
     }
   }
