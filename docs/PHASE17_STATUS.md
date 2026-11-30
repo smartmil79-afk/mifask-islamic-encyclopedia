@@ -691,3 +691,28 @@
 3. Reconcile the two legacy published/unverified articles through authorized editorial review.
 4. Continue Qur'an transliteration rights, Hadith edition/rights metadata and Prophet/Seerah/Companion review.
 5. Complete authenticated reader/CMS regression only when approved SSO access is available.
+
+
+## Phase 17 execution — Names of Allah source reconciliation — 2026-11-30 12:44 Africa/Lagos
+
+- **GitHub main/repository:** re-read main at pre-run SHA 92ec2345259202588869c45da3a5b3c87072e68b and status blob 3976b1f0d67659762ada455f05fad47f83d1a729. Added a schema-first read-only audit SQL and evidence report under docs/phase17/audits/.
+- **Source-backed comparison:** fetched UmmahLibrary/ummah-library packages/data/datasets/asma.json at commit 2e0250d136553d0363fc00b6ef247c3cfa7e2f1a, blob 98dcec486f2bc93557eccd0ae7be9a83ab955fd9, version 1.0.0. Compared all 99 records directly with Supabase. Number, Arabic, transliteration and English meaning matched exactly 99/99; missing/extra rows=0; field mismatches=0.
+- **Schema-first Supabase review:** inspected information_schema columns for ie_names_of_allah, ie_source_imports and ie_sources. The names table uses number, arabic, transliteration, meanings JSONB, explanation, metadata JSONB, nullable source_import_id UUID and updated_at. Import manifests and source catalogue columns were inspected before lineage queries.
+- **Coverage:** 99 records numbered 1–99; distinct numbers=99; Arabic/transliteration/English gaps=0; distinct Arabic values=99; distinct transliterations=99; duplicate Arabic/transliteration groups=0. meanings JSONB contains only the en key on 99/99. explanation is empty on 99/99, which matches the pinned source generator's explicit description=\"\" output; the source also emits references=[] for every name, so it does not supply name-specific reference citations.
+- **Editorial state:** all 99 metadata records consistently say pending scholarly review and source-imported-not-scholarly-verified. The enumeration note explicitly says traditional 99-name lists differ. No entry was marked verified.
+- **Provenance gap:** source_import_id is NULL on 99/99; dangling IDs=0; matching ie_source_imports manifests=0; matching ie_sources catalogue entries=0. Exact equality with a current generated source snapshot does not prove historical import date or lineage. No retrospective import ID, hash, timestamp or revision was fabricated.
+- **Source chain:** UmmahLibrary packages/data/ATTRIBUTION.md at the same commit (blob cff4b33253ad320f06e59a079273bb7b907d5dc7) identifies the Names as Qur'an/Sunnah-derived, Arabic/transliteration/English meaning extracted from my-prayers/muslim-data-flutter, dataset licence Apache-2.0, and English meanings pending scholar review. UmmahLibrary's root repository licence is AGPL-3.0, while its data-specific attribution separately labels this dataset Apache-2.0.
+- **Ingest-method evidence:** UmmahLibrary packages/data/scripts/ingest.ts at the same commit (blob 1dceae393f4a74c832975e086dd7d7070edba215) uses the SQLite asset assets/db/muslim_db_v2.7.0.db from my-prayers/muslim-data-flutter, queries name/name_translation for language=en, trims fields, writes empty description and empty references, and validates exactly 99 records. The source SQLite asset blob is 19fd1e4a407a2820d946d45a8fce9336e92326ed at upstream Flutter main commit 6df43672a5306ff6e19b1e29dacfe88cf6385ccb.
+- **Licence discrepancy:** upstream Flutter LICENSE file is Apache License 2.0 (blob ee03e3ba6fcf2aa9f93e3271546b94dc204a0c72), and GitHub repository metadata identifies Apache-2.0; its README nevertheless says MIT. UmmahLibrary's data-specific attribution says Apache-2.0. This conflict requires upstream clarification before further redistribution/re-import. No content import or licence conclusion beyond recorded evidence.
+- **Direct SQL verification:** fetched the exact committed audit SQL back from GitHub and executed all eight SELECT statements individually. Schema, coverage, meaning keys, metadata state, duplicate values, import/catalog lineage, project-wide RLS and table-specific RLS all returned successfully. Supabase health advisor lints=0.
+- **Security:** 20 public ie_* tables, 20 RLS-enabled, zero disabled; ie_names_of_allah RLS=true. No DDL, RLS, policy, grant, credential or auth change. No database writes; no write-triggered logs.
+- **Vercel at run time:** direct deployment lookup confirms dpl_9qdnq1odEg6737FAR11t2HvPdpUb READY, target production, exact SHA 92ec2345259202588869c45da3a5b3c87072e68b, aliasError=null. Deployment record lists all three official aliases. Runtime error aggregation (24h) returned no clusters; production error/fatal logs (30m) returned no entries. These are scoped observations.
+- **Change boundary:** Supabase writes=0; names/import/source records changed=0; hashes/revisions changed=0; DDL/RLS/grants/policies changed=0; credentials/billing/aliases changed=0. Authenticated reader/CMS tests remain SSO-blocked; no bypass. Historical Qur'an-import RLS restriction remains untouched.
+
+### Next priorities after 12:44 Names of Allah audit
+
+1. Obtain upstream clarification for the MIT README versus Apache LICENSE discrepancy before any further redistribution.
+2. Recover original MIFASK source/import artifacts and historical timestamp before considering source_import_id, manifest or hash backfills.
+3. Keep all 99 English meanings pending qualified scholarly review; preserve the enumeration caveat.
+4. Continue Qur'an transliteration licensing, Hadith edition/rights and metadata, and Prophet/Seerah/Companion editorial audits.
+5. Complete authenticated reader/CMS regression only when approved SSO access is available.
