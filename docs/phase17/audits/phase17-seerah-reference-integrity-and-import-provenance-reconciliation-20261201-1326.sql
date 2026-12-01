@@ -137,4 +137,4 @@ FROM pg_class c
 JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public'
   AND c.relkind = 'r'
-  AND c.relname LIKE 'ie\_%' ESCAPE '\\';
+  AND left(c.relname, 3) = 'ie_';
