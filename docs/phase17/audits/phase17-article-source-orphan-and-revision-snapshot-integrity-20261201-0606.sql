@@ -1,0 +1,15 @@
+SELECT 'article_status' AS audit, count(*) AS total, count(*) FILTER (WHERE status='published') AS published, count(*) FILTER (WHERE verification_status='verified') AS verified, count(*) FILTER (WHERE verified_by IS NOT NULL) AS verified_by_present, count(*) FILTER (WHERE verified_at IS NOT NULL) AS verified_at_present FROM public.ie_articles;
+
+SELECT 'article_sources' AS audit, count(*) AS links, count(*) FILTER (WHERE s.id IS NULL) AS dangling_links, count(*) FILTER (WHERE NULLIF(btrim(ias.citation_detail),'') IS NULL) AS citation_detail_gaps, count(DISTINCT (ias.article_id,ias.source_id)) AS distinct_pairs FROM public.ie_article_sources ias LEFT JOIN public.ie_sources s ON s.id=ias.source_id;
+
+SELECT 'source_catalog' AS audit, count(*) AS total, count(*) FILTER (WHERE url IS NULL) AS null_url, count(*) FILTER (WHERE url IS NOT NULL AND NOT (url ~* '^https://')) AS non_https, count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM public.ie_article_sources l WHERE l.source_id=ie_sources.id)) AS unlinked FROM public.ie_sources;
+
+SELECT 'revision_snapshots' AS audit, count(*) AS total, count(DISTINCT article_id) AS articles_with_revisions, count(*) FILTER (WHERE snapshot IS NULL OR snapshot='null'::jsonb) AS null_snapshots, count(*) FILTER (WHERE jsonb_typeof(snapshot) <> 'object') AS non_object_snapshots, count(*) FILTER (WHERE snapshot ? 'reference_texts') AS has_reference_texts, count(*) FILTER (WHERE snapshot ? 'verification_status') AS has_verification_status, count(*) FILTER (WHERE snapshot ? 'verified_by') AS has_verified_by_key FROM public.ie_article_revisions;
+
+SELECT 'revision_number_integrity' AS audit, count(*) AS total, count(*) FILTER (WHERE revision_number IS NULL OR revision_number<1) AS invalid_numbers, count(*) - count(DISTINCT (article_id,revision_number)) AS duplicate_article_revision_pairs FROM public.ie_article_revisions;
+
+SELECT COALESCE(snapshot->>'verification_status','<missing>') AS historical_status, count(*) AS revisions, count(*) FILTER (WHERE NULLIF(snapshot->>'verified_by','') IS NOT NULL) AS with_nonnull_verified_by, count(*) FILTER (WHERE NULLIF(snapshot->>'verified_at','') IS NOT NULL) AS with_nonnull_verified_at, count(*) FILTER (WHERE NULLIF(snapshot->>'verification_notes','') IS NOT NULL) AS with_verification_notes FROM public.ie_article_revisions GROUP BY 1 ORDER BY 1;
+
+SELECT 'imports' AS audit, count(*) AS total, count(*) FILTER (WHERE content_hash IS NULL) AS null_content_hash, count(*) FILTER (WHERE source_manifest IS NULL OR source_manifest='null'::jsonb) AS null_manifest, count(*) FILTER (WHERE source_manifest ? 'source_hash') AS manifest_has_source_hash_key, count(*) FILTER (WHERE NULLIF(source_manifest->>'source_hash','') IS NULL) AS empty_source_hash FROM public.ie_source_imports;
+
+SELECT 'ie_rls' AS audit, count(*) AS total_ie_tables, count(*) FILTER (WHERE c.relrowsecurity) AS rls_enabled, count(*) FILTER (WHERE NOT c.relrowsecurity) AS rls_disabled FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND left(c.relname,3)='ie_';
