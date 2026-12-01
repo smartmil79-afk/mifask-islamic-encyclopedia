@@ -132,3 +132,9 @@ JOIN public.ie_sources s ON s.id=l.source_id
 WHERE c.slug='companions'
   AND s.source_type='quran'
 ORDER BY a.slug,s.title;
+
+-- Audit 11
+SELECT count(*) AS dedicated_ie_companions_table_count
+FROM information_schema.tables
+WHERE table_schema='public'
+  AND table_name='ie_companions';
