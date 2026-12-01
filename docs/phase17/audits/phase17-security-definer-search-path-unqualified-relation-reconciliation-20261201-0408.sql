@@ -7,18 +7,9 @@ SELECT
   count(*) AS security_definer_functions,
   count(*) FILTER (WHERE has_function_privilege('anon', p.oid, 'EXECUTE')) AS anon_executable,
   count(*) FILTER (WHERE has_function_privilege('authenticated', p.oid, 'EXECUTE')) AS authenticated_executable,
-  count(*) FILTER (WHERE EXISTS (
-    SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x
-    WHERE x = 'search_path=public'
-  )) AS search_path_public,
-  count(*) FILTER (WHERE EXISTS (
-    SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x
-    WHERE x = 'search_path=""'
-  )) AS search_path_empty,
-  count(*) FILTER (WHERE EXISTS (
-    SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x
-    WHERE x = 'search_path=pg_catalog'
-  )) AS search_path_pg_catalog,
+  count(*) FILTER (WHERE EXISTS (SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x WHERE x = 'search_path=public')) AS search_path_public,
+  count(*) FILTER (WHERE EXISTS (SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x WHERE x = 'search_path=""')) AS search_path_empty,
+  count(*) FILTER (WHERE EXISTS (SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x WHERE x = 'search_path=pg_catalog')) AS search_path_pg_catalog,
   max(array_to_string(p.proconfig, ' | ')) FILTER (WHERE p.proname = 'ie_record_analytics') AS ie_record_analytics_config
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -41,10 +32,7 @@ WITH sd AS (
   FROM pg_proc p
   JOIN pg_namespace n ON n.oid = p.pronamespace
   WHERE n.nspname = 'public' AND p.prosecdef
-    AND EXISTS (
-      SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x
-      WHERE x = 'search_path=public'
-    )
+    AND EXISTS (SELECT 1 FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) x WHERE x = 'search_path=public')
 ),
 tokens AS (
   SELECT sd.proname, sd.identity_arguments,
@@ -52,7 +40,7 @@ tokens AS (
   FROM sd
   CROSS JOIN LATERAL regexp_matches(
     sd.definition,
-    '\m(FROM|JOIN|UPDATE|INTO)\s+(?:ONLY\s+)?("?[\\w$]+"?)',
+    '\m(FROM|JOIN|UPDATE|INTO)\s+(?:ONLY\s+)?("?[A-Za-z_][A-Za-z0-9_$]*"?)',
     'gi'
   ) AS m
 ),
