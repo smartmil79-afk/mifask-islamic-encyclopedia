@@ -1411,3 +1411,13 @@
 4. Preserve both source orders 28 and 32 pending qualified review of their distinct citations.
 5. Keep the six local Qur'anic dua index rows review-pending and all 40 transliteration gaps explicit.
 6. Continue Hadith rights/metadata, Qur'an transliteration licensing, Prophet/Seerah/Companion editorial review and approved-SSO reader regression.
+
+
+## Phase 17 post-commit Vercel verification — 2026-12-01 08:45 Africa/Lagos
+
+- The final 11-statement audit SQL commit `a214d9fd50bfc8d57b9c0ab1dd141060d7a629bf` triggered Git-integrated production deployment `dpl_CLsAw8MphN95qmAF7UrTGkZSUpfA`. Direct deployment lookup confirms **READY**, target `production`, exact Git SHA match and `aliasError=null`.
+- Independent current alias inventory maps all three official aliases to `dpl_CLsAw8MphN95qmAF7UrTGkZSUpfA`: main application, team alias and main-branch alias. No manual promotion or alias reassignment occurred.
+- Runtime error aggregation (24h) returned no clusters. Production error/fatal runtime logs scoped to `dpl_CLsAw8MphN95qmAF7UrTGkZSUpfA` for the sampled 30-minute window returned no entries. These are scoped observations only.
+- Evidence-report commit `a9ac0b62c26fc36e6b1b60158d796221f8d5f955` has deployment `dpl_DKbEGHeZ5smtwoKhzmRnNvwit9AN`, currently **BUILDING** at direct check.
+- The preceding status commit `ed411623b3517e64e7f1ca2b4e47e5d8645f9b74` has deployment `dpl_CLm3eMi58g7ABFrrngr1juWERShg`, currently **QUEUED**; GitHub Vercel status is pending. Neither is claimed READY or used as the verified alias owner.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
