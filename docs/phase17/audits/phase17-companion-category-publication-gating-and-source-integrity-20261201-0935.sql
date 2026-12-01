@@ -138,3 +138,12 @@ SELECT count(*) AS dedicated_ie_companions_table_count
 FROM information_schema.tables
 WHERE table_schema='public'
   AND table_name='ie_companions';
+
+-- Audit 12
+SELECT count(*) AS ie_tables,
+       count(*) FILTER (WHERE relrowsecurity) AS rls_enabled,
+       count(*) FILTER (WHERE NOT relrowsecurity) AS rls_disabled
+FROM pg_class
+WHERE relnamespace='public'::regnamespace
+  AND relkind='r'
+  AND left(relname,3)='ie_';
