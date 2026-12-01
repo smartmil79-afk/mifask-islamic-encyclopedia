@@ -103,3 +103,32 @@ LEFT JOIN pg_class c
  AND c.relnamespace='public'::regnamespace
 GROUP BY t.table_name
 ORDER BY t.table_name;
+
+-- Audit 9
+SELECT count(r.id) AS companion_revisions,
+       count(DISTINCT r.article_id) AS articles_with_revisions,
+       count(*) FILTER (WHERE jsonb_typeof(r.snapshot)='object') AS object_snapshots,
+       count(*) FILTER (WHERE r.snapshot ? 'verification_status') AS snapshots_with_verification_status,
+       count(*) FILTER (WHERE r.snapshot->>'verification_status'='verified') AS verified_snapshots,
+       count(*) FILTER (WHERE r.changed_by IS NOT NULL AND btrim(r.changed_by)<>'') AS attributed_revisions,
+       count(*) FILTER (WHERE r.change_note IS NOT NULL AND btrim(r.change_note)<>'') AS revisions_with_change_notes
+FROM public.ie_article_revisions r
+JOIN public.ie_articles a ON a.id=r.article_id
+JOIN public.ie_categories c ON c.id=a.category_id
+WHERE c.slug='companions';
+
+-- Audit 10
+SELECT a.slug,
+       a.title AS article_title,
+       s.title AS source_title,
+       s.citation,
+       s.url,
+       l.citation_detail,
+       a.reference_texts
+FROM public.ie_articles a
+JOIN public.ie_categories c ON c.id=a.category_id
+JOIN public.ie_article_sources l ON l.article_id=a.id
+JOIN public.ie_sources s ON s.id=l.source_id
+WHERE c.slug='companions'
+  AND s.source_type='quran'
+ORDER BY a.slug,s.title;
