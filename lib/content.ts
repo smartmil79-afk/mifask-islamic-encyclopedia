@@ -63,5 +63,8 @@ export const articles: Article[] = [
 ];
 
 export function getCategory(id: string) { return categories.find((c) => c.id === id); }
-export function getArticle(id: string) { return articles.find((a) => a.id === id); }
+export function getArticle(id: string) {
+  const article = articles.find((a) => a.id === id);
+  return article ? { ...article, verificationStatus: article.verificationStatus ?? 'unverified' } : undefined;
+}
 export function articlesForCategory(categoryId: string) { const category = getCategory(categoryId); return articles.filter((a) => category && (a.category === category.title || (categoryId === 'prophets' && a.category === 'The Prophets'))); }

@@ -1474,3 +1474,29 @@
 3. Preserve the Apache-2.0 dataset-specific attribution and the parent repository's AGPL-3.0-only notice.
 4. Add explanations or per-name references only from authoritative sources with edition-level citations and a revision-preserving review path.
 5. Continue Phase 17 with other source, Hadith, Qur'an, Prophet, Seerah, Companion and security audits while these review gates remain open.
+
+
+## Phase 17 execution — source catalog, publication transparency and static fallback verification — 2026-12-01 12:05 Africa/Lagos
+
+- **GitHub main/repository:** pre-run main `adf95c5b1bdb677e5af13e2fe05272ea4a3f4d17`; status blob `dd7d839f344ed298c47394c827000a56cb515875`. Inspected `lib/published-content.ts`, `app/article/[slug]/page.tsx`, `app/category/[slug]/page.tsx`, `app/explore/page.tsx`, `components/ArticleCard.tsx`, `lib/content.ts` and `scripts/route-smoke.mjs`.
+- **Schema-first Supabase review:** verbose table inspection confirmed exact columns/types/FKs for `ie_sources` (56 rows), `ie_article_sources` (70), `ie_articles` (43), `ie_article_revisions` (35) and `ie_source_imports` (18). All are RLS-enabled. No DDL.
+- **Source catalog:** types: book 2 (both intentional NULL-URL placeholders), hadith 16, quran 8, scholar 6, website 24. 54/54 non-placeholder URLs are HTTPS; non-HTTPS=0; duplicate normalized URLs=0. Missing title/citation/notes/reliability_note=0.
+- **Unlinked source records:** 5: two generic book placeholders; Jaguar16 metadata-only candidate (CC0 structured data noted separately from rights-restricted English translations; no exact asset reconciliation); Qur'an 24:11 contextual pointer; Tanzil transliteration rights-review pointer. No source links or imports were inferred.
+- **Article-source integrity:** 70 links; missing article/source joins=0; missing citation details=0; linked source URLs missing=0; linked non-HTTPS=0; duplicate normalized source URL groups=0. All 43 articles have at least one source. 2 published/unverified articles have 2 and 3 source links; 41 review/unverified articles have 1–4 each.
+- **Rights-note search:** 10 source notes and five reliability notes mention licensing/rights/permission terms; 13 notes and two reliability notes contain unresolved/unclear/pending language. This is free-text coverage only, not a structured legal clearance status.
+- **Publication review:** both published rows have NULL reviewer and verification timestamp. The Five Pillars article's two Hadith links are collection landing pages with exact edition/locator review pending. The Hadith overview's three links are secondary references, not primary Hadith texts or grading authorities. Public pages show the unverified status and source disclaimer; no DB status was changed.
+- **Static fallback finding and fix:** 52 static article objects exist in `lib/content.ts`, three featured; none has an explicit per-object verificationStatus or sourceLinks. Article cards already default to “Not verified”, but static article detail fallback previously omitted the badge because `getArticle()` returned the raw object. Updated `getArticle()` to default missing status to `unverified` while preserving explicit values. Added route-smoke assertions for this default and detail-page badge rendering. Presentation-only change; no content or DB status changed.
+- **Import manifests:** 18 total, 17 completed; all 18 lack content_hash and source_manifest.source_hash. No hashes fabricated.
+- **Read-only SQL:** 11 statements in the committed audit file; each fetched back from GitHub and executed individually against Supabase. Source counts, URL duplicates, unlinked rows, join integrity, article coverage, rights-note coverage, host distribution, RLS, verification states, manifest hashes and published article source detail all returned successfully.
+- **Security:** public `ie_*` tables=20, RLS-enabled=20, disabled=0. No grants, policies, functions, auth settings or RLS changes. Historical Qur'an-import RLS restriction untouched. Authenticated reader/CMS tests remain SSO-blocked; no bypass.
+- **Vercel at run start:** `dpl_F2Ask5LCTK6k67HFaAmirn8ej9pn` directly verified READY/production on exact SHA `adf95c5b1bdb677e5af13e2fe05272ea4a3f4d17`; its alias inventory lists main application, team and main-branch aliases. Runtime error aggregation (24h)=no clusters; sampled production error/fatal logs (30m)=no entries. These are scoped observations. New commit deployment is checked separately by exact SHA; no READY or alias claim until verified.
+- **Change boundary:** database writes=0; imports=0; DDL/RLS/grants/policies/functions/auth/billing/aliases changed=0. Only source audit documents, static article-detail verification default and route-smoke assertions changed. No religious content, citations, rights clearance, reviewer identity or scholarly verification fabricated.
+
+### Next priorities after 2026-12-01 12:05 Africa/Lagos
+
+1. Keep both published database articles explicitly unverified pending exact citations and qualified review.
+2. Resolve exact edition/locator for the Five Pillars Hadith references; preserve the secondary-only scope of the Hadith overview references.
+3. Identify the two placeholder book records only from genuine editorial evidence.
+4. Obtain rights/field-level validation before any Jaguar16 import or Tanzil transliteration use.
+5. Recover original import artifacts before creating historical source-import links or hashes.
+6. Continue Prophet, Seerah and Companion editorial verification and controlled SECURITY DEFINER hardening.

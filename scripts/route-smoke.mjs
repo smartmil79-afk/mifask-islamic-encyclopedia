@@ -121,6 +121,15 @@ if (fs.existsSync(categoriesFile)) {
   }
 }
 
+const staticArticleSource = fs.readFileSync(categoriesFile, 'utf8');
+if (!staticArticleSource.includes("verificationStatus: article.verificationStatus ?? 'unverified'")) {
+  problems.push({ file: 'lib/content.ts', href: 'getArticle() fallback', pathname: 'static article detail must default to unverified' });
+}
+const articleDetailFile = path.join(appDir, 'article', '[slug]', 'page.tsx');
+if (!fs.existsSync(articleDetailFile) || !fs.readFileSync(articleDetailFile, 'utf8').includes('article.verificationStatus&&<div')) {
+  problems.push({ file: 'article-detail-verification-smoke', href: 'verification status badge', pathname: 'article detail must render explicit verification status' });
+}
+
 for (const route of coreRoutes) {
   if (!routeTemplates.some((template) => matchesRoute(template, route))) {
     problems.push({ file: 'core-route-inventory', href: route, pathname: route });
