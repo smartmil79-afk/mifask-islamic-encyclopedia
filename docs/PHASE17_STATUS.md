@@ -1670,3 +1670,12 @@
 5. Enforce reviewer identity and role at the database boundary, invalidate verification after scholarly-content changes, and make article/revision snapshot writes atomic.
 6. Keep all 43 articles unverified; do not reconstruct the 35 legacy source snapshots.
 7. Continue Qur'an transliteration licensing, Hadith rights/metadata, and Prophet/Seerah/Companion editorial work. Authenticated reader/CMS regression remains SSO-blocked.
+
+
+## Phase 17 post-commit Vercel verification — IE default ACL audit — 2026-12-01 16:38 Africa/Lagos
+
+- Read-only SQL commit `cc4c5cc465e44cbbed4ed2f3431bf8daa9a08b15` produced Git-integrated production deployment `dpl_QirmRaer8CjNwdVY98XaPTUz6LcU`; exact SHA match and state READY in the exact-SHA deployment listing.
+- Evidence-report commit `9a7d53d7046d8b8bdc203490318136ca3308057c` produced deployment `dpl_EbX5WuCRBsGRfgwKEb97jfYzbTQ1`. Direct deployment lookup confirms READY, target production, exact SHA and `aliasError=null`. The deployment's alias inventory and three separate alias lookups independently confirm the main application, team alias and main-branch alias all resolve to `dpl_EbX5WuCRBsGRfgwKEb97jfYzbTQ1`. No manual promotion or alias reassignment occurred.
+- The subsequent status-document commit `8db9036af9ecbcd058f39e33f2e920dcb36c2edb` produced `dpl_5RG6WKGvsXoZZ9aADgdnQBHJhXDu`, exact SHA match, target production, state BUILDING; GitHub Vercel status remains pending. Build events show Git clone completed, dependency installation completed, and `npm run build` started. This deployment is not claimed READY and no aliases are claimed for it. The verified alias owner remains `dpl_EbX5WuCRBsGRfgwKEb97jfYzbTQ1`.
+- After the READY report deployment, runtime error aggregation (24h) returned no clusters and sampled production error/fatal logs (30m) returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
