@@ -1,3 +1,12 @@
+## Phase 17 post-commit Vercel verification — 2026-12-01 23:18 Africa/Lagos
+
+- The nine-statement Companion Salman audit SQL commit `be5aeb02834f54615055a2f5bc9ff9b5a6c3c98a` triggered Git-integrated production deployment `dpl_HbTANnw3gMoyAtHrJJoqMPmbwwkj`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, no alias error, and all three official aliases in the deployment alias array (main application, team alias and main-branch alias). GitHub's Vercel commit status is `success`.
+- The subsequent status-document commit `6a39c3d5bb5e4a117e3018f933be4c473ffc14c6` triggered deployment `dpl_9QzyRgodHFtBAPysX2VXaFeBMdNG`, which was `QUEUED` when directly checked; its GitHub Vercel status was `pending`. It has not been treated as READY and no aliases are claimed for it. The verified audit deployment `dpl_HbTANnw3gMoyAtHrJJoqMPmbwwkj` remains the confirmed alias owner.
+- Correct Vercel project ID from the deployment record: `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Correct-project runtime error aggregation for 24h returned no clusters; sampled 30-minute production error/fatal logs returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+
 ## Phase 17 execution — Companion Salman draft overlap and revision-count correction — 2026-12-01 23:18 Africa/Lagos
 
 - **GitHub main/repository:** inspected `smartmil79-afk/mifask-islamic-encyclopedia` on `main`. Pre-run main `8c43b0e0f5b215d6a456230ed0fa1f65d53f7605`; pre-run status blob `fc9df1d6694aaf99323679666d2cf8c7829512e5`. Added read-only SQL `docs/phase17/audits/phase17-companion-salman-draft-overlap-and-revision-count-correction-20261201-2318.sql`, commit `be5aeb02834f54615055a2f5bc9ff9b5a6c3c98a`, blob `d7e8ce29addc95801e954ac215d04272dda7ace6`. Added evidence report `docs/phase17/audits/phase17-companion-salman-draft-overlap-and-revision-count-correction-20261201-2318.md`, commit `ebb20d447e18852a40ee6867455d321935480c54`, blob `ff8b58190608cb54e63594a655ec93aba569712f`.
