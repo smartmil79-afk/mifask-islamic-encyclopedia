@@ -1533,3 +1533,13 @@
 2. Keep all nine Seerah entries reference-only, undated and unverified until qualified editorial review.
 3. Preserve the current distinction between Qur'an and tafsir source references.
 4. Continue Hadith edition/licensing and metadata reconciliation, Qur'an transliteration rights review, Prophet/Companion editorial work and controlled SECURITY DEFINER remediation.
+
+
+## Phase 17 post-commit Seerah audit verification — 2026-12-01 13:26 Africa/Lagos
+
+- **Audit/test commit:** `8426fefdc49a3b3632376b6a58e5afc262095021`. Vercel Git integration created `dpl_6VVWxVZbwTVTgZVniWEQViSVRAhi`, directly verified READY, production target, exact SHA match; GitHub Vercel status=success. Its independent deployment alias inventory contains all three official aliases (main, team, main-branch).
+- **SQL file correction:** the first audit commit's final RLS selector was simplified in follow-up commit `4a97b2a9b834f30b062f5a84a6d129bf664ba2d4` to `left(c.relname, 3) = 'ie_'`. The corrected SQL file was fetched back from GitHub (blob `b4ecc5760e212ea86a51405b3b70a3a4e9a9d8fd`) and all nine statements were executed individually against live Supabase; all returned successfully.
+- **Build regression evidence:** the follow-up commit's deployment `dpl_4pLzVi8VE3ajbfvVhpic8S73o5T8` is BUILDING, exact SHA match. Its build log confirms `prebuild` ran `node scripts/route-smoke.mjs` and the expanded route/navigation smoke passed: 73 internal literal links, 28 unique targets, 26 route templates, required navigation/category checks. Next.js build had started at the last inspection; deployment is not claimed READY and no aliases are claimed for it.
+- **Current verified alias owner at this checkpoint:** `dpl_6VVWxVZbwTVTgZVniWEQViSVRAhi` remains the independently verified READY deployment with all three official aliases. No manual promotion or alias reassignment occurred.
+- No database writes or write-triggered log checks were needed; all Supabase operations were SELECT-only. No SSO bypass, billing change, credential use or quota workaround.
+
