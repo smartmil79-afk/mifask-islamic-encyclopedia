@@ -1293,3 +1293,25 @@
 - Deployment alias inventory lists all three official aliases on dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3: main application, team alias and main-branch alias. No manual promotion or alias reassignment occurred.
 - Runtime error aggregation after this deployment became READY returned no clusters over 24 hours. Production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
 - The subsequent status-document commit 1ebe4d23b8953d7b37f6a6371dc9295d71657810 has deployment dpl_FaXpeV7Q4tJCircifL3PLUFYvjot, still BUILDING at the latest exact-SHA check; no READY or alias claim is made for it.
+
+
+## Phase 17 execution — article source orphan and revision snapshot integrity — 2026-12-01 06:06 Africa/Lagos
+
+- **GitHub main:** pre-run head `2b3c053e95ae404c4ee348b7b5775e45a26a4313`; current status file was re-fetched from main before update (blob `7cde8474040b4ff1a34b9ffe008524f859d678ef`). Added read-only SQL `docs/phase17/audits/phase17-article-source-orphan-and-revision-snapshot-integrity-20261201-0606.sql` and evidence report `docs/phase17/audits/phase17-article-source-orphan-and-revision-snapshot-integrity-20261201-0606.md`; both were fetched back and matched their committed contents.
+- **Schema-first Supabase review:** inspected verbose public table metadata before queries. Confirmed exact columns for `ie_articles`, `ie_article_sources`, `ie_sources`, `ie_article_revisions`, `ie_source_imports`, and `pg_class/pg_namespace` RLS inspection. No schema changes.
+- **Article/source integrity:** 43 articles; 2 published; 0 verified; 0 current non-NULL verified_by; 0 current non-NULL verified_at. 70 article/source links, 70 distinct pairs, 0 dangling links, 0 citation-detail gaps. Source catalog 56; 2 NULL-URL placeholders; 0 non-HTTPS; 5 unlinked source rows.
+- **Five unlinked sources inspected:** two generic book placeholders explicitly lacking exact work/edition/author/locator; Jaguar16 Open Hadith Data metadata candidate (CC0 structured metadata only, English translations rights unresolved, no field-level matching or import); Qur'an 24:11 reference pointer whose note says Aisha is contextual and not named in the verses; Tanzil English transliteration candidate with redistribution permission unconfirmed. All five remain unlinked; no relationship inferred.
+- **Revision snapshots:** 35 revisions across 28 articles; 0 NULL or non-object snapshots; 35 have content/title/reference_texts/verification_status keys; all 35 historical statuses are unverified; 27 have non-empty verification notes. 0 non-NULL verified_by values and 0 non-NULL verified_at values. Fourteen snapshots contain each of those keys but values are NULL; key presence is not reviewer evidence. Revision numbers: 35 valid positive values, 0 duplicate article/revision pairs. Snapshot fields are non-uniform (summary 30, Arabic text 16, tags 20, source_ids 5); no rewrite/backfill.
+- **Import provenance:** 18 manifests; 18 NULL content_hash; 0 null manifests; 2 source_manifest objects contain source_hash key, but all 18 have empty or absent source_hash values. No retrospective hashes fabricated.
+- **RLS:** 20 public ie_* tables, 20 RLS enabled, 0 disabled. Eight committed SQL statements were fetched back and executed individually; all passed. SQL is SELECT-only. No writes, DDL, grant, policy or RLS changes.
+- **Logs:** corrected Supabase unified-log query for 04:55–05:08 UTC returned 3 pgbouncer rows only. Initial exploratory query referenced a non-existent top-level `level` field; corrected query uses `log_attributes['level']`. Returned pgbouncer rows had no level value; this is not a comprehensive zero-error log result.
+- **Vercel:** latest main commit at start `2b3c053e95ae404c4ee348b7b5775e45a26a4313`; Git-integrated production deployment `dpl_BYPMjT7MmdmssEWZddUNzUMS4Xux` is READY, exact SHA match, `aliasError=null`. Deployment alias inventory lists main application, team and main-branch aliases. Runtime errors (24h): no clusters; sampled production error/fatal logs (30m): no entries. These are scoped observations only.
+- **Change boundary:** database writes=0; imports=0; content/revision snapshots unchanged; DDL/RLS/policies/grants unchanged; no credentials, billing changes, SSO bypass, manual promotion, alias reassignment or quota workaround. Historical Qur'an-import RLS restriction remains untouched.
+
+### Next priorities after 06:06 article/revision audit
+
+1. Keep all 43 articles unverified until qualified review; historical snapshots do not show non-NULL reviewer identity or verification time.
+2. Keep five unlinked source records unlinked until exact works, licensing and article relevance are established.
+3. Recover original import files before adding hashes or source lineage.
+4. Continue Hadith rights/metadata, Qur'an transliteration licensing, Prophet/Seerah/Companion review.
+5. Complete authenticated reader/CMS regression only through approved SSO access.
