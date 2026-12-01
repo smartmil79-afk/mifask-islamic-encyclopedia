@@ -1750,3 +1750,12 @@
 5. Retain grouped public presentation and its existing route-smoke safeguards.
 6. Continue Qur'an transliteration licensing, Hadith rights/metadata, Seerah and Companion review without incompatible imports.
 7. Keep the historical Qur'an-import RLS restriction unchanged; authenticated reader/CMS tests remain SSO-blocked.
+
+
+## Phase 17 post-commit verification — Prophet reference-array audit — 2026-12-01 18:46 Africa/Lagos
+
+- Status-document commit `77f7d103ffed7e119c10230eb2e18e5e9ddeb35d` was fetched back from GitHub; the updated status blob is `ed7d3304aa6a4e4a9efc21c3fd2228cc4f80246c`. The new Prophet audit section is present in the re-read file.
+- SQL audit commit `2999a8309d37e338f5bbce3cf7c295f51438a4f7` and report commit `bd0ab355b8b351b136769bf05fb146c9f6e1a5be` are on the default branch. The fetched-back SQL blob is `9bd79a01beb5623c1defecd4c2cd8f8dcb4df746`; the report blob is `7b365ea3a54d2642d9537f27a793063f3fe09a8a`. All seven committed SELECT statements passed individually against live Supabase.
+- Exact-SHA Vercel listing for report commit `bd0ab355b8b351b136769bf05fb146c9f6e1a5be` returned deployment `dpl_6mfrPDjVtoFKPe4bQZikYjV8TP6p`, target production, state QUEUED. Exact-SHA listing for the status commit returned `dpl_HQiXfFZdEtLmXZkQybrZhh5zfqh8`, target production, state QUEUED. Neither is claimed READY or assigned aliases.
+- The independently verified current production alias owner remains `dpl_9VpFYnQQaxgkms6N59JQZcfqAR1D`, READY on exact SHA `fb8c056c9023b1041933044caf7054398a06eb85`, with `aliasError=null`. Project alias inventory still maps the main application, team alias and main-branch alias to that deployment. No manual promotion or reassignment occurred.
+- Vercel 24-hour runtime-error aggregation returned no runtime errors; sampled production error/fatal runtime logs for 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
