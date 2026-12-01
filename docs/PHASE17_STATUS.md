@@ -1341,3 +1341,13 @@
 4. Continue Qur'an transliteration and Hadith rights review.
 5. Continue Prophet, Seerah and Companion editorial verification.
 6. Complete authenticated reader/CMS regression only through approved SSO access.
+
+
+## Phase 17 post-commit Vercel verification — 2026-12-01 06:37 Africa/Lagos
+
+- Corrected audit SQL commit `52c790a6d8ab5f264f151300815c643a52e878a1` triggered Git-integrated production deployment `dpl_KdALriHP49PzKvtZqqLLgpXzGy9B`. Direct deployment lookup confirms **READY**, target `production`, exact SHA match, and `aliasError=null`.
+- Independent alias inventory after the deployment became READY confirms all three official aliases now resolve to `dpl_KdALriHP49PzKvtZqqLLgpXzGy9B`: main application, team alias and main-branch alias. No manual promotion or alias reassignment occurred.
+- Runtime error aggregation after the corrected deployment became READY (24h) returned no clusters. Production error/fatal logs scoped to `dpl_KdALriHP49PzKvtZqqLLgpXzGy9B` for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The evidence-report commit `26311bf7faabf6ce2cae2336ecb618a7fee22759` has deployment `dpl_7NgBzQmCHugzAL2tuiwrvHKWKdsw`, currently **QUEUED** at the latest direct check.
+- The status-document commit `36c7c93f152f69efc1101a7c56846c81536aac11` has deployment `dpl_9PpPvqknWucBs4DQZyc6125e588s`, currently **BUILDING** at the latest direct check. Neither pending deployment is claimed READY or assigned aliases. The official aliases remain verified on the corrected SQL deployment above.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
