@@ -148,6 +148,41 @@ for (const requirement of requiredNavigation) {
   }
 }
 
+// Guard the Seerah reference index against accidental publication of unreviewed
+// event narratives/chronology and against losing canonical local Qur'an navigation.
+const seerahReferenceFile = path.join(appDir, 'seerah', 'page.tsx');
+if (!fs.existsSync(seerahReferenceFile)) {
+  problems.push({ file: 'seerah-reference-smoke', href: 'Seerah reference index', pathname: 'missing page component' });
+} else {
+  const seerahSource = fs.readFileSync(seerahReferenceFile, 'utf8');
+  const requiredSeerahMarkers = [
+    ['reference-only page heading', 'Seerah — Qur’anic Event References'],
+    ['editorial review notice', 'Reference-only index — editorial review pending'],
+    ['no narrative or chronology disclosure', 'No event narratives or dates are supplied.'],
+    ['not scholarly verification disclosure', 'This index is not scholarly verification.'],
+    ['separate tafsir reference handling', "ref.kind === 'tafsir'"],
+    ['local Qur’an reader action', 'Read in MIFASK'],
+    ['stored local-reader route preference', 'ref.local_reader ||'],
+    ['canonical coordinate route fallback', '`/quran?surah=${ref.surah}&ayah=${ref.ayah}`'],
+    ['safe external-link attributes', 'rel="noopener noreferrer"'],
+  ];
+  for (const [feature, marker] of requiredSeerahMarkers) {
+    if (!seerahSource.includes(marker)) {
+      problems.push({ file: 'seerah-reference-smoke', href: feature, pathname: 'required reference-only/navigation safeguard missing' });
+    }
+  }
+  const forbiddenDraftRenderers = [
+    ['event description', 'event.description'],
+    ['event date', 'event.event_date'],
+    ['Hijri date', 'event.hijri_date'],
+  ];
+  for (const [feature, marker] of forbiddenDraftRenderers) {
+    if (seerahSource.includes(marker)) {
+      problems.push({ file: 'seerah-reference-smoke', href: feature, pathname: 'unreviewed Seerah narrative/chronology must not render on the public reference index' });
+    }
+  }
+}
+
 // Guard the Qur'an reader's local-search translation and completeness fallback
 // against regressions. This checks implementation markers; runtime integration
 // still requires a browser test with Supabase and the external fallback.

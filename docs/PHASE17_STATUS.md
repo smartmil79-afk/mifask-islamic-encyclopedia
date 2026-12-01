@@ -1510,3 +1510,26 @@
 - Runtime error aggregation (24h) returned no clusters; sampled production error/fatal logs (30m) returned no entries. These are scoped observations, not proof of zero defects.
 - A public page fetch through the available web retrieval path was inaccessible, so no rendered-browser assertion is claimed. Authenticated reader/CMS tests remain SSO-blocked; no bypass attempted.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+## Phase 17 execution — Seerah reference integrity and import-provenance reconciliation — 2026-12-01 13:26 Africa/Lagos
+
+- **GitHub main/repository:** pre-run main `7761a416d5567fd2aa9d770f9540ea4954120702`; `docs/PHASE17_STATUS.md` blob `271bd74887eeded73b9f3a256875917edc87d0ce`. Inspected `scripts/route-smoke.mjs`, `app/seerah/page.tsx`, current project package scripts and the live Seerah reference page. Existing `prebuild` invokes `scripts/route-smoke.mjs`.
+- **Schema-first Supabase inspection:** queried `information_schema.columns` for `ie_seerah_events`, `ie_quran_verses` and `ie_source_imports`, then used the confirmed JSONB array shape for `source_refs` and composite Qur'an verse key. No guessed columns or casts were used.
+- **Seerah dataset:** 9 event rows, 14 source-reference entries (11 Qur'an, 3 tafsir), 0 unknown kinds. All 9 source_refs values are JSON arrays. All 9 have `needs_editorial_review`, `not_scholarly_verified`, and `chronology_status=not_provided`; all event_date/hijri_date fields are NULL.
+- **Canonical reference validation:** all 11 Qur'an references have valid coordinates, resolve to `ie_quran_verses`, have exact local-reader paths, and have external Quran.com path coordinates matching the same Surah/Ayah. Missing coordinates=0; out-of-range=0; unresolved verses=0; missing/mismatched local paths=0; malformed external URL paths=0; external coordinate mismatches=0.
+- **Deduplication/source quality:** duplicate event/verse groups=0; duplicate source URLs=0; missing source URLs=0. No source records were merged or deleted.
+- **Import-provenance reconciliation:** manifest `2f6d9f4e-06ae-43f5-949e-2a11ea5eb332`, dataset `seerah-quran-reference-index-v1`, version 1.0, completed, records_total/imported/skipped=3/3/0, manifest reference_count=5, content_hash=NULL. The three linked rows (Al-Ahzab, Badr, Uhud) contain five Qur'an refs plus three tafsir links. Six later/additional index rows (Conquest, Hijrah, Al-Hudaybiyyah, Hunayn, Al-Isra', Tabuk) have NULL source_import_id and add six Qur'an refs. Their original import artifact/manifest is unavailable; no historical link or hash was fabricated.
+- **Reader/navigation source review:** `app/seerah/page.tsx` is explicitly reference-only, with editorial-review and non-verification notices. It distinguishes tafsir links from Qur'an verse links, uses local reader routes, and does not render `event.description`, `event.event_date` or `event.hijri_date`.
+- **Safe code improvement:** added Seerah source-level regression assertions to `scripts/route-smoke.mjs` for the reference-only notice, chronology/narrative suppression, separate tafsir handling, canonical local-reader navigation and safe external-link attributes. Existing `prebuild` runs this guard during Git-integrated Vercel builds. Runtime/authenticated browser testing remains SSO-blocked.
+- **Read-only SQL:** nine statements in the committed audit file; each was fetched back from GitHub and executed individually. All returned successfully. Direct RLS count: public IE tables=20, enabled=20, disabled=0.
+- **Current Supabase issues:** warning snapshot includes 30 anon-executable and 31 authenticated-executable SECURITY DEFINER functions, 18 RLS initialization-plan warnings, 18 multiple-permissive-policy findings, and leaked-password protection disabled. No security remediation applied.
+- **Vercel at run start:** deployment `dpl_EMLtVDiFtnY3pRf6UYrfbJwy1fYZ` directly verified READY/production on exact main SHA `7761a416d5567fd2aa9d770f9540ea4954120702`, aliasError=NULL; its alias inventory contains the main, team and main-branch aliases. 24-hour runtime error aggregation returned no clusters; sampled 30-minute production error/fatal logs returned no entries. These are scoped observations.
+- **Change boundary:** database writes=0; imports=0; DDL/RLS/grants/policies/functions/auth/billing/aliases changed=0. No dates, narrative claims, scripture, Hadith, references, source links, reviewer identities or verification were fabricated. Historical Qur'an-import RLS restriction untouched; no SSO bypass, manual deployment promotion or quota workaround.
+
+### Next priorities after 2026-12-01 13:26 Africa/Lagos
+
+1. Recover original import artifacts for the six Seerah index rows without `source_import_id`; do not infer their provenance.
+2. Keep all nine Seerah entries reference-only, undated and unverified until qualified editorial review.
+3. Preserve the current distinction between Qur'an and tafsir source references.
+4. Continue Hadith edition/licensing and metadata reconciliation, Qur'an transliteration rights review, Prophet/Companion editorial work and controlled SECURITY DEFINER remediation.
