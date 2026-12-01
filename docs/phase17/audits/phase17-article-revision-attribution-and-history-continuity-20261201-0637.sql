@@ -3,6 +3,7 @@
 -- Schema preflight was completed against information_schema.columns for
 -- ie_articles, ie_article_revisions, ie_article_sources, ie_sources,
 -- ie_source_imports, ie_quran_verses, ie_quran_surahs and ie_hadiths.
+-- ie_hadiths.book_number is INTEGER; test it with IS NULL, not btrim().
 -- This file contains SELECT statements only. No content, verification,
 -- provenance, permissions, policies or schema are modified.
 
@@ -86,7 +87,7 @@ select source_refs->>'dataset' as source_dataset,
        count(*) filter (where nullif(btrim(arabic),'') is null)::int as arabic_gaps,
        count(*) filter (where nullif(btrim(translations->>'en'),'') is null)::int as english_gaps,
        count(*) filter (where nullif(btrim(narrator),'') is null)::int as narrator_gaps,
-       count(*) filter (where nullif(btrim(book_number),'') is null)::int as book_number_gaps,
+       count(*) filter (where book_number is null)::int as book_number_gaps,
        count(*) filter (where nullif(btrim(source_refs->>'source_url'),'') is null)::int as source_url_gaps
 from public.ie_hadiths
 group by source_refs->>'dataset'
