@@ -1759,3 +1759,11 @@
 - Exact-SHA Vercel listing for report commit `bd0ab355b8b351b136769bf05fb146c9f6e1a5be` returned deployment `dpl_6mfrPDjVtoFKPe4bQZikYjV8TP6p`, target production, state QUEUED. Exact-SHA listing for the status commit returned `dpl_HQiXfFZdEtLmXZkQybrZhh5zfqh8`, target production, state QUEUED. Neither is claimed READY or assigned aliases.
 - The independently verified current production alias owner remains `dpl_9VpFYnQQaxgkms6N59JQZcfqAR1D`, READY on exact SHA `fb8c056c9023b1041933044caf7054398a06eb85`, with `aliasError=null`. Project alias inventory still maps the main application, team alias and main-branch alias to that deployment. No manual promotion or reassignment occurred.
 - Vercel 24-hour runtime-error aggregation returned no runtime errors; sampled production error/fatal runtime logs for 30 minutes returned no entries. These are scoped observations, not proof of zero defects.
+
+
+## Phase 17 Vercel alias-owner correction — Prophet reference audit — 2026-12-01 18:51 Africa/Lagos
+
+- A fresh alias inventory after the prior status update shows the three official production aliases have moved to the Git-integrated SQL-audit deployment `dpl_DXCBTysSwPa4CYi8aQBWreAsE8d3`, whose exact Git SHA is SQL audit commit `2999a8309d37e338f5bbce3cf7c295f51438a4f7`. Direct deployment lookup confirms READY, target production and `aliasError=null`; all three official aliases independently appear on that deployment. This supersedes the earlier pre-run alias-owner statement naming `dpl_9VpFYnQQaxgkms6N59JQZcfqAR1D`.
+- The evidence-report commit `bd0ab355b8b351b136769bf05fb146c9f6e1a5be` remains QUEUED as `dpl_6mfrPDjVtoFKPe4bQZikYjV8TP6p`; the latest status commit `4ec6aff7da82621068d56a6e56cf8926d499c853` remains QUEUED as `dpl_FtnnrbyEqrVs6kXEp7qba3qk41xL`, with GitHub Vercel status pending. Neither is claimed READY or assigned aliases.
+- For current alias owner `dpl_DXCBTysSwPa4CYi8aQBWreAsE8d3`, 24-hour runtime-error aggregation returned no runtime errors and deployment-scoped production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- No manual promotion, alias reassignment, quota workaround or billing change occurred.
