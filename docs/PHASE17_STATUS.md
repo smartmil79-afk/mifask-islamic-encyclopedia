@@ -1238,3 +1238,12 @@
 3. Design a staging-only regression suite for temporary-schema precedence without testing against production data.
 4. Preserve all current ACLs and RLS until a reviewed, tested migration is ready.
 5. Continue Qur'an licensing, Hadith rights/metadata and Prophet/Seerah/Companion editorial audits.
+
+
+## Phase 17 post-commit Vercel verification — 2026-12-01 04:11 Africa/Lagos
+
+- The corrected SQL commit `defa97c08f24039f2a8cb94ced73c4fb3a99bdf8` triggered Git-integrated production deployment `dpl_5i8i7y4jGnX3PKVF2dU88xCaUSKP`. Exact-SHA deployment lookup confirms `READY`, target `production`, exact Git SHA match, and `aliasError=null`.
+- Independent alias lookups confirm the main application, team alias and main-branch alias all resolve to `dpl_5i8i7y4jGnX3PKVF2dU88xCaUSKP`. No manual promotion or alias reassignment occurred.
+- Runtime error aggregation (24h) returned no clusters; production error/fatal logs for the sampled 30-minute window on this deployment returned no entries. These are scoped observations only.
+- The evidence-report commit `71acef1eaa0e679aea099f4d8771689caa353d48` has deployment `dpl_GAmWM5uEpu7rJDFCw5PBTjdaUFGk`, currently `QUEUED`. The preceding status commit `714a74d79a83b485bf4998e0faaeed648b418ee6` has deployment `dpl_8gayXjnyxru9f33uQJBvy6BhpYto`, currently `BUILDING`. Neither has been declared READY or assigned aliases. The three production aliases remain verified on the READY SQL-commit deployment above.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
