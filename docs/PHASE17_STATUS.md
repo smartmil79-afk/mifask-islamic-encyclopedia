@@ -1801,3 +1801,14 @@
 - The preceding status-document commit `e25b760e0b3e0916e588b86ecda60c46262be490` has deployment `dpl_GoceVhSbSz4JWBMePX9MCGHBVWY9`, state QUEUED at the last exact-SHA listing. It is not claimed READY or assigned aliases.
 - For the verified SQL-audit deployment, 24-hour runtime-error aggregation returned no clusters; deployment-scoped production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
 - No manual promotion, alias reassignment, quota workaround or billing change occurred.
+
+
+## Phase 17 final production alias correction — Prophet reference cohort audit — 2026-12-01 19:55 Africa/Lagos
+
+- A fresh exact-SHA check shows evidence-report commit `465800c78a14d647f67ac5ce6458d0b5b20b7d42` has now reached deployment `dpl_ANhvp3epkdu7n7JJVSZeqsp3s7f4`, state READY, target production, exact SHA match, `aliasError=null`. This supersedes its earlier BUILDING observation.
+- Direct deployment lookup, deployment alias inventory, and three independent hostname lookups confirm the main application, team alias, and main-branch alias all resolve to `dpl_ANhvp3epkdu7n7JJVSZeqsp3s7f4`. It is the latest independently verified production alias owner at this check. No manual promotion or alias reassignment occurred.
+- The SQL-audit commit deployment `dpl_7a7TRnYzbybY2diantaCLg5mrsec` remains READY on its exact SHA but no longer owns the three official aliases.
+- The prior status commit `e25b760e0b3e0916e588b86ecda60c46262be490` has deployment `dpl_GoceVhSbSz4JWBMePX9MCGHBVWY9`, still QUEUED at the latest exact-SHA listing.
+- The intervening post-commit status verification commit `b5cd61a2f861c201af9de4796da3511c79a8780a` has deployment `dpl_8TJr1wc88mZ35cWGxenwrnoMrzCx`, BUILDING at the latest exact-SHA listing. It is not claimed READY or assigned aliases.
+- For the current alias owner `dpl_ANhvp3epkdu7n7JJVSZeqsp3s7f4`, 24-hour runtime-error aggregation returned no clusters; deployment-scoped production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- No manual promotion, alias reassignment, quota workaround or billing change occurred.
