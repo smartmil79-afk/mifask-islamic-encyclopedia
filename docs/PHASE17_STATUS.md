@@ -1958,3 +1958,11 @@
 - The first status update commit `61ed8f0af0fee8a7f0b0afb605f8d304fc7f0a34` has deployment `dpl_A9nAnnVjnr1jSLYygT3AHJ6LPfgg`, state `QUEUED` at this check; no READY or alias claim.
 - Correct Vercel project ID: `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Project runtime error aggregation for 24 hours returned no clusters; sampled 30-minute error/fatal logs for the current READY alias owner `dpl_72Tfif8JtQt5Cks7DfcXPpjrxHS3` returned no entries. These are scoped observations only.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+## Phase 17 final Vercel queue/alias correction — 2026-12-02 00:27 Africa/Lagos
+
+- A fresh direct lookup confirms the evidence-report commit `c003ea0336da05e4a3dc8d972bc28663560f778c` has completed as deployment `dpl_ASjuGWTQBDsT26tWe6DxBUKr5QoQ`, state `READY`, target production, exact SHA match, and `aliasError=null`. Its deployment alias array and the independent project alias inventory confirm all three official aliases now point to `dpl_ASjuGWTQBDsT26tWe6DxBUKr5QoQ`.
+- The earlier migration deployment `dpl_72Tfif8JtQt5Cks7DfcXPpjrxHS3` remains READY on the exact migration commit, but it no longer owns the aliases after the evidence-report deployment became READY. No manual reassignment was performed.
+- The first status update commit `61ed8f0af0fee8a7f0b0afb605f8d304fc7f0a34` is BUILDING at this check (`dpl_A9nAnnVjnr1jSLYygT3AHJ6LPfgg`); the final Vercel-verification status commit `549ae5b8839c6188e07549cc66ead189cd19cc63` is QUEUED (`dpl_GnaKU3FWH3hEQntsAQXTUwiW3YEM`). Neither is claimed READY or assigned aliases.
+- Correct-project 24-hour runtime error aggregation returned no clusters; sampled 30-minute error/fatal runtime logs for the current READY alias owner `dpl_ASjuGWTQBDsT26tWe6DxBUKr5QoQ` returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change occurred.
