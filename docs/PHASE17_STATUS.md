@@ -1282,6 +1282,14 @@
 
 - The audit/report/status commit 2a16eab9a342c2d6a6a8ab0351b068645fad9f28 is current on GitHub main. The audit SQL blob is 2e734ea31a6a0a9982c8cd8910077552e3aeebd6; the evidence report blob is 66a045a5574991c404132e938ad604e3bb390aa3; the status document blob before this verification append was d63d05498f56af091f3ad2b6b038646556b69190.
 - All nine statements in the fetched-back SQL file passed individually. They are SELECT-only; no database writes occurred.
-- Exact-SHA Vercel lookup for commit 2a16eab9a342c2d6a6a8ab0351b068645fad9f28 returned deployment dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3 in BUILDING state, target production. GitHub's Vercel status is pending. It has not been treated as READY and has not received aliases.
-- The prior production deployment dpl_Cw8kkTpYzvnQfHPE3myWaSzenswa remains directly verified READY on commit 4551867cb7db4d68076d474b79920a0c22fb23be; its deployment alias inventory lists the main application, team alias and main-branch alias. Runtime error aggregation (24h) returned no clusters; sampled production error/fatal logs (30m) returned no entries. These are scoped observations only.
+- Exact-SHA Vercel lookup for commit 2a16eab9a342c2d6a6a8ab0351b068645fad9f28 first observed deployment dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3 in BUILDING, then rechecked it as READY, target production, exact SHA match, aliasError=null. Its deployment alias inventory confirms the main application, team alias and main-branch alias all resolve to dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3.
+- After that verification, status-document commit 1ebe4d23b8953d7b37f6a6371dc9295d71657810 triggered deployment dpl_FaXpeV7Q4tJCircifL3PLUFYvjot, still BUILDING at the latest exact-SHA check. It has not been treated as READY or assigned aliases. Runtime error aggregation after dpl_Ak9 became READY (24h) returned no clusters; production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+## Phase 17 post-audit deployment confirmation — 2026-12-01 04:53 Africa/Lagos
+
+- Direct deployment lookup confirms dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3 is READY, production target, exact commit 2a16eab9a342c2d6a6a8ab0351b068645fad9f28, and aliasError=null.
+- Deployment alias inventory lists all three official aliases on dpl_Ak9Ydh9bzJ3E8D1FdGbpbD2ipPw3: main application, team alias and main-branch alias. No manual promotion or alias reassignment occurred.
+- Runtime error aggregation after this deployment became READY returned no clusters over 24 hours. Production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The subsequent status-document commit 1ebe4d23b8953d7b37f6a6371dc9295d71657810 has deployment dpl_FaXpeV7Q4tJCircifL3PLUFYvjot, still BUILDING at the latest exact-SHA check; no READY or alias claim is made for it.
