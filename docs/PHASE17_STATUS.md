@@ -1,3 +1,24 @@
+## Phase 17 execution — Companion Salman draft overlap and revision-count correction — 2026-12-01 23:18 Africa/Lagos
+
+- **GitHub main/repository:** inspected `smartmil79-afk/mifask-islamic-encyclopedia` on `main`. Pre-run main `8c43b0e0f5b215d6a456230ed0fa1f65d53f7605`; pre-run status blob `fc9df1d6694aaf99323679666d2cf8c7829512e5`. Added read-only SQL `docs/phase17/audits/phase17-companion-salman-draft-overlap-and-revision-count-correction-20261201-2318.sql`, commit `be5aeb02834f54615055a2f5bc9ff9b5a6c3c98a`, blob `d7e8ce29addc95801e954ac215d04272dda7ace6`. Added evidence report `docs/phase17/audits/phase17-companion-salman-draft-overlap-and-revision-count-correction-20261201-2318.md`, commit `ebb20d447e18852a40ee6867455d321935480c54`, blob `ff8b58190608cb54e63594a655ec93aba569712f`.
+- **Schema-first Supabase review:** inspected `information_schema.columns` for `ie_articles`, `ie_article_sources`, `ie_sources`, `ie_article_revisions` and `ie_categories`. Confirmed article content is JSONB, reference_texts is an array, source relationships use article_id/source_id, and revision snapshots are JSONB keyed by article_id/revision_number. No schema changes.
+- **Two overlapping Salman drafts:** `companion-salman-al-farisi-reference-index` (6 content blocks, 1 reference-text entry, 1 source link, 1 actual revision) and `companion-salman-reference-index` (4 content blocks, 3 reference-text entries, 2 source links, 1 actual revision) both remain `status=review`, `verification_status=unverified`. Both point to the same TDV source catalog record `a3f964f7-5b24-459c-ad4e-7dc88d0afe18`, Hatiboğlu, TDV İslâm Ansiklopedisi vol. 36 (2009), pp. 441–443, https://islamansiklopedisi.org.tr/selman-i-farisi. The second draft also has a separate Riyad as-Salihin 148 source pointer `861f9ebd-0d4d-42b5-9b18-d752ae68694b`, https://sunnah.com/riyadussalihin:148; its source notes explicitly leave editorial and trusted-edition checking pending. Content blocks differ; no merge/delete was attempted.
+- **Corrected revision aggregation:** a previous exploratory query joined source links and revisions simultaneously, inflating counts for articles with multiple source links. Corrected scalar-subquery counts show each Salman draft has exactly one revision. Across 25 Companion articles there are 22 actual revision rows; 9 articles have none; zero revisions contain a `source_links` snapshot key; duplicate revision-number groups=0; duplicate article/source pairs=0. The prior apparent count of two revisions for the second Salman draft was join fan-out, not stored data.
+- **Companion content integrity:** 25/25 remain review/unverified; missing summaries=0; invalid/empty content shapes=0; articles without reference-text entries=0. The 25 CMS records are not asserted to be 25 unique people; README already flags the overlapping Salman drafts.
+- **Read-only SQL verification:** fetched the committed SQL back byte-for-byte; all nine SELECT statements executed individually against live Supabase and passed. Project `honsqapwikfghoubwhcf` is `ACTIVE_HEALTHY`; all 20 public `ie_*` tables have RLS enabled. Database writes=0; imports=0; DDL/grants/policies/RLS changes=0.
+- **Vercel production at run start:** direct deployment lookup confirms `dpl_56RTrqMUcuK1MGCMk8vX129GdrSt` READY, target production, exact Git SHA `8c43b0e0f5b215d6a456230ed0fa1f65d53f7605`, no alias error. Its alias array contains the main application, team and main-branch aliases. Correct Vercel project ID is `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Correct-project 24h runtime error aggregation returned no clusters; sampled 30m production error/fatal logs returned no entries. GitHub Vercel status for the production SHA was success. These are scoped observations only.
+- **Safety boundary:** no article/source/revision writes, no automatic merge, no fabricated historical source snapshots or scholarly verification. Historical Qur'an-import RLS restriction unchanged. Authenticated CMS/reader tests remain SSO-blocked; no bypass. No manual deployment, promotion, alias reassignment, quota workaround or billing change.
+
+### Next priorities after 23:18 Companion audit
+
+1. Keep both Salman drafts separate pending qualified editorial consolidation.
+2. Preserve the separate Riyad 148 pointer and its pending verification caveat.
+3. Implement future atomic article revisions that snapshot linked source records.
+4. Preserve the 22 historical revisions; do not retrofit historical source links without evidence.
+5. Continue reviewer authorization hardening and Companion scholarly review.
+
+
+
 ## Phase 17 post-commit Vercel verification — 2026-11-30 07:20 Africa/Lagos
 
 - The final seven-statement Hadith audit SQL commit `39bbfc2819cfa75b12110a9fcc6621dd4a3e4210` triggered Git-integrated production deployment `dpl_4qNhmytdPXoSzLgrZhzYMpBeDdZM`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, and no alias error.
