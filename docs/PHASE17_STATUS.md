@@ -1315,3 +1315,29 @@
 3. Recover original import files before adding hashes or source lineage.
 4. Continue Hadith rights/metadata, Qur'an transliteration licensing, Prophet/Seerah/Companion review.
 5. Complete authenticated reader/CMS regression only through approved SSO access.
+
+
+## Phase 17 execution — article revision attribution and history continuity — 2026-12-01 06:37 Africa/Lagos
+
+- **GitHub main:** pre-run head `48594e17d2ff58a6a82e569fc76bd0f0dc7dbba9`. Added read-only SQL `docs/phase17/audits/phase17-article-revision-attribution-and-history-continuity-20261201-0637.sql`; initial draft had one read-only type error and was corrected after schema recheck. Corrected SQL commit `52c790a6d8ab5f264f151300815c643a52e878a1`, blob `d96539e85c930758f441cb77a2411d5db2675c76`; evidence report commit `26311bf7faabf6ce2cae2336ecb618a7fee22759`, blob `aa35ebe397f852856eaaa5717ee9469c4deb4c24`. Both files were fetched back and matched their authored contents.
+- **Schema-first Supabase review:** inspected `information_schema.columns` for `ie_articles`, `ie_article_revisions`, `ie_article_sources`, `ie_sources`, `ie_source_imports`, `ie_quran_verses`, `ie_quran_surahs` and `ie_hadiths`. Confirmed exact text/JSONB/array/UUID/timestamp types; specifically `ie_hadiths.book_number` and `chapter_number` are nullable integers. Correct JSON paths used: Qur'an English `translations->'en'->>'text'`; Hadith English `translations->>'en'`.
+- **Current article status:** 43 articles; 2 published, 41 review; all 43 have `verification_status='unverified'`; current non-NULL `verified_by`=0 and `verified_at`=0. Published status is not scholarly verification.
+- **Revision change attribution:** 35 revisions across 28 articles; `changed_by` populated on 31/35, with 10 distinct non-empty values; `change_note` populated on 35/35; missing `changed_by`=4. These are revision-change attribution fields, not evidence of qualified scholarly review.
+- **Verification evidence:** all 35 snapshots have `verification_status='unverified'`; 14 contain `verified_by` and `verified_at` keys but their values are empty; non-empty snapshot reviewer identities=0, timestamps=0, verified statuses=0. Verification notes are non-empty in 27 snapshots. Key presence alone is not verification evidence.
+- **Revision history integrity:** 35 revisions / 28 articles; duplicate revision-number groups=0; non-contiguous per-article revision sequences=0; timestamp-order inversions=0; orphan revisions=0. No historical snapshots were rewritten.
+- **Snapshot field coverage:** title/content/reference_texts/verification_status keys=35 each; summary=30; tags=20; Arabic text=16 (4 non-empty); source_ids=5; verification_notes=32 (27 non-empty); verified_by/verified_at keys=14 each (0 non-empty values).
+- **Source/import baseline:** 56 source catalog rows; 2 NULL/blank URL placeholders preserved; non-HTTPS sources=0; 70 article-source links; duplicate pairs=0; dangling article/source links=0. 18 import manifests; all 18 lack usable content_hash; no non-empty manifest source_hash. No historical hashes or source lineage were fabricated.
+- **Qur'an/Hadith cross-check:** Qur'an 6,236 verses, Arabic gaps=0, English gaps=0, transliteration gaps=6,236, Surahs=114. Hadith grouped by exact identifiers `fawazahmed0/hadith-api` and `AhmedBaset/hadith-json`; `book_number` was checked with `IS NULL` after schema confirmed INTEGER. Both collections' redistribution rights remain unresolved; no imports or text changes.
+- **RLS:** public `ie_*` tables=20; RLS enabled=20; disabled=0. Historical Qur'an-import RLS restriction remains untouched.
+- **SQL execution:** first SQL draft's Audit 8 used `btrim(book_number)` and returned SQLSTATE 42883 because the column is INTEGER. Schema was rechecked; corrected file uses `book_number IS NULL`. The corrected committed SQL was fetched back and matched byte-for-byte; all nine SELECT statements then passed individually. Database writes=0, DDL=0, RLS/grant/policy/function/auth changes=0.
+- **Vercel at run time:** project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`; deployment `dpl_NgNjHvJG3AvFJXQkwaAGoTkYrUfN` is READY, target production, exact SHA `48594e17d2ff58a6a82e569fc76bd0f0dc7dbba9`, aliasError=null. All three official aliases (main, team, main-branch) resolve to it. Runtime error aggregation (24h)=no clusters; sampled production error/fatal logs (30m)=no entries. These are scoped observations only.
+- **Change boundary:** no content, revision, import, hash, schema, RLS, permission or authentication changes; no credentials, billing changes, SSO bypass, manual deployment promotion, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked.
+
+### Next priorities after 2026-12-01 06:37 Africa/Lagos
+
+1. Keep `changed_by` distinct from scholarly reviewer identity; do not infer reviewer credentials from revision metadata.
+2. Keep all 43 articles unverified until qualified editorial review.
+3. Recover original import artifacts before adding hashes or historical lineage.
+4. Continue Qur'an transliteration and Hadith rights review.
+5. Continue Prophet, Seerah and Companion editorial verification.
+6. Complete authenticated reader/CMS regression only through approved SSO access.
