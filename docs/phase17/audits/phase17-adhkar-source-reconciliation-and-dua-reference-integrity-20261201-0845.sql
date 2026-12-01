@@ -126,3 +126,14 @@ JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public'
   AND c.relname IN ('ie_adhkar', 'ie_duas', 'ie_source_imports', 'ie_sources')
 ORDER BY c.relname;
+
+
+-- 11. Upstream fields not represented in the current Adhkar row metadata.
+-- The source JSON's type (0=both, 1=morning-only, 2=evening-only) and
+-- explanation_of_hadith_vocabulary are checked without modifying the database.
+SELECT count(*) AS records,
+       count(*) FILTER (WHERE metadata ? 'type') AS rows_preserving_source_type,
+       count(*) FILTER (WHERE metadata ? 'explanation_of_hadith_vocabulary') AS rows_preserving_hadith_vocabulary_explanation,
+       count(*) FILTER (WHERE metadata ? 'virtue_or_context') AS rows_preserving_virtue_or_context,
+       count(*) FILTER (WHERE metadata ? 'source_order') AS rows_preserving_source_order
+FROM public.ie_adhkar;
