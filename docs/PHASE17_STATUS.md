@@ -1500,3 +1500,13 @@
 4. Obtain rights/field-level validation before any Jaguar16 import or Tanzil transliteration use.
 5. Recover original import artifacts before creating historical source-import links or hashes.
 6. Continue Prophet, Seerah and Companion editorial verification and controlled SECURITY DEFINER hardening.
+
+
+## Phase 17 post-commit production verification — 2026-12-01 12:05 Africa/Lagos
+
+- The source-catalog/publication-transparency code and audit commit `07d2b1e7051f7c87a3690f6cfcf7f7ae1affd0ff` triggered Git-integrated deployment `dpl_4DvGzQM6kAEB5zQywTDN7gknZCMW`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match and no alias error.
+- The build log confirms `scripts/route-smoke.mjs` passed: 73 internal literal links, 28 unique targets, 26 route templates, required header/footer links and category slugs checked. Next.js compiled successfully, lint/type validation proceeded, and all 79 static pages generated. Build completed in 31 seconds. A non-fatal npm environment warning and the existing edge-runtime/static-generation warning were logged; no build failure.
+- Independent deployment alias inventory contains all three official aliases: main application, team alias and main-branch alias. GitHub's Vercel commit status is `success`.
+- Runtime error aggregation (24h) returned no clusters; sampled production error/fatal logs (30m) returned no entries. These are scoped observations, not proof of zero defects.
+- A public page fetch through the available web retrieval path was inaccessible, so no rendered-browser assertion is claimed. Authenticated reader/CMS tests remain SSO-blocked; no bypass attempted.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
