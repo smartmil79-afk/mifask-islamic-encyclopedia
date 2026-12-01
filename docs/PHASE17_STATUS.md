@@ -1840,3 +1840,14 @@
 6. Complete authenticated reader/CMS regression only through approved SSO access.
 
 
+
+
+## Phase 17 post-commit production verification — Companion audit — 2026-12-01 20:43 Africa/Lagos
+
+- Audit SQL commit `43b335fad925c5aa0fe125f31b6263430c9e54eb` triggered deployment `dpl_3Wv4Ghex28asTPxT2djSjHieGFav`; direct lookup confirmed READY, target production, exact SHA, `aliasError=null`.
+- Evidence-report commit `063a233e806b0a8d48838c25015c5148ea7ea771` triggered deployment `dpl_4KUgyzizVVrXhVJAkS3azyEmpnQG`; direct lookup confirmed READY, target production, exact SHA, `aliasError=null`. Its build events show Next.js build completed in 34 seconds and deployment completed.
+- Deployment alias inventory and three independent hostname lookups confirm the main application, team alias and main-branch alias all resolve to `dpl_4KUgyzizVVrXhVJAkS3azyEmpnQG`. This evidence-report deployment superseded the earlier audit deployment as alias owner through normal Git integration; no manual alias operation occurred.
+- The following status-document commit `41dca74e657cbbc41b16651d5e74fc903117caa6` has deployment `dpl_6gBZsGNi6LwYsXNWXiQgm73oHMYF`, observed BUILDING at the exact-SHA check. It is not claimed READY or assigned production aliases.
+- For the verified current alias owner `dpl_4KUgyzizVVrXhVJAkS3azyEmpnQG`, 24-hour runtime-error aggregation returned no clusters and deployment-scoped production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- No manual promotion, alias reassignment, quota workaround or billing change occurred.
+
