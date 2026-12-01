@@ -1206,3 +1206,12 @@
 3. Review public analytics rate limiting and whether API roles need EXECUTE on administrative RPCs after application call-site verification; do not revoke blindly.
 4. Preserve the current RLS configuration and historical Qur'an-import restriction.
 5. Continue Qur'an transliteration rights, Hadith edition/metadata, Prophet/Seerah/Companion editorial verification and approved-SSO reader regression.
+
+
+## Phase 17 post-commit production verification — 2026-12-01 02:40 Africa/Lagos
+
+- The audit SQL commit `b02a98aec1ca07f7369cf8dfa436e53c8a9ff300` deployment `dpl_5QhDJyGovkbnjKdicWAZPDrrN4xz` was rechecked by exact Git SHA and is now `READY`, target `production`, exact SHA match, `aliasError=null`.
+- The deployment alias inventory lists all three official aliases. Each alias was also resolved independently through the alias lookup; the main application, team alias and main-branch alias all point to `dpl_5QhDJyGovkbnjKdicWAZPDrrN4xz`. No manual promotion or alias reassignment occurred.
+- Runtime error aggregation for the project (24h) returned no clusters; production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The subsequent status-document commit `c52515c49aa19d26b011216a810a33d3dea6db54` triggered Git-integrated deployment `dpl_ETAjqNz6XgyR5ZCScFhRY9jftsVv`, observed `QUEUED` on the exact-SHA filter with GitHub Vercel status `pending`. It has not been treated as READY or assigned aliases. The three production aliases remain verified on `dpl_5QhDJyGovkbnjKdicWAZPDrrN4xz`.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
