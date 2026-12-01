@@ -11,6 +11,11 @@ JOIN pg_namespace n ON n.oid=c.relnamespace
 WHERE n.nspname='public' AND c.relname IN ('ie_admins','ie_articles','ie_article_revisions') AND con.contype='c'
 ORDER BY c.relname,con.conname;
 
+SELECT conname, contype, pg_get_constraintdef(oid) AS definition
+FROM pg_constraint
+WHERE conrelid='public.ie_article_revisions'::regclass
+ORDER BY contype, conname;
+
 SELECT tablename, policyname, permissive, roles, cmd, qual, with_check
 FROM pg_policies
 WHERE schemaname='public'
