@@ -1705,3 +1705,13 @@
 5. Keep Malik's 29 Arabic and 40 English gaps explicit; do not substitute another edition without documented mapping and rights clearance.
 6. Preserve null historical import hashes until original exact artifacts can be recovered.
 7. Continue database-enforced reviewer authorization and atomic revision-snapshot design without production changes; continue Prophet, Seerah, Companion and Qur'an transliteration audits.
+
+
+## Phase 17 post-commit Vercel verification — Hadith source-integrity audit — 2026-12-01 17:44 Africa/Lagos
+
+- SQL audit commit `6f45d7244c62e26239396060443855e9b6defb70` produced Git-integrated deployment `dpl_3fcdqterPpU5fCxaovwsb9xxxAn9`; exact SHA match, target production, state READY, and `aliasError=null`.
+- Resolving each official hostname independently returned the same READY deployment `dpl_3fcdqterPpU5fCxaovwsb9xxxAn9`: main application, team alias, and main-branch alias. No manual promotion or alias reassignment occurred.
+- Evidence-report commit `85518b2a6f61b79472e4180d0b9903340f874464` triggered `dpl_CqBgajvzvLs2V6ZBntLU3V9M2Ljd`, exact SHA match, target production, state BUILDING at the last exact-SHA check. No READY or alias claim is made for this deployment.
+- Status-document commit `23cca4feb431e592703429451082a313dfc9c314` triggered `dpl_9f2u2ZuWgHXQ8FQQuYDfq9tLCz6c`, exact SHA match, target production, state QUEUED at the last exact-SHA check. No READY or alias claim is made for this deployment.
+- At the last independently resolved alias check, the current alias owner was the READY SQL-audit deployment `dpl_3fcdqterPpU5fCxaovwsb9xxxAn9`. Runtime error aggregation (24h) returned no clusters and sampled production error/fatal logs (30m) returned no entries; these are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround, or billing change was used.
