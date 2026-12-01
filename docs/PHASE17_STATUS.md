@@ -1609,3 +1609,13 @@
 5. Provision a reviewer only through the authorized account-administration process.
 6. Continue Qur'an transliteration licensing, Hadith edition/rights and metadata, and Prophet/Seerah/Companion editorial work.
 7. Authenticated CMS/reader regression remains SSO-blocked; do not bypass.
+
+
+## Phase 17 post-commit verification — article verification audit deployment — 2026-12-01 15:06 Africa/Lagos
+
+- Audit SQL/report commit `69f0a65dd2ef5e8491f1f36801a78485e1ce372f` triggered Git-integrated Vercel deployment `dpl_3RsmjGPYTsrmLvCHPkiyJnkHu3Kh`. Direct deployment lookup confirms READY, target production, exact Git SHA match and `aliasError=null`.
+- Independent deployment alias inventory and three separate alias lookups confirm the main application, team alias and main-branch alias all resolve to `dpl_3RsmjGPYTsrmLvCHPkiyJnkHu3Kh`. No manual promotion or alias reassignment was performed.
+- Project runtime error aggregation (24h) returned no clusters. Deployment-specific production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The subsequent status-document commit `370cd4fe28ca8ba4ff39f1b55cdf946ecce4523f` triggered `dpl_43MXbj578kGWhQynTsanoXcUysPu`, exact SHA match, target production, state BUILDING; GitHub Vercel status is pending. Build events show dependency installation completed, prebuild route/navigation smoke passed (73 internal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped), and Next.js production compilation had started. This deployment is not claimed READY and no aliases are claimed for it.
+- The verified alias owner at this checkpoint remains `dpl_3RsmjGPYTsrmLvCHPkiyJnkHu3Kh` on the audit/report commit. No quota workaround, manual promotion or alias change was used.
+- No Supabase writes occurred; no write-triggered database log check was required.
