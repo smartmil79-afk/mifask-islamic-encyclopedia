@@ -1875,3 +1875,13 @@
 4. Keep QuranEnc translations unchanged under recorded republishing terms; investigate separately licensed transliteration.
 5. Continue Hadith edition/rights, Prophet, Seerah and Companion review.
 6. Complete authenticated reader/CMS regression only through approved SSO access.
+
+
+## Phase 17 post-commit production verification — Adhkar, Dua and Names source audit — 2026-12-01 22:01 Africa/Lagos
+
+- Audit SQL commit `2b3fcd1af355b0e5dbad3e59e13a305252dfbb5c` triggered Git-integrated production deployment `dpl_3oV7RmrySgac2eC3Cq26jFjfbbQG`. Exact-SHA deployment lookup confirms READY, target production, `aliasError=null`.
+- Direct hostname lookups for the main application, team alias and main-branch alias all resolve to `dpl_3oV7RmrySgac2eC3Cq26jFjfbbQG`. Independent project alias inventory confirms the same three official aliases point to that deployment. No manual promotion or alias reassignment occurred.
+- Evidence-report commit `8e26e51244da63e89abe676300943d1e90c0e74a` has deployment `dpl_6914hLWzDGZZpprSMnX2shzoELyo`, observed BUILDING at the exact-SHA listing. It is not claimed READY or assigned aliases.
+- Status-document commit `52ad422cb02364a91dad0c9f0148ab1f3832783c` has deployment `dpl_C8d83zkepkgRctQYMmnPuq3ywSB6`, observed QUEUED at the exact-SHA listing. It is not claimed READY or assigned aliases.
+- For current production alias owner `dpl_3oV7RmrySgac2eC3Cq26jFjfbbQG`, 24-hour runtime-error aggregation returned no clusters and sampled production error/fatal logs for 30 minutes returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change occurred.
