@@ -1885,3 +1885,13 @@
 - Status-document commit `52ad422cb02364a91dad0c9f0148ab1f3832783c` has deployment `dpl_C8d83zkepkgRctQYMmnPuq3ywSB6`, observed QUEUED at the exact-SHA listing. It is not claimed READY or assigned aliases.
 - For current production alias owner `dpl_3oV7RmrySgac2eC3Cq26jFjfbbQG`, 24-hour runtime-error aggregation returned no clusters and sampled production error/fatal logs for 30 minutes returned no entries. These are scoped observations only.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change occurred.
+
+
+## Phase 17 final alias-owner correction — Adhkar, Dua and Names source audit — 2026-12-01 22:01 Africa/Lagos
+
+- A fresh exact-SHA lookup confirms the evidence-report commit `8e26e51244da63e89abe676300943d1e90c0e74a` has reached deployment `dpl_6914hLWzDGZZpprSMnX2shzoELyo`, state READY, target production, exact SHA match and `aliasError=null`. This supersedes the earlier BUILDING observation.
+- Direct deployment lookups for the main application, team alias and main-branch alias independently resolve to `dpl_6914hLWzDGZZpprSMnX2shzoELyo`. Project alias inventory confirms all three official aliases point to this deployment. It is the latest independently verified production alias owner at this check. No manual promotion or reassignment occurred.
+- The SQL-audit deployment `dpl_3oV7RmrySgac2eC3Cq26jFjfbbQG` remains READY on its exact audit SHA but no longer owns the three official aliases.
+- The first status-document commit `52ad422cb02364a91dad0c9f0148ab1f3832783c` has deployment `dpl_C8d83zkepkgRctQYMmnPuq3ywSB6`, BUILDING at the latest exact-SHA check. The final status-correction commit `36eb2debcec6ebedac47e62b7955d9e22b6b1d75` has deployment `dpl_CyRE4p9GVKL3TZ2UcacGFCerwEt3`, QUEUED at the latest exact-SHA check. Neither is claimed READY or assigned aliases.
+- For current alias owner `dpl_6914hLWzDGZZpprSMnX2shzoELyo`, 24-hour runtime-error aggregation returned no clusters; sampled production error/fatal logs for 30 minutes returned no entries. These are scoped observations only.
+- No manual promotion, alias reassignment, quota workaround or billing change occurred.
