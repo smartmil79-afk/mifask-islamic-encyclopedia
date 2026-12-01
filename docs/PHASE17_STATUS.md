@@ -1421,3 +1421,11 @@
 - Evidence-report commit `a9ac0b62c26fc36e6b1b60158d796221f8d5f955` has deployment `dpl_DKbEGHeZ5smtwoKhzmRnNvwit9AN`, currently **BUILDING** at direct check.
 - The preceding status commit `ed411623b3517e64e7f1ca2b4e47e5d8645f9b74` has deployment `dpl_CLm3eMi58g7ABFrrngr1juWERShg`, currently **QUEUED**; GitHub Vercel status is pending. Neither is claimed READY or used as the verified alias owner.
 - No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
+
+## Phase 17 Vercel state refresh — 2026-12-01 08:46 Africa/Lagos
+
+- Follow-up direct lookup shows the evidence-report deployment `dpl_DKbEGHeZ5smtwoKhzmRnNvwit9AN` has transitioned from BUILDING to **READY**, target production, exact Git SHA `a9ac0b62c26fc36e6b1b60158d796221f8d5f955`, and `aliasError=null`.
+- The current independent alias inventory now maps all three official aliases to `dpl_DKbEGHeZ5smtwoKhzmRnNvwit9AN`: main application, team alias and main-branch alias. This occurred through normal Git integration; no manual promotion or reassignment.
+- Runtime error aggregation (24h) returned no clusters; production error/fatal logs scoped to `dpl_DKbEGHeZ5smtwoKhzmRnNvwit9AN` for the sampled 30-minute window returned no entries. These are scoped observations only.
+- The previous status commit `ed411623b3517e64e7f1ca2b4e47e5d8645f9b74` remains QUEUED at the latest direct lookup. The new state-refresh documentation commit will trigger its own normal Git deployment; it is not assumed READY.
