@@ -195,6 +195,8 @@ if (!fs.existsSync(quranReaderFile)) {
     ['local Arabic search', 'ie_search_quran'],
     ['search translation lookup', 'translationByKey'],
     ['English translation display', 'className="ayah-translation"'],
+    ['QuranEnc footnotes remain a string field', 'footnotes?:string'],
+    ['nested English footnotes are read from translations object', "footnotes:v.translations?.en?.footnotes||''"],
     ['local dataset completeness guard', 'completeLocalData'],
     ['expected Surah ayah count guard', 'expectedAyahCount'],
     ['online fallback', 'api.alquran.cloud/v1/surah/'],

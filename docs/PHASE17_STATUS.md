@@ -1543,3 +1543,30 @@
 - **Current verified alias owner at this checkpoint:** `dpl_6VVWxVZbwTVTgZVniWEQViSVRAhi` remains the independently verified READY deployment with all three official aliases. No manual promotion or alias reassignment occurred.
 - No database writes or write-triggered log checks were needed; all Supabase operations were SELECT-only. No SSO bypass, billing change, credential use or quota workaround.
 
+
+
+## Phase 17 execution — Qur'an translation JSON shape, footnotes and transliteration provenance — 2026-12-01 14:28 Africa/Lagos
+
+- **GitHub main/repository:** inspected `smartmil79-afk/mifask-islamic-encyclopedia`, branch `main`. Pre-run main was `e881710410ba003dc4057341301fa4c99f77e5c3`; pre-run `docs/PHASE17_STATUS.md` blob `18281ec1b3cbcaddcbe807ea674776597aaa983f`; route-smoke blob `d80ecd8150002a4007869ef0e50ef77dbc176d87`. Inspected current `app/quran/page.tsx`, `lib/data/quran-transliteration-manifest.json`, `scripts/route-smoke.mjs`, `package.json`, and the pinned UmmahLibrary attribution file.
+- **Schema-first Supabase inspection:** checked `information_schema.columns` before querying. Confirmed `ie_quran_verses.translations` JSONB, `transliteration` nullable text, `source_import_id` nullable UUID; `ie_source_imports.source_manifest` JSONB. No guessed JSON path or column was used.
+- **Qur'an direct coverage:** 6,236 verses; Arabic gaps=0; nested English object-shape gaps=0; English text gaps=0; edition/version/publisher/source_url gaps=0. All 6,236 translation objects consistently identify edition `english_saheeh`, version `1.1.2`, publisher `English Translation - Noor International Center`, source `https://quranenc.com`.
+- **Footnotes JSON correction:** all 6,236 `translations->'en'->'footnotes'` values are JSON strings, key present in all rows; 1,613 non-empty and 4,623 empty. An exploratory array-type expectation was incorrect; it is not a data defect. The actual reader declares `footnotes?:string` and accesses the nested string. Correct SQL path is `translations->'en'->>'footnotes'`.
+- **Surah reconciliation:** 114 Surahs; declared ayah sum=6,236; verse rows=6,236; invalid counts=0; Arabic/transliteration/English name gaps=0; revelation-type gaps=0; per-Surah count mismatches=0.
+- **QuranEnc import batches:** 13 manifest rows for `quran-english-saheeh`; 12 completed, 1 failed zero-row initial attempt. Completed total/imported/skipped=6,236/6,236/0. All 6,236 verse rows and 114 Surah rows link to valid import records; dangling links=0. All 13 manifest content hashes and source-manifest source hashes remain NULL; no hashes fabricated.
+- **Runtime transliteration:** pinned manifest `lib/data/quran-transliteration-manifest.json` has 114 ordered Surah entries, total 6,236 ayahs and 40-hex-character per-Surah blob pins. Reader validates fetched bytes against each pinned Git blob SHA-1 before use. Database transliteration remains empty for all 6,236 verses; runtime transliteration is a separate path and was not imported into Supabase.
+- **Transliteration licensing:** pinned UmmahLibrary attribution commit `2e0250d136553d0363fc00b6ef247c3cfa7e2f1a`, blob `cff4b33253ad320f06e59a079273bb7b907d5dc7`, claims `ara-quran-la) is verbatim Tanzil transliteration under CC-BY-3.0 with a 2007–2024 notice. Official Tanzil Text License page retrieved 2026-12-01 shows a 2007–2021 CC-BY-3.0 notice and conditions (verbatim copies, no modification, attribution and Tanzil link) but does not explicitly identify this transliteration edition. Direct transliteration-specific confirmation and the notice-year discrepancy remain unresolved. No rights clearance inferred and no notice changed.
+- **Safe code improvement:** added route-smoke assertions that the Quran reader retains `footnotes?:string` and reads `translations.en.footnotes`. Existing `prebuild` invokes the route-smoke script. This is source/build coverage only; authenticated browser tests remain SSO-blocked.
+- **Read-only SQL:** eight statements stored at `docs/phase17/audits/phase17-quran-translation-footnotes-and-transliteration-provenance-20261201-1428.sql`. The SQL blob `ca25b3c8ff607a38bf60d2a0014bb4f781b10a4f` was fetched back and matched exactly; all eight SELECT statements executed individually against Supabase and returned successfully.
+- **RLS/security:** public IE tables=20, RLS-enabled=20, disabled=0. Current warnings: 30 anonymous-executable and 31 authenticated-executable SECURITY DEFINER functions; leaked-password protection disabled; 18 RLS initialization-plan warnings; 18 multiple-permissive-policy warnings. No function/grant/policy/RLS/auth change. Historical Qur'an-import RLS restriction untouched.
+- **Vercel at run start:** deployment `dpl_HzQLPSS3ayw6Nz4JJNkBfkE4n7kJ` directly verified READY/production on exact pre-run main SHA `e881710410ba003dc4057341301fa4c99f77e5c3`, aliasError=NULL. Independent main, team and main-branch alias lookups all resolve to this deployment. Runtime error aggregation (24h)=no clusters; sampled production error/fatal logs (30m)=no entries. These are scoped observations.
+- **Change boundary:** database writes=0; imports=0; DDL/RLS/grants/policies/functions/auth/billing/aliases changed=0. No translation, footnote, transliteration, scripture, source hash, scholarly verification or licence clearance was fabricated. No SSO bypass, manual promotion, quota workaround or credential use.
+
+### Next priorities after 2026-12-01 14:28 Africa/Lagos
+
+1. Obtain direct transliteration-edition licensing clarification from Tanzil or authoritative rights-holder documentation before treating the runtime transliteration source as cleared.
+2. Preserve the current QuranEnc nested JSON contract and footnote strings; do not reinterpret footnotes as arrays.
+3. Recover original import artifacts before filling historical hashes.
+4. Continue Hadith edition/rights and missing metadata reconciliation.
+5. Continue Prophet, Seerah and Companion qualified editorial review.
+6. Continue SECURITY DEFINER callsite and staging review without weakening RLS.
+7. Complete authenticated reader regression only through approved SSO access.
