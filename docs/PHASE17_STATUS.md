@@ -1791,3 +1791,13 @@
 4. Keep all 25 Prophet entries unverified; canonical verse existence is not scholarly verification.
 5. Continue Qur'an transliteration licensing, Hadith rights/metadata, Seerah and Companion review.
 6. Continue database-enforced reviewer authorization and atomic revision-history remediation only through a tested, reviewed migration.
+
+
+## Phase 17 post-commit production verification — Prophet reference cohort audit — 2026-12-01 19:52 Africa/Lagos
+
+- The seven-statement SQL audit commit `aa628c2b444050e60600802e3554afafd0c76340` triggered Git-integrated deployment `dpl_7a7TRnYzbybY2diantaCLg5mrsec`. Direct deployment lookup confirms READY, target production, exact Git SHA match and `aliasError=null`.
+- Independent lookups of all three official aliases confirm that the main application, team alias and main-branch alias each resolve to `dpl_7a7TRnYzbybY2diantaCLg5mrsec`. No manual promotion or alias reassignment occurred.
+- Evidence-report commit `465800c78a14d647f67ac5ce6458d0b5b20b7d42` has deployment `dpl_ANhvp3epkdu7n7JJVSZeqsp3s7f4`, state BUILDING at the last exact-SHA listing. It is not claimed READY or assigned aliases.
+- The preceding status-document commit `e25b760e0b3e0916e588b86ecda60c46262be490` has deployment `dpl_GoceVhSbSz4JWBMePX9MCGHBVWY9`, state QUEUED at the last exact-SHA listing. It is not claimed READY or assigned aliases.
+- For the verified SQL-audit deployment, 24-hour runtime-error aggregation returned no clusters; deployment-scoped production error/fatal logs for the sampled 30-minute window returned no entries. These are scoped observations only.
+- No manual promotion, alias reassignment, quota workaround or billing change occurred.
