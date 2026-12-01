@@ -153,3 +153,8 @@ This run was read-only in Supabase. No reference arrays, story drafts, lessons, 
 3. Continue qualified editorial review of the 25 Prophet entries.
 4. Keep the public page's grouped display and explicit review notice.
 5. Complete authenticated reader regression only through approved SSO access.
+
+
+## Follow-up clarification — narrative-status inconsistency
+
+Four rows (Ibrahim, Musa, Nuh and Yusuf) have non-empty short story drafts and three lessons each while their metadata says `narrative_status=not_provided`. They remain pending editorial review and not scholarly verified. The live Prophet table has no CHECK constraint defining narrative status and there is no Prophet-specific revision table. No correction was applied because the status semantics and snapshot mechanism are unresolved. See `phase17-prophet-narrative-status-inconsistency-20261201-0804.md` for the read-only evidence.

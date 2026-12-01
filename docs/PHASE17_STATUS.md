@@ -1376,3 +1376,12 @@
 3. Continue qualified editorial review of all 25 Prophet records.
 4. Continue Seerah, Companion, Hadith-rights and Qur'an transliteration work.
 5. Complete authenticated reader regression only through approved SSO access.
+
+
+## Phase 17 follow-up — Prophet narrative-status consistency — 2026-12-01 08:04 Africa/Lagos
+
+- Follow-up inspection found four Prophet rows (Ibrahim, Musa, Nuh, Yusuf) whose `metadata.narrative_status='not_provided'` despite non-empty short verse-based story drafts and three lesson entries each. All four remain `pending_editorial_review` and `not_scholarly_verified`.
+- Inspected `pg_constraint`: `ie_prophets` has only its primary-key and source-import foreign-key constraints; no CHECK constraint defines narrative-status values. Inspected all `ie_*` revision-table names: only `ie_article_revisions` exists; there is no Prophet-specific revision table.
+- No metadata correction was applied. The exact semantics of `not_provided` versus `brief_draft` are not established, and no Prophet revision mechanism exists to preserve a before/after snapshot, editor attribution and timestamp. A future correction requires a reviewed additive revision mechanism and editorial confirmation.
+- Added follow-up read-only SQL `docs/phase17/audits/phase17-prophet-narrative-status-inconsistency-20261201-0804.sql` and evidence report `docs/phase17/audits/phase17-prophet-narrative-status-inconsistency-20261201-0804.md`. All three statements were fetched back from GitHub and executed individually against Supabase.
+- Database writes=0; no Prophet text, lessons, metadata, references, import lineage or verification state changed.
