@@ -1715,3 +1715,11 @@
 - Status-document commit `23cca4feb431e592703429451082a313dfc9c314` triggered `dpl_9f2u2ZuWgHXQ8FQQuYDfq9tLCz6c`, exact SHA match, target production, state QUEUED at the last exact-SHA check. No READY or alias claim is made for this deployment.
 - At the last independently resolved alias check, the current alias owner was the READY SQL-audit deployment `dpl_3fcdqterPpU5fCxaovwsb9xxxAn9`. Runtime error aggregation (24h) returned no clusters and sampled production error/fatal logs (30m) returned no entries; these are scoped observations only.
 - No manual deployment, promotion, alias reassignment, quota workaround, or billing change was used.
+
+
+## Phase 17 deployment-state correction — Hadith audit — 2026-12-01 17:44 Africa/Lagos
+
+- Follow-up exact-SHA check shows evidence-report commit `85518b2a6f61b79472e4180d0b9903340f874464` has now reached READY as `dpl_CqBgajvzvLs2V6ZBntLU3V9M2Ljd`, target production, exact SHA, and `aliasError=null`.
+- Each official hostname was resolved independently after READY; the main application, team alias, and main-branch alias all resolve to `dpl_CqBgajvzvLs2V6ZBntLU3V9M2Ljd`. This supersedes the earlier BUILDING observation for that report commit. No manual promotion or alias reassignment occurred.
+- The preceding status commit `23cca4feb431e592703429451082a313dfc9c314` remains QUEUED in the exact-SHA deployment listing. The new status-verification commit will receive its own Git-integrated deployment; no READY or alias claim is made until independently checked.
+- The READY report deployment is the current verified alias owner at this checkpoint. Runtime error aggregation (24h) returned no clusters and sampled production error/fatal logs (30m) returned no entries; these are scoped observations only.
