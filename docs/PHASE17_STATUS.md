@@ -1949,3 +1949,12 @@
 3. Continue Qur'an transliteration and Hadith redistribution-rights review.
 4. Preserve all drafts as review/unverified; continue authenticated testing only through approved SSO.
 5. Continue database-enforced reviewer authorization and atomic source-aware article revision work.
+
+## Phase 17 post-commit Vercel verification — 2026-12-02 00:25 Africa/Lagos
+
+- The source-link migration commit `cd3d83f51f2c29da6fce607ee593d8e735c2c9be` triggered Git-integrated production deployment `dpl_72Tfif8JtQt5Cks7DfcXPpjrxHS3`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, `aliasError=null`, and the three official aliases in its deployment alias array. Independent project alias inventory confirms the main application, team alias and main-branch alias all point to `dpl_72Tfif8JtQt5Cks7DfcXPpjrxHS3`.
+- The audit SQL commit `4f8c5c7ca55b42d0b7155546df0619621728c5bb` has deployment `dpl_7M2qLCBiPowNy6LsB9Xfge96a92A`, state `QUEUED` at this check; no READY or alias claim.
+- The evidence report commit `c003ea0336da05e4a3dc8d972bc28663560f778c` has deployment `dpl_ASjuGWTQBDsT26tWe6DxBUKr5QoQ`, state `BUILDING` at this check; no READY or alias claim.
+- The first status update commit `61ed8f0af0fee8a7f0b0afb605f8d304fc7f0a34` has deployment `dpl_A9nAnnVjnr1jSLYygT3AHJ6LPfgg`, state `QUEUED` at this check; no READY or alias claim.
+- Correct Vercel project ID: `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Project runtime error aggregation for 24 hours returned no clusters; sampled 30-minute error/fatal logs for the current READY alias owner `dpl_72Tfif8JtQt5Cks7DfcXPpjrxHS3` returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
