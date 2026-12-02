@@ -2072,3 +2072,12 @@
 4. Continue atomic source-aware article revision snapshots and reviewer authorization hardening.
 5. Continue Qur'an transliteration licensing, Hadith rights/metadata and Prophet/Companion editorial review.
 6. Runtime observability remains blocked by Vercel API 403; report as unverified unless access is restored through an authorized path.
+
+
+## Phase 17 post-commit Vercel verification — 2026-12-02 02:56 Africa/Lagos
+
+- The Seerah audit SQL commit `9c9d455c0dc82e334ee806feec0bf05a1ec55d45` triggered Git-integrated deployment `dpl_BnqY9s2gH2Cvga65FthSVGU96NgZ`. Direct deployment lookup confirms READY, target production, exact Git SHA match and `aliasError=null`. Direct `get_alias` lookups independently confirm all three official aliases (main application, team alias, main-branch alias) now point to this deployment. No manual promotion or alias reassignment occurred.
+- The evidence-report commit `6350155728e3032002103492efd9e5bc88e7aad9` has deployment `dpl_FMTtbiR9dxU4idkffL2CYu6q2c52`, state QUEUED at this check; no READY or alias claim.
+- The first status update commit `185e58b04e407f1d01c2c1f78b8060a0480248c7` has deployment `dpl_BquHhc8Ehyf8oxLX13eAaCpq8y7o`, state BUILDING at this check and GitHub Vercel status pending. Deployment-event access returned HTTP 403, so build-log details could not be inspected. No READY or alias claim.
+- Correct Vercel project ID: `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Runtime error aggregation, individual runtime logs and deployment build-event reads returned HTTP 403 during this run. This is an observability permission failure, not evidence of zero runtime errors or a build failure. No unchanged retries were made.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
