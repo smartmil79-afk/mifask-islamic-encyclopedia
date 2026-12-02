@@ -1,3 +1,11 @@
+## Phase 17 execution — final alias and status-deployment reconciliation — 2026-12-02 17:04 Africa/Lagos
+
+- **Main before this note:** `c8491f3a7e5a509aaaab68ebc0aa44766101cb0d`; current status-document blob before update: `a4ee9dad09bb2c727755ad4c6a7c73fb975a773f`.
+- **Current production alias owner:** direct main-hostname lookup returned `dpl_9BY2S4F78BZ8kzumdnZX2vdTRNnN`, READY, production target, exact Git SHA `22b8536b5e37ffca731e6ac5cd0a834b4a845ede`, aliasError=null. Independent deployment-alias inventory lists the main application, team alias and main-branch alias. GitHub Vercel status for that exact commit is success.
+- **Current READY deployment runtime:** project-wide 24-hour runtime-error aggregation returned no clusters; deployment-scoped 30-minute production error/fatal log query for `dpl_9BY2S4F78BZ8kzumdnZX2vdTRNnN` returned no entries. Bounded observations only.
+- **Latest status-document commit before this note:** `c8491f3a7e5a509aaaab68ebc0aa44766101cb0d`, deployment `dpl_E7kiu9hP3vQKzJNXNVVijDVgpiKG`, state QUEUED. No READY or alias claim for it. The verified production alias owner remains `dpl_9BY2S4F78BZ8kzumdnZX2vdTRNnN`.
+
+
 ## Phase 17 execution — post-migration production deployment follow-up — 2026-12-02 17:00 Africa/Lagos
 
 - **GitHub state:** before this follow-up, main was `f43321c3de6f9ccda853b4e15fb17d1d8577c949`; the security-hardening migration file path now matches Supabase migration version `20261202155827`.
