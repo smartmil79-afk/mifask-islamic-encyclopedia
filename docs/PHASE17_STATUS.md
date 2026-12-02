@@ -1,3 +1,28 @@
+## Phase 17 execution — post-build verification of atomic revision release — 2026-12-02 20:43 Africa/Lagos
+
+- **GitHub main before this documentation update:** `d0e377dfdf14536047015d5a49bf315165a97210`; route-smoke, follow-up migration, audit SQL and evidence report had been fetched back and blob-verified.
+- **Vercel deployment:** `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH`, READY, production target, exact Git SHA `d0e377dfdf14536047015d5a49bf315165a97210`, aliasError=null. GitHub Vercel status=success.
+- **Build evidence:** route/navigation smoke passed: 73 internal literal links, 28 unique targets, 26 route templates. Next.js compilation passed; lint/type checking passed; static generation completed 79/79 pages. One existing edge-runtime/static-generation warning remains.
+- **Aliases independently verified:** `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app` all independently resolve to `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH`. A direct main-hostname alias lookup independently confirms the same deployment.
+- **Failed first build handled:** commit `0969c65524b22f58db9cc70ac738c2502e8b0c6e` failed only because route-smoke checks still expected the previous two-request client implementation. Commit `d0e377dfdf14536047015d5a49bf315165a97210` updated those assertions to the atomic RPC/migration and passed the full build. Failed deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` is not an alias owner; no manual alias reassignment occurred.
+- **Runtime:** correct-project 24-hour runtime error aggregation returned no clusters; deployment-scoped 30-minute production error/fatal logs for the READY deployment returned no entries. Bounded observations only.
+- **Supabase final ACL:** migration versions `20261202193628` and `20261202194011` present. Effective RPC EXECUTE: anon=false, authenticated=true, service_role=false. RPC is SECURITY INVOKER with empty search path. Unique revision index present; duplicate article/revision keys=0.
+- **Database integrity:** all 20 IE tables remain RLS-enabled; articles=43, revisions=35, source links=70, sources=56; source-link orphans=0 and duplicate article/source pairs=0. Legacy source_links snapshots=0; no historical backfill.
+- **Post-write logs:** the bounded PostgreSQL ERROR/FATAL query from 19:30 UTC onward returned no rows. The statement log contains the two migration statements and routine checkpoint records; no migration error was observed.
+- **Content:** Qur'an=6,236; Malik=1,858; Riyad=1,896; Prophets=25; Seerah=9. No content rows or religious text changed.
+- **SSO limitation:** authenticated RPC and browser regression were not executed because approved SSO remains unavailable. No synthetic JWT, impersonation or bypass. Build success is not an authenticated workflow test.
+- **Next status commit:** this update records the READY code deployment above. The documentation-only commit created by this status update must have its own exact-SHA deployment checked separately; it is not presumed READY or aliased.
+
+### Next priorities after successful atomic revision build
+
+1. Verify the deployment created by this status-only commit; only report READY/aliases after direct exact-SHA and alias lookups.
+2. Run authenticated CMS edit/status, stale-write, concurrency, rollback and reviewer/publication tests only through approved SSO.
+3. Continue Qur'an transliteration licensing, Hadith edition rights/metadata, and Seerah/Prophet/Companion provenance.
+4. Continue individual SECURITY DEFINER execution-grant review without broad revocation.
+5. Preserve all 35 legacy revisions; do not reconstruct missing historical source links.
+
+
+
 ## Phase 17 execution — atomic article revisions, service-role boundary and build-smoke correction — 2026-12-02 20:42 Africa/Lagos
 
 - **GitHub main before this follow-up:** `0969c65524b22f58db9cc70ac738c2502e8b0c6e`. The atomic RPC migration and CMS integration were committed, but the first Git-integrated Vercel deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` reached ERROR at the `prebuild` route-smoke step. Exact logs: six stale editorial-source assertions still required the removed client-side `captureArticleSourceSnapshot` helper and separate revision INSERT/article UPDATE calls. TypeScript compilation did not run. No production aliases were assigned to that failed deployment.

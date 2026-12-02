@@ -45,7 +45,7 @@ Updated `app/admin/page.tsx`:
 - Removed the client-side source snapshot helper, separate revision INSERT, separate article UPDATE and client-side revision-number allocation.
 - Existing history UI continues to render `snapshot.source_links` and explicitly labels legacy revisions.
 
-The first Git-integrated Vercel build for commit `0969c65524b22f58db9cc70ac738c2502e8b0c6e` failed in `scripts/route-smoke.mjs`, because the static smoke checks still required the old client-side helper and two separate writes. The build did not reach TypeScript compilation. The smoke checks have now been updated to assert the atomic RPC call sites, invoker/locking/source-snapshot migration markers, unique revision index and explicit service-role revoke. The next Git-integrated build must pass before this code change can be considered deployable.
+The first Git-integrated Vercel build for commit `0969c65524b22f58db9cc70ac738c2502e8b0c6e` failed in `scripts/route-smoke.mjs`, because the static smoke checks still required the old client-side helper and two separate writes; TypeScript compilation was not reached. The smoke checks were updated to assert the atomic RPC call sites, invoker/locking/source-snapshot migration markers, unique revision index and explicit service-role revoke. The follow-up commit `d0e377dfdf14536047015d5a49bf315165a97210` passed the route smoke check (73 internal literal links, 28 unique targets, 26 route templates), Next.js compilation, lint/type checking and static generation (79/79 pages). Its Git-integrated production deployment `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH` is independently verified READY.
 
 ## Legacy history and limits
 
@@ -71,6 +71,18 @@ See [read-only verification SQL](https://github.com/smartmil79-afk/mifask-islami
 
 Before this change, production deployment `dpl_B1UJzms8QU4LPkByuRmz5RJLmi9F` was READY on commit `82e8832f4dc02c716213440e82517e4eec8d3e43`, with all three official aliases verified. Its 24-hour error aggregation had no clusters and deployment-scoped 30-minute error/fatal logs had no entries (bounded observations).
 
-The new code commit's first deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` reached ERROR because the stale route-smoke assertions failed. It did not receive production alias ownership. The existing READY deployment remains the verified production alias owner. The follow-up commit's build must be checked by exact SHA.
+The first code commit deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` reached ERROR because the stale route-smoke assertions failed and received no production alias ownership. The corrected follow-up deployment `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH` is READY on exact SHA `d0e377dfdf14536047015d5a49bf315165a97210`; all three official aliases independently resolve to it, and the main hostname lookup independently confirms the same deployment.
 
 No article/source/revision rows or religious content were changed by the migrations. All 20 RLS flags/policies, existing function grants, Auth and billing settings remain unchanged. The historical Qur'an-import RLS restriction remains untouched.
+
+
+## Follow-up production verification — 2026-12-02 20:43 Africa/Lagos
+
+- GitHub main at verification: `d0e377dfdf14536047015d5a49bf315165a97210`; Vercel GitHub check: success.
+- Exact deployment: `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH`, state READY, target production, exact commit SHA match, aliasError=null.
+- Build evidence: route smoke passed (73 internal literal links, 28 unique targets, 26 route templates); Next.js compilation passed; lint/type checking completed; static pages generated 79/79. One existing edge-runtime/static-generation warning remains.
+- Independent alias lookups for the main application hostname, team alias and main-branch alias all returned deployment ID `dpl_3QMUFEJp6nq1MDUKt8HzMDEJsrQH`. The main hostname independently resolves to this deployment.
+- Correct-project 24-hour runtime error aggregation returned no clusters. Deployment-scoped 30-minute production error/fatal log query returned no entries. Bounded observations only.
+- The previous failed deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` remains ERROR and is not an alias owner; no manual alias reassignment was performed.
+- Authenticated CMS/RPC end-to-end testing remains SSO-blocked. The deployment build does not prove authenticated RPC behavior.
+
