@@ -45,12 +45,12 @@ function SearchContent(){
    if(knowledgeTopic){
     const guide:SearchResult={
      id:'knowledge-'+knowledgeTopic.id,slug:'knowledge-'+knowledgeTopic.id,
-     title:knowledgeTopic.title,category:'Fiqh · MIFASK topic guide',
+     title:knowledgeTopic.title,category:'Islamic Knowledge · MIFASK topic guide',
      summary:knowledgeTopic.definition,readTime:'Quick guide',tag:'Grounded knowledge',
      body:[knowledgeTopic.definition,...(knowledgeTopic.whenRelevant?[knowledgeTopic.whenRelevant]:[]),...(knowledgeTopic.steps||[]).map(s=>s.title+': '+s.detail)],
      references:knowledgeTopic.references.map(r=>r.label+' — '+r.note),
      referenceTexts:knowledgeTopic.references.map(r=>r.label+' — '+r.note),
-     verificationStatus:'editorial-guide',href:'/quran?surah=5&ayah=6'
+     verificationStatus:'editorial-guide',href:'/assistant'
     };
     found=[guide,...found.filter(r=>r.id!==guide.id)];
    }
@@ -79,7 +79,7 @@ function SearchContent(){
  {!query.trim()&&<div className="search-suggestions"><h3>Popular starting points</h3>{['Qur’an','Salah','Tawheed','Prophet Adam','Hadith','Taqwa','Hijrah','Dua'].map(t=><button key={t} onClick={()=>useTerm(t)}>{t}<ArrowUpRight size={14}/></button>)}</div>}
  {query.trim()&&loading&&<div className="search-loading"><div className="search-pulse"/>Searching the knowledge library…</div>}
  {query.trim()&&!loading&&error&&<p className="search-warning">{error}</p>}
- {query.trim()&&!loading&&sorted.length>0&&<div className="advanced-result-list">{sorted.map(r=><article className="advanced-result-card" key={r.slug||r.id}><div className="advanced-result-meta"><span>{r.category}</span>{r.verificationStatus&&<span className={'verification-pill '+r.verificationStatus}>{r.verificationStatus.replace('_',' ')}</span>}{r.featured&&<span className="featured-pill">Featured</span>}</div><Link href={r.href||('/article/'+(r.slug||r.id))}><h2>{r.title}</h2></Link>{r.arabic&&<div className="result-arabic" dir="rtl">{r.arabic}</div>}<p>{r.summary}</p><div className="result-footer"><span><BookOpen size={14}/>{r.readTime}</span>{(r.referenceTexts||r.references).length>0&&<span>{(r.referenceTexts||r.references).length} reference(s)</span>}<Link href={r.href||('/article/'+(r.slug||r.id))}>{r.href?'Open Qur’an reference':'Read article'} <ArrowUpRight size={14}/></Link></div>{(r.referenceTexts||r.references).length>0&&<div className="result-references">{(r.referenceTexts||r.references).slice(0,3).map((ref,i)=><span key={i}>{ref}</span>)}</div>}</article>)}</div>}
+ {query.trim()&&!loading&&sorted.length>0&&<div className="advanced-result-list">{sorted.map(r=><article className="advanced-result-card" key={r.slug||r.id}><div className="advanced-result-meta"><span>{r.category}</span>{r.verificationStatus&&<span className={'verification-pill '+r.verificationStatus}>{r.verificationStatus.replace('_',' ')}</span>}{r.featured&&<span className="featured-pill">Featured</span>}</div><Link href={r.href||('/article/'+(r.slug||r.id))}><h2>{r.title}</h2></Link>{r.arabic&&<div className="result-arabic" dir="rtl">{r.arabic}</div>}<p>{r.summary}</p><div className="result-footer"><span><BookOpen size={14}/>{r.readTime}</span>{(r.referenceTexts||r.references).length>0&&<span>{(r.referenceTexts||r.references).length} reference(s)</span>}<Link href={r.href||('/article/'+(r.slug||r.id))}>{r.href?'Open Study Assistant':'Read article'} <ArrowUpRight size={14}/></Link></div>{(r.referenceTexts||r.references).length>0&&<div className="result-references">{(r.referenceTexts||r.references).slice(0,3).map((ref,i)=><span key={i}>{ref}</span>)}</div>}</article>)}</div>}
  {query.trim()&&!loading&&sorted.length===0&&<div className="search-no-results"><div className="search-empty-icon">⌕</div><h3>No matching results</h3><p>Try another spelling, a broader term, Arabic text, or remove some filters.</p><button onClick={()=>{setMode('all');setCategory('all');setSourceOnly(false);setVerifiedOnly(false);}}>Clear filters</button></div>}
  </section></div><div className="search-integrity-note"><strong>Search responsibly:</strong> search helps discover content. Always open articles and inspect their references; search ranking is not a measure of religious authenticity or scholarly authority.</div></main>;
 }
