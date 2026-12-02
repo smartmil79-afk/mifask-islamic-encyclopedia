@@ -1,6 +1,6 @@
 'use client';
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Search, ShieldCheck, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -18,13 +18,14 @@ type RecordData = Record<string,any>;
 function recordsFrom(data:any):RecordData[]{ if(Array.isArray(data))return data; for(const k of ["results","hadiths","items","data"])if(Array.isArray(data?.[k]))return data[k]; if(data&&typeof data==="object"&&(data.number!=null||data.hadith_number!=null||data.hadithnumber!=null||data.arabic||data.text_ar||data.hadith||data.english||data.translation||data.text_en))return [data];return [];}
 export default function HadithCollectionPage(){
  const routeParams = useParams<{collection:string}>();
+ const searchParams = useSearchParams();
  const collectionSlug = routeParams.collection;
  const c=collections[collectionSlug];
  const sourceInfoUrl=collectionSlug==="malik"?"https://github.com/fawazahmed0/hadith-api/tree/df57907be35291c91ad6a6691180e22ca9920784/editions":collectionSlug==="riyad"?"https://github.com/AhmedBaset/hadith-json/tree/70b83d6d21995bb32f8d7271cd75501be5a922a/db/by_book/other_books":"https://sahih-al-bukhari.com/api/"; const [query,setQuery]=useState(""); const [number,setNumber]=useState("1"); const [results,setResults]=useState<RecordData[]>([]); const [selected,setSelected]=useState<RecordData|null>(null); const [loading,setLoading]=useState(false); const [error,setError]=useState("");
  const supported=true;
  async function search(term:string, directNumber?:string){setLoading(true);setError("");setSelected(null);try{const searchParams=new URLSearchParams({book:collectionSlug,q:term});if(directNumber){searchParams.delete("q");searchParams.set("number",directNumber)}const res=await fetch("/api/hadith?"+searchParams.toString());const data=await res.json();if(!res.ok)throw new Error(data?.error?.message||data?.error||"Unable to retrieve records.");const list=recordsFrom(data);setResults(list);if(directNumber&&list.length)setSelected(list[0]);if(!list.length)setError("No records found. Try another reference or search term.");}catch(e:any){setError(e.message||"Search failed.");setResults([]);}finally{setLoading(false)}}
  async function selectRecord(record:RecordData){setSelected(record);const ref=record.number||record.hadithnumber||record.hadith_number||record.reference_number;if(!ref)return;try{const params=new URLSearchParams({book:collectionSlug,number:String(ref)});const response=await fetch("/api/hadith?"+params.toString());if(response.ok){const enriched=await response.json();setSelected((current)=>current===record?{...record,...enriched}:current);}}catch{/* keep the search result readable if translation lookup fails */}}
- useEffect(()=>{if(c&&supported)search("", "1");},[collectionSlug]);
+ useEffect(()=>{if(c&&supported){const requestedNumber=searchParams.get("number")||"1";setNumber(requestedNumber);search("", requestedNumber);}},[collectionSlug,searchParams]);
  if(!c)return <main className="page-shell"><h1>Collection not found</h1><Link href="/hadith/library">Back to library</Link></main>;
  const title=(r:RecordData)=>r.reference||r.collection_reference||r.hadith_reference||((r.book||r.collection||c.name)+" "+(r.number||r.hadith_number||""));
  const arabic=(r:RecordData)=>r.arabic||r.text_ar||r.arabic_text||r.text||r.hadith||"";
