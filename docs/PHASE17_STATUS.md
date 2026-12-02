@@ -2258,3 +2258,15 @@
 - The production alias owner remains the preceding independently verified READY deployment `dpl_GJasVaPYzrX2GXE7Ayw6PQbza3dE` on commit `1b2d7e318036d1d1b69d03e83ed82ec25d95b251`; the failed deployment has no production alias claim. No manual promotion or alias reassignment.
 - The metadata migration remains applied and directly verified: 34/34 classifications and prior-metadata snapshots; no content changes or RLS modifications. The next Git-integrated build must pass the updated static guard before any new production READY/alias claim.
 
+
+
+## Phase 17 post-commit Vercel verification — Adhkar classification and review-page remediation — 2026-12-02 09:20 Africa/Lagos
+
+- The first code/content commit `c1c16549698d2377e913e1b022221b9d85efcda7` triggered deployment `dpl_CQHbqkKiWPAyf3BRpixF8nLxdV9m`, which reached `ERROR` at the `prebuild` route/navigation smoke check. The guard still required the obsolete sentence saying morning/evening classification was missing. No deployment alias was assigned by that failed deployment.
+- Follow-up commit `8f577f32156324cab4c7736bb1a6e3eadcf0822a` updated the Adhkar holding-page disclosure and its static regression marker. The guard now checks the reconciled classification notice while retaining source-rights, content-withholding, scholarly-review and navigation checks, plus prohibitions on Adhkar table/API/client fetches.
+- Git-integrated deployment `dpl_sxXFftj9PdUNnijKSVyAhqEeWCsq` reached `READY` on exact commit `8f577f32156324cab4c7736bb1a6e3eadcf0822a`, target `production`, `aliasError=null`; GitHub Vercel status is `success`.
+- Build events confirm the prebuild route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped), Next.js compiled successfully, static generation completed `79/79`, Vercel logged `Build Completed` and `Deployment completed`.
+- Independent deployment-alias listing confirms all three official aliases resolve to this READY deployment: main application, team alias and main-branch alias. No manual promotion or alias reassignment.
+- Correct-project 24-hour runtime-error aggregation returned no clusters; deployment-scoped 30-minute production error/fatal logs returned no entries. These are bounded observations only.
+- Non-fatal npm `cache-dir` environment warning remains. No build failure on the verified deployment.
+

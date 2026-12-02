@@ -148,3 +148,12 @@ Authenticated reader/CMS tests remain SSO-blocked; no bypass was attempted.
 5. Recover a qualified source for Names of Allah explanations; do not invent explanatory prose.
 6. Continue Malik/Riyad rights and metadata work, Seerah/Prophet provenance and Companion review.
 7. Keep authenticated reader testing SSO-gated.
+
+
+## Post-commit build and production verification
+
+- Initial deployment for the page update failed because the existing static Adhkar smoke guard expected the old, now-obsolete missing-classification sentence. The database classification migration itself remained applied and verified; the failure was confined to the static page-copy contract.
+- Follow-up commit `8f577f32156324cab4c7736bb1a6e3eadcf0822a` updated the smoke marker to require the new classification-reconciliation disclosure while retaining the rights, withholding, scholarly-review and no-data-fetch guards.
+- Deployment `dpl_sxXFftj9PdUNnijKSVyAhqEeWCsq` is READY on the exact follow-up SHA, production target, no alias error. Route/navigation smoke passed; Next.js compilation succeeded; static pages generated `79/79`; deployment completed.
+- All three official aliases were independently listed on this READY deployment. Project 24-hour runtime-error aggregation and deployment-scoped 30-minute error/fatal logs returned no entries (bounded observations).
+
