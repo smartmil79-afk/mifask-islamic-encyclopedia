@@ -290,6 +290,31 @@ if (!fs.existsSync(quranImportFile) || !fs.existsSync(hadithImportFile)) {
   for (const [feature, marker] of quranImportMarkers) {
     if (!quranImportSource.includes(marker)) problems.push({ file: 'quran-import-safety-smoke', href: feature, pathname: 'required provenance guard missing' });
   }
+  const quranSurahPreflightIndex = quranImportSource.indexOf('db.from("ie_quran_surahs").select("surah_number")');
+  const quranVersePreflightIndex = quranImportSource.indexOf('db.from("ie_quran_verses").select("surah_number,ayah_number")');
+  const quranConflictResponseIndex = quranImportSource.indexOf('code:"QURAN_IMPORT_OVERLAP_BLOCKED"');
+  const quranImportRecordInsertIndex = quranImportSource.indexOf('db.from("ie_source_imports").insert({');
+  const quranSurahUpsertIndex = quranImportSource.indexOf('db.from("ie_quran_surahs").upsert(metaRows');
+  const quranVerseUpsertIndex = quranImportSource.indexOf('db.from("ie_quran_verses").upsert(batch');
+  if (
+    quranSurahPreflightIndex < 0 ||
+    quranVersePreflightIndex < 0 ||
+    quranConflictResponseIndex < 0 ||
+    quranImportRecordInsertIndex < 0 ||
+    quranSurahUpsertIndex < 0 ||
+    quranVerseUpsertIndex < 0 ||
+    quranSurahPreflightIndex > quranImportRecordInsertIndex ||
+    quranVersePreflightIndex > quranImportRecordInsertIndex ||
+    quranConflictResponseIndex > quranImportRecordInsertIndex ||
+    quranImportRecordInsertIndex > quranSurahUpsertIndex ||
+    quranImportRecordInsertIndex > quranVerseUpsertIndex
+  ) {
+    problems.push({ file: 'quran-import-overlap-smoke', href: 'existing-range preflight before import creation/upserts', pathname: 'Qur\'an re-import must be blocked before any import record or content write' });
+  }
+  if (!quranImportSource.includes('This preflight blocks ordinary sequential re-imports; it is not an atomic')) {
+    problems.push({ file: 'quran-import-overlap-smoke', href: 'concurrency limitation disclosure', pathname: 'preflight must not be misrepresented as an atomic concurrency lock' });
+  }
+
   const hadithImportMarkers = [
     ['Hadith import explicit admin-role check', 'adminRow.role!=="admin"'],
     ['Hadith redistribution rights gate', 'MIFASK_HADITH_IMPORT_RIGHTS_CONFIRMED'],
