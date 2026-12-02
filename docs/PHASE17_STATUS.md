@@ -1,3 +1,25 @@
+## Phase 17 execution — atomic article revisions, service-role boundary and build-smoke correction — 2026-12-02 20:42 Africa/Lagos
+
+- **GitHub main before this follow-up:** `0969c65524b22f58db9cc70ac738c2502e8b0c6e`. The atomic RPC migration and CMS integration were committed, but the first Git-integrated Vercel deployment `dpl_48Rx4fWXopxKnGHxyPbrRnaL2PFS` reached ERROR at the `prebuild` route-smoke step. Exact logs: six stale editorial-source assertions still required the removed client-side `captureArticleSourceSnapshot` helper and separate revision INSERT/article UPDATE calls. TypeScript compilation did not run. No production aliases were assigned to that failed deployment.
+- **Build failure root cause:** `scripts/route-smoke.mjs` encoded the previous two-request CMS implementation. Updated the checks to require both edit and workflow call sites to use `ie_update_article_with_revision`, expected `updated_at`, the source-aware invoker migration, row lock, unique revision index, snapshot completeness guard, and service-role revoke migration. Existing history UI checks for source-aware and legacy snapshots remain.
+- **ACL follow-up:** post-migration `pg_proc.proacl` inspection found a direct `service_role=X` EXECUTE entry on the new CMS RPC. This was not needed by any app caller. Applied follow-up migration `20261202194011_phase17_revoke_service_role_article_revision_rpc`; direct `has_function_privilege` now returns anon=false, authenticated=true, service_role=false. The RPC remains SECURITY INVOKER with empty search path.
+- **Atomic revision migration remains applied:** version `20261202193628`; function locks article row, checks expected timestamp, validates active CMS role and payload allowlist, snapshots the old article plus full current linked-source records, then inserts revision and updates article in one transaction. Unique index serializes revision numbering and rejects duplicate article/revision keys.
+- **Direct Supabase verification:** migration versions `20261202193628` and `20261202194011` present; RPC `prosecdef=false`, `search_path=""`; effective EXECUTE anon=false/authenticated=true/service_role=false; unique index present; duplicate revision keys=0; revisions=35; legacy source_ids snapshots=5; legacy source_links snapshots=0; articles=43; links=70; sources=56; orphan article/source links=0; duplicate pairs=0; IE RLS=20/20, disabled=0. Existing verification trigger remains the only non-internal trigger on article/source-link/revision tables.
+- **Legacy history:** all 35 existing revision rows preserved; no backfill because historical source relationships cannot be reconstructed safely. Future CMS edits/status changes use the atomic RPC. No authenticated RPC/browser test was performed because SSO is unavailable; no synthetic JWT or bypass.
+- **GitHub/CI:** this follow-up commit includes the route-smoke correction, service-role revoke migration, updated 14-statement SQL audit, evidence report and this status update. Exact commit and Vercel build state must be checked after push.
+- **Production at pre-failure baseline:** deployment `dpl_B1UJzms8QU4LPkByuRmz5RJLmi9F` remained READY on `82e8832f4dc02c716213440e82517e4eec8d3e43`; independent alias inventory lists all three official hostnames. Correct-project 24-hour runtime error aggregation returned no clusters; deployment-scoped 30-minute production error/fatal logs returned no entries. Bounded observations only. Failed deployment did not receive production alias ownership.
+- **Content boundary:** articles, source links, revisions, Qur'an, Hadith, Prophets and Seerah data unchanged; no imports, no verification promotions, no historical hash fabrication. All 20 IE RLS flags/policies remain unchanged. Historical Qur'an-import RLS restriction untouched; Auth/billing unchanged.
+
+### Next priorities after atomic revision build-smoke correction
+
+1. Verify the next exact-SHA Vercel build; do not promote aliases or claim READY unless independently verified.
+2. If route-smoke passes, inspect TypeScript/build output and resolve any further failures without weakening checks.
+3. Run authenticated CMS edit/status and concurrency/rollback tests only after approved SSO is available.
+4. Continue content provenance/licensing and individual SECURITY DEFINER grant review.
+5. Preserve all legacy revisions; do not reconstruct missing historical source links from current data.
+
+
+
 ## Phase 17 execution — atomic article/source revision transactions — 2026-12-02 20:32 Africa/Lagos
 
 - **GitHub main/repository:** pre-run main was `82e8832f4dc02c716213440e82517e4eec8d3e43`; repository default branch `main`; push permission confirmed. Pre-run status blob: `90f2ac9a9618fca486c345575907ec44611f8c3e`.

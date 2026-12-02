@@ -415,40 +415,70 @@ if (!fs.existsSync(adminPageFile) || !fs.existsSync(editorialIntegrityFile) || !
     if (!source.includes(marker)) problems.push({ file: 'editorial-source-smoke', href: feature, pathname: 'required editorial audit feature missing' });
   }
 
-  // Workflow shortcut actions must preserve the exact pre-change article row
-  // before changing status and must guard against a concurrent article edit.
+  // Article edits and workflow changes must use one authenticated transaction
+  // that captures the pre-change article and every linked source before updating.
   const quickStatusStart = adminSource.indexOf('async function quickStatus(');
   const quickStatusEnd = adminSource.indexOf('\n  const shown=', quickStatusStart);
   const quickStatusSource = quickStatusStart >= 0 && quickStatusEnd > quickStatusStart
     ? adminSource.slice(quickStatusStart, quickStatusEnd)
     : '';
-  const snapshotWriteIndex = quickStatusSource.indexOf(".from('ie_article_revisions').insert(");
-  const statusWriteIndex = quickStatusSource.indexOf(".from('ie_articles').update(");
-  if (snapshotWriteIndex < 0 || statusWriteIndex < 0 || snapshotWriteIndex > statusWriteIndex) {
-    problems.push({ file: 'editorial-source-smoke', href: 'workflow status pre-change snapshot', pathname: 'status updates must save the old article snapshot first' });
+  if (!quickStatusSource.includes("supabase.rpc('ie_update_article_with_revision'") ||
+      !quickStatusSource.includes('p_expected_updated_at:old.updated_at') ||
+      !quickStatusSource.includes("p_change_note:'Workflow status change: '+old.status+' → '+status") ||
+      quickStatusSource.includes(".from('ie_article_revisions').insert(") ||
+      quickStatusSource.includes(".from('ie_articles').update(")) {
+    problems.push({ file: 'editorial-source-smoke', href: 'workflow atomic source-aware revision', pathname: 'workflow changes must use the authenticated atomic revision RPC with an expected updated_at value' });
   }
-  if (!quickStatusSource.includes('source_links_snapshot_version:1') || !quickStatusSource.includes('source_links:sourceLinks') || !quickStatusSource.includes(".eq('updated_at',old.updated_at)") || !quickStatusSource.includes("change_note:'Workflow status change: '+old.status+' → '+status")) {
-    problems.push({ file: 'editorial-source-smoke', href: 'workflow source-aware snapshot concurrency guard', pathname: 'source-link snapshot or compare-and-swap guard missing' });
-  }
-  const sourceSnapshotStart = adminSource.indexOf('async function captureArticleSourceSnapshot(');
-  const sourceSnapshotEnd = adminSource.indexOf('\n  async function save(', sourceSnapshotStart);
-  const sourceSnapshotSource = sourceSnapshotStart >= 0 && sourceSnapshotEnd > sourceSnapshotStart ? adminSource.slice(sourceSnapshotStart, sourceSnapshotEnd) : '';
-  const sourceSnapshotMarkers = [
-    "from('ie_article_sources').select('source_id,citation_detail,ie_sources!ie_article_sources_source_id_fkey",
-    'source_created_at:source.created_at',
-    'A linked source record could not be read; no revision was created.',
-  ];
-  for (const marker of sourceSnapshotMarkers) {
-    if (!sourceSnapshotSource.includes(marker)) problems.push({ file: 'editorial-source-smoke', href: 'linked-source snapshot capture', pathname: 'source snapshot helper or completeness guard missing' });
-  }
+
   const saveStart = adminSource.indexOf('async function save(');
   const saveEnd = adminSource.indexOf('\n  async function loadAnalytics', saveStart);
   const saveSource = saveStart >= 0 && saveEnd > saveStart ? adminSource.slice(saveStart, saveEnd) : '';
-  const saveSnapshotIndex = saveSource.indexOf(".from('ie_article_revisions').insert(");
-  const saveUpdateIndex = saveSource.indexOf(".from('ie_articles').update(");
-  if (saveSnapshotIndex < 0 || saveUpdateIndex < 0 || saveSnapshotIndex > saveUpdateIndex || !saveSource.includes('source_links_snapshot_version:1') || !saveSource.includes('source_links:sourceLinks') || !saveSource.includes(".eq('updated_at',old.updated_at)")) {
-    problems.push({ file: 'editorial-source-smoke', href: 'article edit source-aware snapshot', pathname: 'article edits must snapshot linked sources before compare-and-swap update' });
+  if (!saveSource.includes("supabase.rpc('ie_update_article_with_revision'") ||
+      !saveSource.includes('p_article_payload:payload') ||
+      !saveSource.includes('p_expected_updated_at:old.updated_at') ||
+      saveSource.includes(".from('ie_article_revisions').insert(") ||
+      saveSource.includes(".from('ie_articles').update(")) {
+    problems.push({ file: 'editorial-source-smoke', href: 'article edit atomic source-aware revision', pathname: 'article edits must use the authenticated atomic revision RPC rather than separate revision and update requests' });
   }
+
+  if (adminSource.includes('captureArticleSourceSnapshot') ||
+      !adminSource.includes('r.snapshot?.source_links') ||
+      !adminSource.includes('Legacy revision: linked-source relationships were not captured.')) {
+    problems.push({ file: 'editorial-source-smoke', href: 'revision source history display', pathname: 'client-side source capture must be removed while source-aware and legacy history display remain' });
+  }
+
+  const atomicRevisionMigrationFile = path.join(root, 'supabase', 'migrations', '20261202193628_phase17_atomic_article_revision_source_snapshots.sql');
+  const serviceRoleRevokeMigrationFile = path.join(root, 'supabase', 'migrations', '20261202194011_phase17_revoke_service_role_article_revision_rpc.sql');
+  if (!fs.existsSync(atomicRevisionMigrationFile) || !fs.existsSync(serviceRoleRevokeMigrationFile)) {
+    problems.push({ file: 'editorial-source-smoke', href: 'atomic revision migrations', pathname: 'atomic RPC or service-role revoke migration missing' });
+  } else {
+    const atomicRevisionMigration = fs.readFileSync(atomicRevisionMigrationFile, 'utf8');
+    const serviceRoleRevokeMigration = fs.readFileSync(serviceRoleRevokeMigrationFile, 'utf8');
+    const requiredAtomicMarkers = [
+      'CREATE UNIQUE INDEX ie_article_revisions_article_revision_number_uidx',
+      'CREATE FUNCTION public.ie_update_article_with_revision',
+      'SECURITY INVOKER',
+      "SET search_path = ''",
+      'FOR UPDATE',
+      'source_links_snapshot_version',
+      'v_source_link_count',
+      'jsonb_array_length(v_source_links) <> v_source_link_count',
+      'INSERT INTO public.ie_article_revisions',
+      'UPDATE public.ie_articles',
+      'GRANT EXECUTE ON FUNCTION public.ie_update_article_with_revision',
+      'TO authenticated',
+    ];
+    for (const marker of requiredAtomicMarkers) {
+      if (!atomicRevisionMigration.includes(marker)) {
+        problems.push({ file: 'editorial-source-smoke', href: 'atomic revision transaction', pathname: 'migration missing required lock, source snapshot, transaction or invoker security marker: ' + marker });
+      }
+    }
+    if (!serviceRoleRevokeMigration.includes('REVOKE ALL ON FUNCTION public.ie_update_article_with_revision') ||
+        !serviceRoleRevokeMigration.includes('FROM service_role')) {
+      problems.push({ file: 'editorial-source-smoke', href: 'atomic revision service-role boundary', pathname: 'service_role EXECUTE revoke migration missing' });
+    }
+  }
+
   if (!adminSource.includes('r.snapshot?.source_links') || !adminSource.includes('Legacy revision: linked-source relationships were not captured.')) {
     problems.push({ file: 'editorial-source-smoke', href: 'revision source history display', pathname: 'source snapshot details and legacy history notice missing' });
   }

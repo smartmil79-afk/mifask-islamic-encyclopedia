@@ -72,15 +72,17 @@ SELECT version,name
 FROM supabase_migrations.schema_migrations
 WHERE version='20261202193628';
 
--- 11. New function must not be SECURITY DEFINER.
-SELECT p.prosecdef AS is_security_definer,
-       p.proconfig AS function_configuration
-FROM pg_catalog.pg_proc p
-JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace
-WHERE n.nspname='public'
-  AND p.proname='ie_update_article_with_revision';
+-- 12. The function must be invoker-only and not SECURITY DEFINER.
+SELECT p.prosecdef AS is_security_definer,p.proconfig AS function_configuration
+FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace
+WHERE n.nspname='public' AND p.proname='ie_update_article_with_revision';
 
--- 12. Content remains review-gated; no verification statuses are promoted by this migration.
+-- 13. The follow-up migration removes the default service_role EXECUTE grant.
+SELECT version,name
+FROM supabase_migrations.schema_migrations
+WHERE version='20261202194011';
+
+-- 14. Content remains review-gated; no verification statuses are promoted by these migrations.
 SELECT verification_status,status,count(*) AS records
 FROM public.ie_articles
 GROUP BY verification_status,status
