@@ -2624,3 +2624,24 @@
 3. Keep Hadith book metadata read-only until an authorized, rights-cleared import workflow exists.
 4. Continue Quran transliteration rights and source-artifact recovery, Hadith rights/metadata, Seerah/Prophet/Companion provenance and article revision snapshots.
 5. Keep the historical Qur'an-import RLS restriction unchanged and authenticated tests behind approved SSO.
+
+
+## Phase 17 execution — fresh repository, Supabase content and production reconciliation — 2026-12-02 21:34 Africa/Lagos
+
+- **GitHub main at start:** `1a6fdd6bc8a1a9620fdedae247e85f3fa21a69d6` (branch API independently confirmed). Existing status file fetched from main before update; blob `dd548763372a4f27949c62f70be137e7aae5c891`.
+- **Schema-first inspection:** re-read exact columns for `ie_articles`, `ie_article_sources`, `ie_sources`, `ie_article_revisions`, `ie_quran_verses`, `ie_hadith_collections`, `ie_hadiths`, `ie_prophets`, and `ie_seerah_events`. All 20 public `ie_*` tables still have RLS enabled. No DDL, policy, grant, or content writes in this run.
+- **Direct Supabase content counts:** Qur'an=6,236 (Arabic gaps=0; nested English text gaps=0; transliteration gaps=6,236); Prophets=25; Seerah=9; articles=43 (41 review/unverified, 2 published/unverified, 0 verified); revisions=35; sources=56; article-source links=70; Malik=1,858; Riyad=1,896. The English Qur'an audit used the correct JSON path `translations->'en'->>'text'`; independent shape check found 0 non-object English payloads and 0 nested English-text gaps. The deliberately incorrect string-at-`translations->>'en'` check was not used as a coverage test.
+- **Data boundary:** no scripture, Hadith, source links, revisions, imports, or verification states changed. No missing transliteration, Hadith metadata, or historical source snapshots were filled from inference. All existing 35 revisions remain preserved; legacy `source_links` snapshots remain 0 and were not backfilled.
+- **Atomic CMS revision release:** current main contains the atomic article/source revision RPC integration and route-smoke correction. Previous release evidence records migrations `20261202193628` and `20261202194011`, SECURITY INVOKER/empty-search-path configuration, anon=false/authenticated=true/service_role=false RPC execution, unique revision-number index, and transaction-level source snapshot/update. Authenticated runtime tests remain SSO-blocked; no synthetic identity or bypass was attempted.
+- **Production:** exact main commit `1a6fdd6bc8a1a9620fdedae247e85f3fa21a69d6` is independently listed as deployment `dpl_CmDGHiyFMhhmo65nnDvD1xupg1mA`, state READY, target production, aliasError=null. Direct hostname lookup returned the same deployment and exact Git SHA. Independent deployment-alias inventory confirms all three official aliases: main hostname, team alias, and main-branch alias. Correct-project 24-hour runtime aggregation returned no clusters. Bounded observation only.
+- **Logs:** bounded Supabase PostgreSQL log query for 20:55–21:34 UTC returned its aggregate result as recorded by the query tool; it is not treated as comprehensive proof of zero errors.
+- **Outstanding content/security work:** transliteration licensing and all 6,236 transliteration gaps; Malik Arabic/English gaps and missing narrator/book/chapter metadata; Riyad narrator/book metadata; exact edition/redistribution rights; six Seerah events without recoverable import lineage; scholarly/editorial review of Prophet, Seerah and Companion material; 35 legacy revisions without full source-link snapshots; remaining SECURITY DEFINER execution grants. No clearance or verification is inferred.
+- **SSO and deployment boundaries:** authenticated CMS/browser regression remains blocked pending approved SSO. Historical Qur'an-import RLS restriction remains untouched. No manual deployment, alias reassignment, billing change, credential access, or quota workaround.
+
+### Next priorities
+
+1. Run authenticated atomic-CMS tests only through approved SSO: edit, status transition, stale timestamp, concurrent editors, verification-trigger rollback, and reviewer/publisher boundaries.
+2. Continue exact per-function SECURITY DEFINER caller/grant review; do not revoke grants in bulk.
+3. Recover source files/rights evidence for Qur'an transliteration and Hadith editions before any import.
+4. Continue Seerah/Prophet/Companion provenance and preserve legacy revision snapshots without reconstruction.
+5. Verify the deployment created by this status-only commit by exact SHA; do not presume READY or alias ownership.
