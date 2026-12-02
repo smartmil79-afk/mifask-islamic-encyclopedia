@@ -2665,3 +2665,23 @@
 3. Recover original provenance for the six Seerah events without reusing unrelated import IDs.
 4. Preserve the 35 legacy revisions; test future source snapshots only through approved authenticated SSO.
 5. Continue per-function SECURITY DEFINER execution review; do not weaken the service-role-only reminder delivery boundary.
+
+
+## Phase 17 execution — fresh schema/content audit and production deployment reconciliation — 2026-12-02 23:43 Africa/Lagos
+
+- **GitHub:** fetched current `main` status document before update; prior blob `20f60ba1e2025e2c4887f05a908f375c319b32cb`. Repository is `smartmil79-afk/mifask-islamic-encyclopedia`.
+- **Schema-first Supabase inspection:** re-read information_schema columns for `ie_quran_verses`, `ie_articles`, `ie_article_revisions`, `ie_article_sources`, and `ie_sources` before content queries. Confirmed the Qur'an columns are `arabic`, `transliteration`, and JSONB `translations`; the earlier exploratory query using nonexistent `arabic_text` failed read-only with SQLSTATE 42703 and was corrected. No write occurred.
+- **Direct live content audit:** `ie_quran_verses`=6,236; Arabic gaps=0; nested English text gaps=0 using `translations->'en'->>'text'`; transliteration gaps=6,236. Do not treat `translations->>'en'` as the text field.
+- **Article/revision/source integrity:** articles=43, verified=0, unverified=43; revisions=35; source relationships=70; source records=56 (54 populated URLs, 2 URL-less placeholders preserved). All 35 historical revisions lack a `snapshot.source_links` key; orphan revisions=0. No historical snapshots were backfilled because current source relationships cannot establish historical state.
+- **RLS:** direct catalog check confirms all 20 public `ie_*` tables have RLS enabled (20/20); disabled=0. No DDL, grant, policy, content or import writes this run. Historical Qur'an-import RLS restriction unchanged.
+- **Vercel reconciliation:** exact production deployment `dpl_EVVyzJugEzSqDdPFe4vRB9PcNTaU` is READY, production target, exact Git SHA `d7b840438bd8460026784ae0ed98104840be1f69`, aliasError=null. Direct deployment lookup and independent alias inventory confirm all three official aliases: main hostname, team hostname and main-branch hostname. This resolves the prior INITIALIZING/alias uncertainty for that commit.
+- **SSO limitation:** authenticated CMS/reader tests remain blocked by approved SSO; no synthetic identity, impersonation or bypass. No claims of authenticated end-to-end success.
+- **Change boundary:** database writes=0; imports=0; DDL/grants/policies/RLS changes=0; religious text and editorial statuses unchanged; no credentials or billing changes; no manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+
+1. Recover licensed original Qur'an transliteration source and rights evidence before any population of the 6,236 missing fields.
+2. Resolve Hadith edition rights and metadata gaps without guessing narrators, book numbers or chapter references.
+3. Recover original provenance for the six Seerah events lacking import lineage.
+4. Continue per-function SECURITY DEFINER execution review and preserve service-role-only reminder delivery logs.
+5. Test atomic article edit, concurrency, stale-write rejection and rollback only through approved SSO; preserve all 35 legacy revisions.
