@@ -154,3 +154,10 @@ Performance Advisor counts at the same observation time:
 - 9 unused-index notices, including IE article, Qur'an, Hadith and Dua indexes.
 
 These are advisor findings, not proof that each policy/index is incorrect. No function, grant, Auth setting, RLS policy or index was changed. Any remediation must inspect the exact function definition, call sites, ownership and grants, then be tested without weakening tenant/public-read protections.
+
+
+### Post-commit production alias recheck
+
+After the SQL audit commit, direct hostname lookups for each of the three official aliases all resolved to deployment `dpl_2xoKLMbYQbcaT9jxDD93wsULAt5b`, exact Git SHA `f701fbdedb8c83bc785fdc7fc55b9e598d612fe6`, state `READY`, target `production`, `aliasError=null`. The deployment record lists all three official aliases. This is the verified production alias owner at the final hostname-resolution check.
+
+The later documentation-only status commit `24f533fc51e6b9082628e156a96a36688dc3cfb3` has a separate Git-integrated deployment `dpl_EE9ngkDBare3xmkVDAWzHpcAeZiH` in `QUEUED` state. It is not claimed READY and has no alias claim. Do not infer production ownership from a queued deployment.
