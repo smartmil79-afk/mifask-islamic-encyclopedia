@@ -2685,3 +2685,22 @@
 3. Recover original provenance for the six Seerah events lacking import lineage.
 4. Continue per-function SECURITY DEFINER execution review and preserve service-role-only reminder delivery logs.
 5. Test atomic article edit, concurrency, stale-write rejection and rollback only through approved SSO; preserve all 35 legacy revisions.
+
+
+## Phase 17 execution — fresh schema, editorial-state and production verification — 2026-12-03 00:58 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from current main commit `cea6a31a9f2be98c6be07ad0457ad679ff3fe6c7`; pre-update blob `c58e57ba0c3af06dfb53407698e880b1f26f8981`. Repository default branch is main.
+- **Schema-first Supabase inspection:** re-read information_schema columns for Qur'an, article, article-revision, source-link, source-catalogue, source-import, Prophet, Seerah and all `ie_hadith_*` tables. Confirmed `ie_quran_verses.arabic`, `transliteration`, JSONB `translations`; article workflow column is `status` (not `workflow_status`); Hadith text table is `ie_hadiths`, with JSONB `translations`. An initial read-only aggregate using the nonexistent `workflow_status` column failed (42703); corrected query grouped on the inspected `status` column. No write occurred.
+- **Direct content verification:** Qur'an=6,236; Arabic gaps=0; English gaps=0 using `translations->'en'->>'text'`; transliteration gaps=6,236. Prophets=25; Seerah=9; article-source links=70. Articles=43: 41 `status=review, verification_status=unverified`; 2 `status=published, verification_status=unverified`; verified=0. Source catalogue=56, including 2 NULL-URL placeholders. Revisions=35; source_links snapshots=0; source_ids snapshots=5. Source imports=18; all 18 `content_hash` values remain NULL. No hashes or historical source snapshots fabricated.
+- **RLS:** direct PostgreSQL catalogue count confirms 20 public `ie_*` tables and all 20 RLS-enabled. No DDL, grants, policies, data, import or authentication changes this run. Historical Qur'an-import RLS restriction remains unchanged.
+- **Vercel:** exact-SHA deployment lookup for latest pre-run main `cea6a31a9f2be98c6be07ad0457ad679ff3fe6c7` returned `dpl_GVXGqTG3LkydGLbPPGtm8qEc4EHk`, state READY, target production, aliasError=null. Direct production-hostname lookup independently resolves to the same deployment and Git SHA. Deployment alias inventory lists all three official aliases (main, team, main-branch). Correct-project 24-hour runtime error aggregation returned no clusters. These are bounded observations.
+- **Authenticated testing:** CMS/reader workflow tests remain SSO-blocked; no synthetic JWT, impersonation or bypass. No claim of authenticated end-to-end success.
+- **Change boundary:** database writes=0; imports=0; DDL/grants/policies/RLS changes=0; religious content and editorial states unchanged; no credentials, billing changes, manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+
+1. Recover licensed original Qur'an transliteration source and rights before populating any of the 6,236 missing fields.
+2. Resolve Hadith edition/redistribution rights and missing text/metadata without inferring narrators or references.
+3. Recover original provenance for six Seerah events without reusing unrelated import IDs.
+4. Continue individual SECURITY DEFINER EXECUTE-grant review and preserve service-role-only reminder logs.
+5. Test atomic article edits, stale-write rejection, concurrency and rollback only through approved SSO; preserve all 35 legacy revisions.
