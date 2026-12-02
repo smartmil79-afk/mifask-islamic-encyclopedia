@@ -1,3 +1,5 @@
+import { extendedKnowledgeTopics } from "./extended-knowledge";
+
 export type KnowledgeReference = {
   kind: "quran" | "hadith" | "encyclopedia";
   label: string;
