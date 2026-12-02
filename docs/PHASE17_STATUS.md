@@ -2248,3 +2248,13 @@
 6. Continue Malik/Riyad rights and metadata, Seerah/Prophet provenance and Companion editorial work.
 7. Keep authenticated reader/CMS testing behind approved SSO.
 
+
+
+## Phase 17 build remediation — Adhkar review-page smoke contract — 2026-12-02 09:20 Africa/Lagos
+
+- The Git-integrated deployment for commit `c1c16549698d2377e913e1b022221b9d85efcda7` failed at `prebuild`, not during Next.js compilation. Vercel deployment `dpl_CQHbqkKiWPAyf3BRpixF8nLxdV9m` is `ERROR`; GitHub Vercel status is failure.
+- **Root cause:** `scripts/route-smoke.mjs` still required the old Adhkar page sentence saying morning/evening classification was missing. The page correctly removed that obsolete statement after the 34-record classification reconciliation. The static guard therefore rejected the now-correct page.
+- **Remediation:** update the static guard to require the new source-backed classification-reconciliation disclosure while retaining checks for the repository-level rights limitation, content withholding, scholarly-review warning and /duas, /quran and /sources links. Forbidden data-access markers remain blocked: no `ie_adhkar` table query, API fetch or Supabase client on the holding page.
+- The production alias owner remains the preceding independently verified READY deployment `dpl_GJasVaPYzrX2GXE7Ayw6PQbza3dE` on commit `1b2d7e318036d1d1b69d03e83ed82ec25d95b251`; the failed deployment has no production alias claim. No manual promotion or alias reassignment.
+- The metadata migration remains applied and directly verified: 34/34 classifications and prior-metadata snapshots; no content changes or RLS modifications. The next Git-integrated build must pass the updated static guard before any new production READY/alias claim.
+

@@ -486,7 +486,7 @@ if (!fs.existsSync(adhkarPageFile)) {
   const adhkarPageSource = fs.readFileSync(adhkarPageFile, 'utf8');
   const requiredAdhkarDisclosures = [
     ['source-rights limitation', 'repository-level licence does not by itself establish redistribution rights'],
-    ['morning/evening classification limitation', 'upstream distinction between entries intended for the morning, the evening, or both'],
+    ['morning/evening classification reconciliation', 'upstream distinction between entries intended for the morning, the evening, or both has now been reconciled and preserved'],
     ['content withholding notice', 'Adhkar entries are not displayed on this page yet.'],
     ['scholarly review disclosure', 'independently scholarly verified'],
     ['separate Qur’anic Supplications link', 'href="/duas"'],
