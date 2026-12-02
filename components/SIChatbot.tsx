@@ -102,8 +102,8 @@ export default function SIChatbot() {
       const hits: Hit[] = [];
       const searches = words.map(word => Promise.all([
         db.from('ie_articles').select('title,summary,slug,reference_texts').eq('status', 'published').or(`title.ilike.%${word}%,summary.ilike.%${word}%`).limit(3),
-        db.from('ie_quran_verses').select('surah_number,ayah_number,translations').ilike('translations->en->>text', `%${word}%`).limit(2),
-        db.from('ie_hadiths').select('collection_key,hadith_number,translations').ilike('translations->>en', `%${word}%`).limit(2)
+        db.from('ie_quran_verses').select('surah_number,ayah_number,translations').filter('translations::text', 'ilike', `%${word}%`).limit(2),
+        db.from('ie_hadiths').select('collection_key,hadith_number,translations').filter('translations::text', 'ilike', `%${word}%`).limit(2)
       ]));
       const responses = await Promise.all(searches);
       for (const [articles, verses, hadiths] of responses) {
