@@ -94,7 +94,7 @@ export const knowledgeTopics: KnowledgeTopic[] = [
     references: [
       { kind: "quran", label: "Qur’an 5:6", surah: 5, ayah: 6, note: "The Qur’anic foundation for the principal acts of wudu and the concession of tayammum." },
       { kind: "quran", label: "Qur’an 4:43", surah: 4, ayah: 43, note: "Mentions purification and tayammum in specified circumstances." },
-      { kind: "hadith", label: "Muwatta Malik, Hadith 32", collection: "malik", number: "32", note: "A Companion demonstrates the Prophet’s wudu, including washing the hands, mouth and nose, face, arms, wiping the head, and washing the feet. The English record currently stored by MIFASK is incomplete at its end." },
+      { kind: "hadith", label: "Muwatta Malik — Book 2, Section 1, Hadith 1 (MIFASK record 32)", collection: "malik", number: "32", note: "A Companion demonstrates the Prophet’s wudu, including washing the hands, mouth and nose, face, arms, wiping the head, and washing the feet. Numbering differs across editions; this is MIFASK’s imported record number 32." },
       { kind: "hadith", label: "Muwatta Malik, Hadith 33", collection: "malik", number: "33", note: "Reports the instruction to draw water into the nose and expel it." },
       { kind: "hadith", label: "Muwatta Malik, Hadith 34", collection: "malik", number: "34", note: "Also reports the instruction to draw water into the nose and expel it." }
     ],
