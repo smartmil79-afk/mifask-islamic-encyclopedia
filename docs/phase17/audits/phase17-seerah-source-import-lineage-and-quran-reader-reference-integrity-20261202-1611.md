@@ -131,3 +131,26 @@ Supabase PostgreSQL unified-log query for 2026-12-02 14:40–15:12 UTC returned 
 4. Continue Qur'an transliteration licensing and Hadith rights/metadata work.
 5. Keep authenticated reader/CMS regression behind approved SSO.
 6. Review SECURITY DEFINER grants individually, prioritizing exposed admin/financial functions, without weakening RLS or making untested broad permission changes.
+
+
+### Fresh Security and Performance Advisor detail
+
+Advisor observation time: `2026-12-02T15:13:41Z`.
+
+Security findings are project-wide and must not be confused with RLS-disabled encyclopedia tables:
+
+- 30 anonymous-executable SECURITY DEFINER function findings.
+- 31 authenticated-executable SECURITY DEFINER function findings.
+- The advisor specifically includes `public.ie_record_analytics(event_kind text, article_slug text)` for both anon and authenticated execution.
+- It includes `public.ie_bootstrap_first_admin()` for authenticated execution; inspect its bootstrap guard and intended call path before any permission change.
+- One INFO finding: `public.ie_reminder_delivery_logs` has RLS enabled but no policies. RLS remains enabled; no policy was added.
+- One WARN finding: leaked-password protection is disabled. No Auth setting or billing/plan change was made.
+
+Performance Advisor counts at the same observation time:
+
+- 26 unindexed foreign-key findings, including IE import-link FKs on Adhkar, Duas, Hadith books/collections/records, Names of Allah, Prophets, Qur'an Surahs/verses and Seerah events.
+- 18 RLS initialization-plan findings.
+- 18 multiple-permissive-policy findings, including public-read plus admin-manage SELECT policies on IE articles, sources, categories, Qur'an and Hadith.
+- 9 unused-index notices, including IE article, Qur'an, Hadith and Dua indexes.
+
+These are advisor findings, not proof that each policy/index is incorrect. No function, grant, Auth setting, RLS policy or index was changed. Any remediation must inspect the exact function definition, call sites, ownership and grants, then be tested without weakening tenant/public-read protections.
