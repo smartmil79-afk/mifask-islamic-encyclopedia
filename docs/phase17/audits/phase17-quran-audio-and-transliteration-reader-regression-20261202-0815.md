@@ -94,3 +94,13 @@ The four read-only statements in the paired SQL file were executed individually 
 - Credentials, billing changes, SSO bypass, manual deployment/promotion or quota workaround: none.
 
 The historical Qur'an-import RLS restriction remains untouched.
+
+
+## Post-commit production build and alias verification
+
+- Deployment: `dpl_DKJn48yryZ7QgKmPiZDoRohNdCtF`, exact Git SHA `bcf0ad786b6694323d0bb3e4c1cc8a2ddbc7f9b2`, state READY, target production, no alias error.
+- Build log confirms the `prebuild` route/navigation smoke passed, TypeScript/lint stage completed without reported errors, static generation completed 79/79, and Vercel completed deployment.
+- Main, team and main-branch aliases were independently resolved and all returned this exact READY deployment.
+- Correct-project 24-hour runtime-error aggregation returned no clusters; deployment-scoped 30-minute production error/fatal logs returned no entries. Bounded observations only.
+- A non-fatal npm `cache-dir` environment warning and an existing Next.js edge-runtime static-generation warning were observed. No build failure.
+- This verification applies to the code commit only. A later docs-only follow-up deployment must be checked separately.

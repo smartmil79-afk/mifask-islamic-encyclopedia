@@ -2209,3 +2209,15 @@
 4. Continue Hadith edition and redistribution-rights remediation.
 5. Recover authentic historical provenance for Adhkar, Names of Allah, six Seerah records and supplemental Prophet references.
 6. Complete authenticated reader regression only through approved SSO.
+
+
+## Phase 17 post-commit Vercel verification — Qur'an audio/transliteration reader regression — 2026-12-02 08:15 Africa/Lagos
+
+- Git-integrated deployment `dpl_DKJn48yryZ7QgKmPiZDoRohNdCtF` reached `READY` on exact commit `bcf0ad786b6694323d0bb3e4c1cc8a2ddbc7f9b2`, target `production`, `aliasError=null`. GitHub Vercel commit status is `success`.
+- Build log evidence: `scripts/route-smoke.mjs` ran in `prebuild` and passed (73 internal literal links, 28 unique targets, 26 route templates, zero dynamic hrefs skipped, required header/footer links and category slugs checked). Because the new transliteration/audio checks are part of that script, they also passed or the build would have stopped.
+- Next.js production build compiled successfully; lint/type checking completed without reported errors; static page generation completed `79/79`; output tracing and serverless-function creation completed; Vercel logged `Build Completed` and `Deployment completed`.
+- Non-fatal build notices: npm reports an unknown `cache-dir` environment config; Next.js warns that an edge-runtime page is not statically generated. Neither failed this build.
+- All three official hostnames were independently resolved through Vercel deployment lookup and each returned the same READY deployment: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. No manual alias assignment or promotion.
+- Correct-project 24-hour runtime-error aggregation returned no clusters. Sampled 30-minute production error/fatal logs scoped to `dpl_DKJn48yryZ7QgKmPiZDoRohNdCtF` returned no entries. These are bounded observations only.
+- The status/report-only follow-up commit below will trigger its own Git-integrated deployment. It is not the code deployment verified above and must not be called READY until directly checked.
+
