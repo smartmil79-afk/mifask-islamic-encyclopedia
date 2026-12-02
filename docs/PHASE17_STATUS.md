@@ -2152,3 +2152,12 @@
 4. Keep the two null-URL placeholder sources unlinked until exact bibliographic records are identified.
 5. Continue Hadith and transliteration licensing, and Prophet/Seerah/Companion provenance recovery.
 6. Complete authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 post-commit Vercel verification — article/source/revision audit — 2026-12-02 06:12 Africa/Lagos
+
+- SQL audit commit `d48fb3a54f4e80bf1d09554ab90aa4c38330fb5f` triggered Git-integrated production deployment `dpl_DEjgQRFfGV84EoMzycTc93Y22KvR`. Direct deployment lookup confirms READY, target production, exact Git SHA, no alias error; the deployment alias inventory contains all three official hostnames (main application, team alias, main-branch alias). GitHub Vercel commit status is success.
+- Evidence-report commit `bcae4b11bb8d02f8d7c3d71f9caa6e6c5f6c8685` triggered deployment `dpl_BWsCnEYyfb5GdjmdJBA6w6joY8qG`, BUILDING at the last exact-SHA check; GitHub Vercel status pending. No READY or alias claim is made for it.
+- Status-document commit `a7f6494592f9c9907abb4643d04e5272fe7615eb` triggered deployment `dpl_Au7d7JpGRmMcrHhhND2RQUd2qLAK`, QUEUED at the last exact-SHA check; GitHub Vercel status pending. No READY or alias claim is made for it.
+- Verified production alias owner remains `dpl_DEjgQRFfGV84EoMzycTc93Y22KvR` until a later Git deployment reaches READY and alias ownership is independently confirmed. No manual promotion or alias reassignment.
+- Correct-project runtime error aggregation for 24h returned no clusters; sampled 30-minute production error/fatal logs returned no entries. These are bounded observations only.
