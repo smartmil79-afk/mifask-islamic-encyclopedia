@@ -1,3 +1,11 @@
+## Phase 17 post-commit Vercel verification — 2026-12-02 11:33 Africa/Lagos
+
+- The Names of Allah metadata migration, 10-statement audit, evidence report and status update were committed together as `a788ddf15bba08c03688653039478536c9508538`.
+- Git-integrated deployment `dpl_35FMjko13BHHwj3o38didys9fPox` directly verified `READY`, target `production`, exact Git SHA match, and `aliasError=null`. The independent deployment alias inventory lists all three official aliases: main application, team alias and main-branch alias. GitHub Vercel commit status is `success`.
+- Build events show route/navigation smoke passed (73 internal literal links, 28 unique targets, 26 route templates), Next.js compilation succeeded, and static generation completed 79/79. Non-fatal notices: npm `cache-dir` environment warning and the existing edge-runtime static-generation warning.
+- Correct-project 24-hour runtime error aggregation returned no clusters. Deployment-scoped 30-minute production error/fatal logs returned no entries. These are bounded observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
+
 ## Phase 17 execution — Names of Allah source attribution and exact dataset reconciliation — 2026-12-02 11:26 Africa/Lagos
 
 - **GitHub main/repository:** inspected `smartmil79-afk/mifask-islamic-encyclopedia`. Pre-run main was `e2ac98ebb41cc65bf5998b0caf892939910b1f43`; pre-run status blob `2907524af2bcdd361cdb50f1afc72e4e93fbac8f`. This run adds the metadata-only migration, a 10-statement read-only audit, a detailed evidence report and this status section.
