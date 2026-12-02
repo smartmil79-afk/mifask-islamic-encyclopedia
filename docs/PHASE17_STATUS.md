@@ -2645,3 +2645,23 @@
 3. Recover source files/rights evidence for Qur'an transliteration and Hadith editions before any import.
 4. Continue Seerah/Prophet/Companion provenance and preserve legacy revision snapshots without reconstruction.
 5. Verify the deployment created by this status-only commit by exact SHA; do not presume READY or alias ownership.
+
+
+## Phase 17 execution — reminder delivery isolation, source/content regression and deployment reconciliation — 2026-12-02 22:34 Africa/Lagos
+
+- **GitHub main before this update:** latest status commit observed in the repository history is `1cb4eab8b3c24c16a609f2ee88a6bac5ae63fd84`; `docs/PHASE17_STATUS.md` was fetched from the default branch before editing. The atomic revision migrations `20261202193628` and `20261202194011` are present in live Supabase migration history.
+- **Schema-first audit:** verbose public schema inspection confirms all 20 `ie_*` tables remain RLS-enabled. Re-read policies for all 20 tables, direct grants on `ie_reminder_delivery_logs`, and the atomic revision RPC's catalog security configuration and ACL before deciding whether a change was safe.
+- **Reminder delivery isolation finding:** `ie_reminder_delivery_logs` has RLS enabled and zero user-facing policies. Direct table grants returned only service_role privileges (SELECT/INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER); neither anon nor authenticated has direct table grants. This is an intentional service-worker-only table, not a reason to add a public policy. The reminder subscribers table retains its consent-gated INSERT policy. No RLS or grant change was made.
+- **Atomic CMS RPC re-verification:** `ie_update_article_with_revision(uuid,timestamptz,jsonb,text)` remains SECURITY INVOKER, empty search_path, with effective catalog ACL `postgres=X/postgres,authenticated=X/postgres`; no anon or service_role execution. Existing revision count=35; articles=43; source links=70; sources=56. No revision or content rows were changed.
+- **Fresh content regression:** Qur'an verses=6,236, Arabic gaps=0, nested English text gaps=0, edition/version/publisher/source_url gaps=0. Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). Hadith source_import_id gaps=0 for both collections. Seerah=9; Prophets=25; Hadith books=0; imports=18. All 20 IE tables RLS-enabled; disabled=0.
+- **Production deployment reconciliation:** exact-SHA Vercel listing for `1cb4eab8b3c24c16a609f2ee88a6bac5ae63fd84` returned deployment `dpl_GmCmarihK3gGD67qe8p91fhvNpS5`, state READY, target production, aliasError absent/null. Independent deployment alias inventory contains all three official aliases: main hostname, team hostname, and main-branch hostname. This confirms the previously unverified documentation-only commit is now deployed; no manual alias assignment was made.
+- **Bounded log-query limitation:** attempted a read-only unified-log aggregate using a presumed `level` field; ClickHouse rejected it as an unknown identifier. A wildcard schema probe was also rejected by the log query guard. No log-health conclusion is drawn from these failed probes. A corrected query must first use explicitly permitted log columns; this run does not claim zero production or PostgreSQL errors.
+- **Change boundary:** no Supabase writes, imports, DDL, RLS/policy/grant changes, content changes, Auth/billing changes or historical snapshot backfills. Historical Qur'an-import RLS restriction remains unchanged. Authenticated browser/CMS regression remains SSO-blocked; no bypass. No manual deployment or quota workaround.
+
+### Next priorities
+
+1. Inspect the unified-log schema using explicitly named permitted columns and repeat bounded PostgreSQL/production error checks.
+2. Continue Qur'an transliteration rights/source recovery and Hadith edition licensing; do not import until rights are evidenced.
+3. Recover original provenance for the six Seerah events without reusing unrelated import IDs.
+4. Preserve the 35 legacy revisions; test future source snapshots only through approved authenticated SSO.
+5. Continue per-function SECURITY DEFINER execution review; do not weaken the service-role-only reminder delivery boundary.
