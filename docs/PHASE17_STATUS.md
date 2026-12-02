@@ -2014,3 +2014,13 @@
 4. Recover original QuranEnc response artifacts before historical hash backfill.
 5. Obtain direct transliteration-specific rights confirmation before importing 6,236 transliterations.
 6. Continue Hadith redistribution rights, Prophet/Seerah/Companion editorial review and database-enforced reviewer authorization.
+
+
+## Phase 17 post-commit deployment verification — 2026-12-02 02:18 Africa/Lagos
+
+- The Qur'an import route safeguard commit `3e426417995f6e568900fc85ce6ea5a1cdb8a16c` triggered Git-integrated deployment `dpl_J6fd4QB1mGDvevmnWqwZh6BbYzie`. Direct deployment lookup confirms `READY`, target `production`, exact Git SHA match, and `aliasError=null`. Direct deployment alias inventory confirms all three official aliases: main application, team alias and main-branch alias. GitHub Vercel status for this exact commit is `success`. The sequential overlap guard is therefore live on the verified production alias owner.
+- The route-smoke test commit `1569f64f724a6de8dc4e15a6afd96bd15cd07c9b` has deployment `dpl_2tx6BwpFe3SEJcfhxdCCKEeKEsNK`, state `QUEUED`; GitHub Vercel status is `pending`. No READY or alias claim is made for it.
+- The evidence-report commit `fe18dd2780c488583805f991a3d81527f7d599ea` has deployment `dpl_5LPHZo7FsL7oPgbGTCPZWPgy8kJB`, state `QUEUED`; no READY or alias claim is made.
+- The current status-document commit `34652519ca9298230765d7f092fb592c2e0a424d` has deployment `dpl_5sGKs6kNiohphLo2ke6ZmaJUPJj8`, state `QUEUED`; no READY or alias claim is made. The verified route deployment `dpl_J6fd4QB1mGDvevmnWqwZh6BbYzie` remains the confirmed alias owner at this check.
+- Correct-project 24-hour runtime error aggregation returned no clusters; sampled 30-minute production error/fatal logs returned no entries. These are scoped observations only.
+- No manual deployment, promotion, alias reassignment, quota workaround or billing change was used.
