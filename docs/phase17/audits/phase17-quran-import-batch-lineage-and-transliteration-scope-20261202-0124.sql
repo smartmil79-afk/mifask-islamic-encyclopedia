@@ -74,9 +74,16 @@ SELECT count(*) AS import_rows,
          WHERE source_manifest ? 'transliteration_source'
             OR source_manifest ? 'transliteration_edition'
        ) AS rows_declaring_transliteration,
-       array_agg(DISTINCT key ORDER BY key) AS observed_manifest_keys
+       (
+         SELECT array_agg(key ORDER BY key)
+         FROM (
+           SELECT DISTINCT k.key
+           FROM public.ie_source_imports AS i2
+           CROSS JOIN LATERAL jsonb_object_keys(i2.source_manifest) AS k(key)
+           WHERE i2.dataset_key='quran-english-saheeh'
+         ) AS keys
+       ) AS observed_manifest_keys
 FROM public.ie_source_imports AS i
-CROSS JOIN LATERAL jsonb_object_keys(i.source_manifest) AS manifest_keys(key)
 WHERE i.dataset_key='quran-english-saheeh';
 
 SELECT count(*) AS verse_rows,
