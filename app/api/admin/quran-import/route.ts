@@ -31,6 +31,25 @@ export async function POST(req:Request) {
   const start=Math.max(1,Math.min(114,Number(body.start)||1));
   const end=Math.max(start,Math.min(114,Number(body.end)||Math.min(start+9,114)));
   if(end-start>9) return NextResponse.json({error:"Import batches are limited to 10 surahs."},{status:400});
+  // Refuse any range that already has Surah metadata or verse rows. The current
+  // schema stores only one source_import_id per verse and has no immutable
+  // per-verse revision ledger, so an upsert could replace historical provenance.
+  // This preflight blocks ordinary sequential re-imports; it is not an atomic
+  // concurrency lock. A database-claimed import lease is still required before
+  // concurrent import execution can be considered safe.
+  const [existingSurahCheck,existingVerseCheck]=await Promise.all([
+   db.from("ie_quran_surahs").select("surah_number").gte("surah_number",start).lte("surah_number",end).limit(1),
+   db.from("ie_quran_verses").select("surah_number,ayah_number").gte("surah_number",start).lte("surah_number",end).limit(1)
+  ]);
+  if(existingSurahCheck.error) throw existingSurahCheck.error;
+  if(existingVerseCheck.error) throw existingVerseCheck.error;
+  if(existingSurahCheck.data?.length||existingVerseCheck.data?.length){
+   return NextResponse.json({
+    error:"This Qur'an import range already contains stored Surah or verse records. Re-import is blocked until a revision-preserving recovery workflow is available.",
+    code:"QURAN_IMPORT_OVERLAP_BLOCKED",
+    range:{start,end}
+   },{status:409});
+  }
   const [surahList,translationList]=await Promise.all([json(ALQURAN+"/surah"),json(QENC+"/translations/list/en")]);
   if(surahList.code!==200||!Array.isArray(surahList.data)) throw new Error("Surah metadata source unavailable");
   const editions=translationList.translations||translationList.result||[];
