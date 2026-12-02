@@ -204,10 +204,52 @@ if (!fs.existsSync(quranReaderFile)) {
     ['online search translation lookup', 'lookupOnlineTranslations'],
     ['AlQuranCloud ayah translation endpoint', 'api.alquran.cloud/v1/ayah/'],
     ['translation source attribution', 'className="ayah-translation-source"'],
+    ['pinned transliteration manifest', 'quran-transliteration-manifest.json'],
+    ['transliteration source blob SHA-1 verification', 'gitBlobSha1(bytes)'],
+    ['transliteration Surah coordinate validation', 'row.chapter!==surahNumber'],
+    ['transliteration ayah sequence validation', 'row.verse!==index+1'],
+    ['explicit transliteration unavailable state', "setTransliterationStatus('unavailable')"],
+    ['Alafasy audio endpoint', '/ar.alafasy'],
+    ['audio HTTP response validation', 'if(!r.ok)throw new Error()'],
+    ['audio stream HTTPS validation', "audioUrl.protocol==='https:'"],
+    ['audio player element', 'className="ayah-audio-player"'],
+    ['audio reciter attribution', 'Reciter: Mishary Rashid Alafasy. Stream source:'],
+    ['audio terms link', 'https://alquran.cloud/terms-and-conditions'],
+    ['audio rights-holder notice', 'Recordings remain copyrighted by their respective reciters and rights holders.'],
   ];
   for (const [feature, marker] of requiredReaderMarkers) {
     if (!quranReaderSource.includes(marker)) {
       problems.push({ file: 'quran-reader-smoke', href: feature, pathname: 'required reader feature missing' });
+    }
+  }
+
+  // Validate the pinned transliteration manifest without treating its licence
+  // claim as independent rights-holder confirmation.
+  const transliterationManifestFile = path.join(root, 'lib', 'data', 'quran-transliteration-manifest.json');
+  if (!fs.existsSync(transliterationManifestFile)) {
+    problems.push({ file: 'quran-transliteration-manifest', href: 'manifest', pathname: 'pinned transliteration manifest missing' });
+  } else {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(transliterationManifestFile, 'utf8'));
+      const entries = Array.isArray(manifest.surahs) ? manifest.surahs : [];
+      const seenSurahs = new Set(entries.map((entry) => entry.surah));
+      const validHashes = entries.every((entry) => /^[0-9a-f]{40}$/.test(entry.blobSha || ''));
+      const sequentialSurahs = entries.every((entry, index) => entry.surah === index + 1);
+      const validAyahCounts = entries.every((entry) => Number.isInteger(entry.ayahCount) && entry.ayahCount > 0);
+      const totalAyahs = entries.reduce((sum, entry) => sum + (Number.isInteger(entry.ayahCount) ? entry.ayahCount : 0), 0);
+      const validSourceUrls = [manifest.cdnBaseUrl, manifest.fallbackBaseUrl, manifest.sourceUrl, manifest.sourceUrls?.tanzilLicense]
+        .every((value) => typeof value === 'string' && value.startsWith('https://'));
+      if (manifest.schemaVersion !== 1 || manifest.editionId !== 'ara-quran-la' || entries.length !== 114 ||
+          seenSurahs.size !== 114 || !sequentialSurahs || !validAyahCounts || totalAyahs !== 6236 ||
+          !validHashes || !validSourceUrls || !/^[0-9a-f]{40}$/.test(manifest.attributionCommit || '') ||
+          typeof manifest.licenseEvidenceStatus !== 'string' ||
+          !manifest.licenseEvidenceStatus.includes('direct transliteration-specific confirmation has not been obtained') ||
+          typeof manifest.requiredNotice !== 'string' ||
+          !manifest.requiredNotice.includes('Creative Commons Attribution 3.0')) {
+        problems.push({ file: 'quran-transliteration-manifest', href: 'pinned edition and licence evidence', pathname: 'manifest coverage, hashes, source URLs, attribution, or unresolved licence notice failed validation' });
+      }
+    } catch {
+      problems.push({ file: 'quran-transliteration-manifest', href: 'JSON parse', pathname: 'manifest is not valid JSON' });
     }
   }
 }

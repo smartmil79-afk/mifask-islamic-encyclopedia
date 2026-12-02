@@ -2184,3 +2184,28 @@
 4. Continue Qur'an transliteration licensing and Hadith redistribution-rights review.
 5. Continue Seerah and Companion provenance recovery and qualified editorial review.
 6. Complete authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — Qur'an audio storage, transliteration manifest and reader regression — 2026-12-02 08:15 Africa/Lagos
+
+- **GitHub main/repository:** pre-run main `f2cdaa0ef23db70ab62f91ac8dba3d6618f60043`; status blob `2ce5281247abdf5b0b0251934fecdb4dd9d34b37`. Inspected current `app/quran/page.tsx`, `scripts/route-smoke.mjs`, `lib/data/quran-transliteration-manifest.json`, Prophet/Seerah reader pages and repository route inventory.
+- **Schema-first Supabase review:** confirmed `ie_quran_verses.audio_urls` is JSONB, `transliteration` is nullable text, `translations` is JSONB, `ie_quran_surahs.ayah_count` is smallint, and `ie_prophets.quran_references` is JSONB. Project `honsqapwikfghoubwhcf` is `ACTIVE_HEALTHY`.
+- **Qur'an audio storage:** 6,236 verse rows; all 6,236 have JSON object `audio_urls={}`; malformed audio values=0; rows with stored audio URLs=0. The reader currently requests Alafasy audio on demand from AlQuranCloud by global ayah number, renders an audio player, attributes Mishary Rashid Alafasy, links AlQuranCloud audio terms, and states recordings remain copyrighted by their respective reciters and rights holders. Database audio emptiness is therefore a storage design fact, not proof that reader audio is unavailable. No audio was imported.
+- **Audio hardening:** changed `app/quran/page.tsx` so the audio request must return an HTTP-success response and a parseable HTTPS media URL before the player receives it. The stream remains external and no redistribution permission is inferred.
+- **Transliteration manifest:** parsed `lib/data/quran-transliteration-manifest.json`: edition `ara-quran-la`, repository `fawazahmed0/quran-api` ref `1`; 114 unique sequential Surahs; 6,236 total ayahs; all counts positive; all 114 blob SHAs valid 40-character Git hashes; source URLs HTTPS. Reader code verifies the Git blob SHA-1, Surah/ayah coordinates and expected chapter length before using runtime transliteration. Database transliteration gaps remain 6,236/6,236. Manifest attribution claims CC-BY-3.0 through pinned UmmahLibrary attribution but explicitly says direct transliteration-specific confirmation has not been obtained; no DB import or licence clearance.
+- **Prophet reference reconciliation:** 171 raw reference objects, 89 distinct Prophet/verse groups, 70 repeated groups, 82 excess entries, 54 exact-duplicate-only groups and 16 metadata-variant groups. Canonical unresolved coordinates=0, invalid coordinates=0, non-HTTPS/missing URLs=0. Public page groups by coordinate and exposes counts; raw data unchanged.
+- **Surah reconciliation:** 114 Surahs; declared ayah total=6,236; stored verses=6,236; invalid counts=0; Arabic/English/transliteration Surah-name gaps=0.
+- **RLS:** 20 public `ie_*` tables; 20 enabled; 0 disabled.
+- **SQL:** four final SELECT statements in the committed audit were executed individually against live Supabase. An exploratory read-only expression using unavailable `jsonb_object_length(jsonb)` was corrected to JSONB empty-object comparison; no writes occurred.
+- **Reader regression:** extended `scripts/route-smoke.mjs` to validate the transliteration manifest's 114 Surahs/6,236 ayahs, source hashes, HTTPS URLs and unresolved licence note, plus reader SHA/coordinate checks and Alafasy audio HTTP/HTTPS/attribution/terms/copyright markers. Static smoke execution is pending the Git-integrated Vercel build; no authenticated browser test is claimed.
+- **Security and change boundary:** database writes=0; imports=0; DDL/grants/policies/RLS changes=0; religious content changes=0. All 20 IE tables retain RLS. Historical Qur'an-import RLS restriction remains unchanged. No credentials, billing changes, SSO bypass, manual deployment/promotion or quota workaround.
+- **Production before this commit:** current main `f2cdaa0ef23db70ab62f91ac8dba3d6618f60043` was READY on `dpl_4vXSotNifjzeMPj3rvFXewx63Uu4`, exact SHA match, production target, no alias error; deployment record and independent alias inventory confirmed all three official aliases. Correct Vercel project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Correct-project 24-hour runtime-error aggregation returned no clusters; sampled 30-minute production error/fatal logs returned no entries. These are scoped observations only. The new commit's deployment/build status and aliases must be checked separately; no READY claim until direct verification.
+
+### Next priorities after 08:15 Qur'an reader audit
+
+1. Obtain direct transliteration-specific Tanzil rights confirmation before any DB import or offline redistribution.
+2. Preserve the pinned manifest and source notices; no licence status change without evidence.
+3. Decide whether AlQuranCloud audio remains on-demand or requires a rights-cleared locally stored source; do not cache or redistribute recordings without permission.
+4. Continue Hadith edition and redistribution-rights remediation.
+5. Recover authentic historical provenance for Adhkar, Names of Allah, six Seerah records and supplemental Prophet references.
+6. Complete authenticated reader regression only through approved SSO.
