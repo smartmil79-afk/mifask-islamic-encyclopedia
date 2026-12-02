@@ -1,3 +1,13 @@
+## Phase 17 execution — post-migration production deployment follow-up — 2026-12-02 17:00 Africa/Lagos
+
+- **GitHub state:** before this follow-up, main was `f43321c3de6f9ccda853b4e15fb17d1d8577c949`; the security-hardening migration file path now matches Supabase migration version `20261202155827`.
+- **Production verification:** main hostname lookup returned deployment `dpl_3aP4srhEj2w1ZVx4qJCwx1Mh6JEw`, READY, production target, exact Git SHA `66e3d16fe170f85ac22e6d3812611536040d2e0c`, aliasError=null. Its deployment record and independent alias inventory list all three official aliases. GitHub Vercel status for this exact commit is success.
+- **Latest status-document deployment:** commit `f43321c3de6f9ccda853b4e15fb17d1d8577c949` has deployment `dpl_H4zejhxnbzQS8LbKdtG3xUimPsEa` in QUEUED state. It is not claimed READY or aliased; the verified alias owner remains `dpl_3aP4srhEj2w1ZVx4qJCwx1Mh6JEw`.
+- **Runtime:** correct-project 24-hour error aggregation returned no clusters. Current READY deployment's 30-minute production error/fatal log query returned no entries. These are bounded observations.
+- **Post-write logs:** explicit-column PostgreSQL unified-log query for 15:53–15:56 UTC returned no rows. This is a bounded window, not a comprehensive error-free guarantee.
+- **No further database changes** were made after the privilege migration; the migration's direct privilege/RLS/function verification remains as recorded above.
+
+
 ## Phase 17 execution — IE admin and analytics SECURITY DEFINER / least-privilege hardening — 2026-12-02 16:53 Africa/Lagos
 
 - **GitHub main/repository:** pre-run main was `82f59545df8628da934b18391bb4d78dbb8a8209`; pre-run `docs/PHASE17_STATUS.md` blob `b15ebee92e07fc5418bf25c2f2d98243bf398acf`. Added migration `supabase/migrations/20261202155827_phase17_least_privilege_ie_admin_analytics_table_grants.sql`. The migration was initially committed at `968165287c6eead741e5119cbffd5ee3bb7ff934`, then its path was corrected via a tree-preserving rename commit `66e3d16fe170f85ac22e6d3812611536040d2e0c` to match the version actually recorded by Supabase. Blob/content remains `acefc5ca4bc9fe571044d517b830a15b5b3d9700`. Read-only SQL audit and evidence report are committed below.
