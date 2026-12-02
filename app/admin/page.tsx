@@ -53,16 +53,6 @@ export default function AdminPage() {
   async function importQuran(){if(!canImport||!session?.access_token)return;setQuranImportBusy(true);setQuranImportResult('Starting Qur’an import…');let total=0;try{for(let start=1;start<=114;start+=10){const end=Math.min(start+9,114);setQuranImportResult('Importing Surahs '+start+'–'+end+' of 114…');const response=await fetch('/api/admin/quran-import',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({start,end})});const data=await response.json();if(!response.ok)throw new Error(data.error||('Batch '+start+'–'+end+' failed'));total+=data.verses;setQuranImportResult('Imported Surahs '+start+'–'+end+' ('+data.verses+' verses). Total so far: '+total+' verses.');}setQuranImportResult('Qur’an import complete: 114 Surahs and '+total+' verses stored in MIFASK Supabase. Translation: QuranEnc English Saheeh; source/version attribution retained.');}catch(e:any){setQuranImportResult('Qur’an import stopped after '+total+' verses: '+e.message+' — press Import Qur’an again to retry; completed batches are safely upserted.');}finally{setQuranImportBusy(false);}}
   function blank(){if(!canEdit)return;setForm({id:'',title:'',slug:'',summary:'',category_id:categories[0]?.id||'',body:'',references:'',status:'draft',change_note:'Initial creation',arabic_text:'',featured:false,reviewer_name:'',tags:'',verification_status:'unverified',verification_notes:''});setTab('new');setError('');setNotice('');}
   function edit(a:Article){if(!canEdit)return;setForm({id:a.id,title:a.title,slug:a.slug,summary:a.summary||'',category_id:a.category_id||'',body:paragraphsOf(a.content),references:(a.reference_texts||[]).join('\n'),status:a.status,change_note:'Editorial update',arabic_text:a.arabic_text||'',featured:Boolean(a.featured),reviewer_name:a.reviewer_name||'',tags:(a.tags||[]).join(', '),verification_status:a.verification_status||'unverified',verification_notes:a.verification_notes||''});setTab('edit');setError('');setNotice('');}
-  async function captureArticleSourceSnapshot(articleId:string){
-    if(!supabase)throw new Error('Supabase client unavailable.');
-    const {data:links,error:linksError}=await supabase.from('ie_article_sources').select('source_id,citation_detail,ie_sources!ie_article_sources_source_id_fkey(id,source_type,title,citation,url,notes,reliability_note,created_at)').eq('article_id',articleId).order('source_id',{ascending:true});
-    if(linksError)throw new Error('Could not capture linked source records: '+linksError.message);
-    return (links||[]).map((link:any)=>{
-      const source=link.ie_sources;
-      if(!source||source.id!==link.source_id)throw new Error('A linked source record could not be read; no revision was created.');
-      return {source_id:source.id,source_type:source.source_type,title:source.title,citation:source.citation,url:source.url,notes:source.notes,reliability_note:source.reliability_note,source_created_at:source.created_at,citation_detail:link.citation_detail};
-    });
-  }
   async function save(e:any){
     e.preventDefault();
     if(!canEdit){setError('Your CMS role does not permit article changes.');return;}
@@ -109,18 +99,15 @@ export default function AdminPage() {
         payload.verified_by=verificationAuth.verifiedBy;
         payload.verified_at=form.verification_status==='verified'?new Date().toISOString():null;
       }
-      let sourceLinks:any[];
-      try{sourceLinks=await captureArticleSourceSnapshot(form.id);}catch(sourceError:any){setError(sourceError?.message||'Could not capture linked sources; no article update was applied.');setSaving(false);return;}
-      const {data:rev,error:revisionLoadError}=await supabase.from('ie_article_revisions').select('revision_number').eq('article_id',form.id).order('revision_number',{ascending:false}).limit(1);
-      if(revisionLoadError){setError('Could not load revision history: '+revisionLoadError.message);setSaving(false);return;}
-      const revision=(rev?.[0]?.revision_number||0)+1;
-      const snapshot={...old,source_links_snapshot_version:1,source_links:sourceLinks};
-      const {error:revisionError}=await supabase.from('ie_article_revisions').insert({article_id:form.id,revision_number:revision,snapshot,changed_by:session?.user?.email||'CMS Editor',change_note:form.change_note||'Editorial update'});
-      if(revisionError){setError('Could not create revision snapshot: '+revisionError.message);setSaving(false);return;}
-      const {data:updated,error:updateError}=await supabase.from('ie_articles').update(payload).eq('id',form.id).eq('updated_at',old.updated_at).select('id').maybeSingle();
-      if(updateError){setError(updateError.message);}
-      else if(!updated){setError('Article changed after its source-aware revision snapshot was saved. No article update was applied; reload and review history before retrying.');}
-      else{setNotice('Article updated and source-aware revision snapshot saved.');await loadLibrary();setTab('overview');}
+      const {data:revisionResult,error:revisionError}=await supabase.rpc('ie_update_article_with_revision',{
+        p_article_id:form.id,
+        p_expected_updated_at:old.updated_at,
+        p_article_payload:payload,
+        p_change_note:form.change_note||'Editorial update'
+      });
+      if(revisionError){setError('Could not atomically save the article and source-aware revision: '+revisionError.message);}
+      else if(!revisionResult){setError('The atomic article save returned no revision result.');}
+      else{setNotice('Article updated; revision '+revisionResult.revision_number+' saved with '+revisionResult.source_links_captured+' linked sources.');await loadLibrary();setTab('overview');}
     }else{
       const verificationAuth=verificationAuthorization({role,requestedStatus:form.verification_status,currentStatus:null,authenticatedEmail:session?.user?.email,contentChanged:true});
       if(!verificationAuth.allowed){setError(verificationAuth.reason||'Only an authenticated reviewer may assign this review status.');setSaving(false);return;}
@@ -144,17 +131,15 @@ export default function AdminPage() {
     const usableRefs=usableReferenceCount(old.reference_texts||[]);
     if(status==='published'&&!canPublish){setError('Only an administrator or reviewer may publish articles.');return;}
     if(status==='published'&&(old.verification_status!=='verified'||usableRefs<2||!old.reviewer_name?.trim()||!old.verification_notes?.trim()||!old.verified_by?.trim()||!old.verified_at)){setError('Publishing requires reviewer-verified status, at least two specific references, authenticated reviewer identity, and verification notes.');return;}
-    const {data:rev,error:historyError}=await supabase.from('ie_article_revisions').select('revision_number').eq('article_id',a.id).order('revision_number',{ascending:false}).limit(1);
-    if(historyError){setError('Could not load revision history: '+historyError.message);return;}
-    const revision=(rev?.[0]?.revision_number||0)+1;
-    let sourceLinks:any[];
-    try{sourceLinks=await captureArticleSourceSnapshot(a.id);}catch(sourceError:any){setError(sourceError?.message||'Could not capture linked sources; no workflow update was applied.');return;}
-    const {error:revisionError}=await supabase.from('ie_article_revisions').insert({article_id:a.id,revision_number:revision,snapshot:{...old,source_links_snapshot_version:1,source_links:sourceLinks},changed_by:session?.user?.email||'CMS Editor',change_note:'Workflow status change: '+old.status+' → '+status});
-    if(revisionError){setError('Could not create revision snapshot: '+revisionError.message);return;}
-    const {data:updated,error:updateError}=await supabase.from('ie_articles').update({status,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq('id',a.id).eq('updated_at',old.updated_at).select('id').maybeSingle();
-    if(updateError){setError(updateError.message);return;}
-    if(!updated){setError('Article changed after the pre-change snapshot was saved. No workflow update was applied; reload and review history before retrying.');return;}
-    setNotice('Status updated and revision snapshot saved: '+status);
+    const {data:revisionResult,error:revisionError}=await supabase.rpc('ie_update_article_with_revision',{
+      p_article_id:a.id,
+      p_expected_updated_at:old.updated_at,
+      p_article_payload:{status,published_at:status==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()},
+      p_change_note:'Workflow status change: '+old.status+' → '+status
+    });
+    if(revisionError){setError('Could not atomically save the workflow change and source-aware revision: '+revisionError.message);return;}
+    if(!revisionResult){setError('The atomic workflow save returned no revision result.');return;}
+    setNotice('Status updated; revision '+revisionResult.revision_number+' saved with '+revisionResult.source_links_captured+' linked sources.');
     await loadLibrary();
   }
   const shown=articles.filter(a=>(filter==='all'||a.status===filter)&&(!search.trim()||[a.title,a.slug,a.summary||'',a.tags||[]].join(' ').toLowerCase().includes(search.trim().toLowerCase())));
