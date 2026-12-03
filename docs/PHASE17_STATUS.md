@@ -2704,3 +2704,27 @@
 3. Recover original provenance for six Seerah events without reusing unrelated import IDs.
 4. Continue individual SECURITY DEFINER EXECUTE-grant review and preserve service-role-only reminder logs.
 5. Test atomic article edits, stale-write rejection, concurrency and rollback only through approved SSO; preserve all 35 legacy revisions.
+
+
+## Phase 17 execution — live content, function-permission and revision-index audit — 2026-12-03 02:14 Africa/Lagos
+
+- **GitHub pre-run main:** `5a868b5a598f7f22695575bd446c5b59738bcdd1`; branch main confirmed. Existing `docs/PHASE17_STATUS.md` was fetched from main before update.
+- **Current production:** main hostname resolves to deployment `dpl_F5gSyAjUL6FZQoU3fxH5cJ5hMD7n`, READY, production target, exact Git SHA `5a868b5a598f7f22695575bd446c5b59738bcdd1`, aliasError=null. Independent alias inventory confirms all three official aliases: main application, team alias and main-branch alias.
+- **Schema-first database inspection:** verbose table definitions were inspected for the 20 public IE tables. Live schema confirms `ie_quran_verses.arabic` (not `arabic_text`), English Qur'an text nested at `translations->'en'->>'text'`, Hadith English text stored as a string at `translations->>'en'`, and current keys/columns for prophets, Seerah, articles, sources, revisions, imports and Hadith books.
+- **Direct Supabase content audit:** Qur'an=6,236 (Arabic gaps=0, English gaps=0, transliteration gaps=6,236); Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25; Seerah=9; articles=43; sources=56; article-source links=70; revisions=35; source imports=18; Hadith books=0.
+- **RLS:** catalog query confirmed all 20 `ie_*` public tables have RLS enabled and 0 disabled. No DDL, policy, grant, Auth or content changes were made.
+- **New Security Advisor findings:** complete security/performance/health assessment returned 30 anonymous-executable SECURITY DEFINER findings and 31 authenticated-executable findings; leaked-password protection warning remains. These are project-wide public-schema functions, not all Encyclopedia-specific. No broad revocation was performed. Five higher-impact functions were inspected: `admin_adjust_wallet`, `admin_delete_user`, `admin_set_suspended`, `pay_for_ad`, and `request_withdrawal`. Their bodies contain super-admin/admin or signed-in-user checks, but direct EXECUTE is still granted to anon and authenticated. This is a significant defense-in-depth exposure: authorization checks inside functions must be reviewed alongside callers and grants. No permissions were changed because the shared app workflows and complete caller inventory require a coordinated test plan.
+- **Revision index finding:** the live catalogue shows the unique constraint backing index `ie_article_revisions_article_id_revision_number_key` and a second standalone unique index `ie_article_revisions_article_revision_number_uidx` with identical keys. This is redundant; it was not dropped because this run forbids destructive changes. Both currently enforce uniqueness; no duplicate revision keys were found in the prior verified baseline.
+- **Migration history:** latest Phase 17 migration remains `20261202194011` (service-role revoke for the atomic revision RPC). No migration was applied in this run.
+- **Logs:** the attempted 14-minute unified-log aggregation failed because the query assumed a nonexistent `log_level` column. No log-health conclusion is drawn from that query. The failed query was read-only.
+- **GitHub artifact:** added `docs/phase17/audits/phase17-live-content-security-and-revision-index-audit-20261203-0214.sql`, a read-only reproducible SQL audit. Status document update and its resulting commit are recorded by the following commit.
+- **Safety boundary:** no scripture/Hadith edits, imports, scholarly-status promotions, source-lineage edits, RLS/grant/function changes, historical revision edits, credentials, billing changes, SSO bypass or manual deployment/alias operation. Authenticated CMS/reader tests remain SSO-blocked. Historical Qur'an-import RLS restriction untouched.
+
+### Next priorities after 02:14 live audit
+
+1. Map every exposed SECURITY DEFINER function to exact application/Edge Function callers and determine the least-privilege grants, especially wallet, withdrawal, ad-payment, account-deletion and suspension functions; do not bulk-revoke.
+2. Plan a reviewed forward migration to remove the redundant standalone revision index only after confirming the unique constraint remains authoritative and checking repository migration history; no drop was made in this run.
+3. Continue licensed Qur'an transliteration source recovery and Hadith edition-rights/metadata reconciliation.
+4. Recover source artifacts for six Seerah events; keep all Prophet/Seerah/Companion content unverified pending editorial review.
+5. Inspect unified-log schema before a corrected bounded error query.
+6. Preserve the existing 35 revision rows and do not fabricate legacy source-link snapshots.
