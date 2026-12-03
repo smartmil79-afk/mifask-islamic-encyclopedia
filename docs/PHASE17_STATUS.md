@@ -2728,3 +2728,7 @@
 4. Recover source artifacts for six Seerah events; keep all Prophet/Seerah/Companion content unverified pending editorial review.
 5. Inspect unified-log schema before a corrected bounded error query.
 6. Preserve the existing 35 revision rows and do not fabricate legacy source-link snapshots.
+
+
+- **Post-commit deployment check:** exact-SHA Vercel listing for status commit `9cc0c1a09262b6d14221b9c6b1c1cef81fa56720` returned deployment `dpl_DhbXZJeZmo4BEHUwzPggLihoLxMg`, state QUEUED, production target. No READY or alias claim is made for this deployment. The prior deployment `dpl_F5gSyAjUL6FZQoU3fxH5cJ5hMD7n` remains the verified READY production alias owner.
+- **Unified-log schema discovery limitation:** the log query using `select *` was rejected by the connector's restricted-wildcard rule. No log-field assumptions are made and no runtime-error conclusion is drawn from this attempt. A future query must enumerate permitted columns after schema discovery through the supported log interface.
