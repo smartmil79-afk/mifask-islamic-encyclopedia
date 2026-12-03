@@ -3017,3 +3017,23 @@
 4. Continue caller-by-caller SECURITY DEFINER execution-grant review without broad permission changes.
 5. Preserve all 35 historical revisions and the two URL-less source placeholders.
 6. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — fresh live audit and exact-SHA production verification — 2026-12-03 21:18 Africa/Lagos
+
+- **GitHub:** fetched the current `main` version of `docs/PHASE17_STATUS.md` immediately before updating; pre-update blob `9d68863260881aaf3be5d2acaeb64fc3bb81a9e1`. Repository remains `smartmil79-afk/mifask-islamic-encyclopedia`. Existing execution history retained.
+- **Supabase project:** `honsqapwikfghoubwhcf`, status ACTIVE_HEALTHY. Refreshed verbose public schema inventory and then checked exact columns for articles, sources, article-source links, revisions and imports before quality queries. No imports or writes.
+- **Direct Qur'an coverage:** 6,236 verses; Arabic gaps=0; nested English text gaps=0 using `translations->'en'->>'text'`; transliteration gaps=6,236. No compatible rights-cleared transliteration source artifact was available; no import.
+- **Direct Hadith coverage:** Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number/chapter-number/chapter-title gaps=1,857 each); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0). Hadith English uses `translations->>'en'`; current schema has no dedicated transliteration column. Exact editions and reproduction rights remain unresolved; no imports.
+- **Prophets/Seerah:** Prophets=25, missing source-import IDs=0; Seerah=9, missing source-import IDs=6. No identifiers were inferred or attached.
+- **Source and editorial quality:** articles=43 (41 review/unverified, 2 published/unverified; verified=0); sources=56 (missing URL=2, missing title=0, duplicate non-null URLs=0); article-source links=70 (orphans=0, duplicate pairs=0, missing citation details=0); revisions=35 (5 contain legacy `source_ids` snapshots, 0 contain `source_links` snapshots). All historical revisions and both URL-less placeholders preserved. Imports=18, NULL content hashes=18; no hashes fabricated without original source artifacts.
+- **RLS:** direct PostgreSQL catalog query found 20 public IE tables, 0 with RLS disabled. No DDL, grants, policies, content edits, imports or data writes. Historical Qur'an-import RLS restriction unchanged.
+- **Vercel:** correct project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`, team `team_3XjjDHHVl6aENUEflRIXXWzd`. Exact-SHA lookup for prior documentation commit `ec9aa72db66f93e607fa0fa28b13ef421dcc7f42` returned deployment `dpl_6hbS7enRpdUzqTKLXC4AiMGhTKiA`, READY, production target, aliasError=null. Deployment detail lists all three official aliases: main application, team alias and main-branch alias. Project-wide alias inventory independently maps those same three official hostnames to this deployment. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **SSO/change boundary:** authenticated reader/CMS regression remains SSO-blocked; no bypass. No credentials, billing changes, manual deploy, alias reassignment, quota workaround, scripture/Hadith edits or verification promotions.
+
+### Next priorities
+1. Recover a rights-cleared Qur'an transliteration artifact and establish exact Hadith editions/licensing before any import.
+2. Recover original source records for the six Seerah provenance gaps; do not infer links.
+3. Continue caller-by-caller SECURITY DEFINER grant review and preserve the 35 revision snapshots.
+4. Run authenticated reader/CMS regression only through approved SSO.
+5. Check the exact-SHA deployment created by this documentation commit separately; do not assume it is READY or owns aliases.
