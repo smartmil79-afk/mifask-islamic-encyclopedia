@@ -2933,3 +2933,20 @@
 - **Vercel:** exact current Git SHA `243af94d50ae6950f085b79db8ff930c18e68d0f` maps to deployment `dpl_AHhmdXnxNPCFA6fxKZK68ywWk7TQ`, state READY, target production. Deployment-specific alias lookup returned the three expected official aliases (main application, team alias, main-branch alias). Correct-project 24-hour runtime error aggregation returned no clusters; bounded observation only.
 - **SSO/change boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. No credentials, billing changes, manual deployment, alias reassignment, quota workaround, religious-text edits or verification promotions.
 - **Next:** pursue rights-cleared Qur'an transliteration/Hadith source artifacts; recover six Seerah provenance relationships from original artifacts; continue caller-by-caller SECURITY DEFINER review; preserve all 35 revisions; authenticated regression only through approved SSO.
+
+
+---
+
+## Phase 17 execution — scheduled full health audit — 2026-12-03 16:00 Africa/Lagos
+
+- **GitHub:** fetched the complete current `docs/PHASE17_STATUS.md` from `main` before editing; pre-update blob `7b6133b2a8f27747c475ec57536f1fb83ce351eb`. Existing execution history retained.
+- **Schema-first Supabase inspection:** refreshed verbose public table definitions and `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, articles, sources, revisions and imports. Confirmed Qur'an English is nested JSON at `translations->'en'->>'text'`; Hadith English is `translations->>'en'`. The `ie_hadiths` schema has no `transliteration` column, so Hadith transliteration coverage cannot be measured from this table.
+- **Direct Qur'an audit:** 6,236 verses; Arabic gaps=0; English gaps=0; transliteration gaps=6,236.
+- **Direct Hadith audit:** Malik=1,858 (Arabic gaps=29; English gaps=40; narrator gaps=1,858; book-number gaps=1,857; chapter-number gaps=1,857; chapter-title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0; narrator gaps=11; book-number gaps=1,896; chapter-number/title gaps=0). No edition-rights or compatible original source artifact established; no imports.
+- **Direct provenance audit:** Prophets=25, missing source-import IDs=0; Seerah=9, missing source-import IDs=6. No IDs inferred or attached.
+- **Source/revision integrity:** articles=43; sources=56; article-source links=70; revisions=35; imports=18; imports with NULL content_hash=18; orphan article-source links=0; duplicate article/source pairs=0. No historical snapshots or hashes reconstructed.
+- **RLS:** prior schema inventory showed 20 public IE tables; a dedicated catalog count in this run must be interpreted only from its direct result (no policy changes or writes were made). Historical Qur'an-import RLS restriction remains untouched.
+- **Vercel:** exact-SHA production deployment for preceding documentation commit `870aa45b339574e09feb13c02b066f95f0210226` is `dpl_FkFCD6MbKrSTiskVrSwTr6AAkB67`, state READY, target production. Deployment-specific alias inventory independently returned all three official hostnames (main application, team alias, main-branch alias). The deployment listing confirms exact Git SHA.
+- **Safety/change boundary:** the first exploratory Hadith query mistakenly assumed a `transliteration` column; it failed read-only. Schema inspection corrected the audit; no writes occurred. A unified-log query used an unavailable `log_level` field and returned an unknown-identifier error; no log-health conclusion is drawn from that query. No database writes, imports, DDL, grants, RLS changes, credentials, billing changes, SSO bypass, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked.
+- **Next:** recover rights-cleared Qur'an transliteration and Hadith edition artifacts; obtain original source records for six Seerah relationships; continue function-by-function authorization review; run authenticated regressions only through approved SSO.
+
