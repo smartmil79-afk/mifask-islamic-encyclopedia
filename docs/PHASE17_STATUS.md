@@ -1,3 +1,17 @@
+## Phase 17 execution — hourly live audit and deployment confirmation — 2026-12-03 12:46 Africa/Lagos
+
+- **GitHub:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `9bd413e129db0401c3053cb4b845dbdf07141ec6`. Repository remains `smartmil79-afk/mifask-islamic-encyclopedia`, branch `main`. The status file's preceding 11:37 evidence was retained in full.
+- **Schema-first Supabase checks:** refreshed `information_schema.columns` for the public `ie_*` schema before data queries. Confirmed Qur'an English remains JSONB nested at `translations->'en'->>'text'`, while Hadith English uses `translations->>'en'`; Hadith collection discriminator is `collection_key`.
+- **Direct coverage results:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). Hadith transliteration and edition rights were not newly established; no imports attempted.
+- **Direct provenance results:** Prophets=25, missing `source_import_id`=0; Seerah=9, missing `source_import_id`=6. No source identifiers were inferred or assigned.
+- **Content/source inventory:** articles=43; sources=56; article-source links=70; article revisions=35; source imports=18; imports with NULL `content_hash`=18. These NULL hashes are not backfilled because original import artifacts are not available for trustworthy hashing.
+- **RLS:** fresh `pg_class.relrowsecurity` query returned 20 public IE base tables and 0 with RLS disabled. No database writes, DDL, grants, policy changes, imports or content edits. Historical Qur'an-import RLS restriction remains unchanged.
+- **Vercel:** correct project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`, team `team_3XjjDHHVl6aENUEflRIXXWzd`. Exact production deployment for prior status commit `dff05e085c6d0bac9eae0ebee9d54725a9dc198e` is `dpl_FSdUistbh7v5QGLWz1pMv3PFC8RR`, state READY, target production. Deployment-specific alias inventory returned all three official hostnames: main application, team alias and main-branch alias. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **SSO and change boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. No credentials, billing changes, manual deployment, alias reassignment, quota workaround, religious-text edits, imports or verification promotions.
+- **Next:** continue source-rights recovery for Qur'an transliteration and Hadith; recover the six Seerah provenance relationships from original artifacts; continue caller-by-caller SECURITY DEFINER review; preserve all 35 revisions; authenticated regression only through approved SSO.
+
+---
+
 ## Phase 17 execution — fresh source/provenance and production verification — 2026-12-03 11:37 Africa/Lagos
 
 - **GitHub:** fetched `docs/PHASE17_STATUS.md` from default branch; pre-update blob `b4944f49bf6b7a1a5ba391d31892c537feaa029a`. Latest production Git-integrated deployment before this status-only update is READY on commit `83ffb67334e68cd4117714437ca89fb262295cb7`; repository remains `smartmil79-afk/mifask-islamic-encyclopedia`, branch `main`.
