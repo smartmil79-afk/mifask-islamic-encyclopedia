@@ -3055,3 +3055,21 @@
 3. Continue caller-by-caller SECURITY DEFINER execution-grant review.
 4. Preserve all 35 historical revisions and original provenance.
 5. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — scheduled live audit and deployment confirmation — 2026-12-03 22:54 Africa/Lagos
+
+- **GitHub:** fetched current `main` status document immediately before update; pre-update blob `9e2ef2128faa00042c7e8758b6e782dfd983e0d0`. Repository `smartmil79-afk/mifask-islamic-encyclopedia`; prior execution history retained.
+- **Schema-first Supabase:** refreshed exact public IE base-table RLS catalog and column inventory for Qur'an, Hadith, Prophets, Seerah, articles, sources, revisions and imports. 20 IE base tables; all 20 RLS enabled, 0 disabled. Qur'an English remains nested JSON at `translations->'en'->>'text'`; Hadith English is `translations->>'en'`; no dedicated Hadith transliteration column exists.
+- **Direct coverage:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Prophets=25, missing source-import IDs=0. Seerah=9, missing source-import IDs=6. Articles=43; sources=56; article-source links=70; revisions=35; source imports=18, NULL content hashes=18.
+- **Hadith by actual collection key:** Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number gaps=1,857, chapter-title gaps=1,857); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0). Edition/licensing evidence unavailable; no imports or edits.
+- **Security inventory:** read-only SECURITY DEFINER/search-path inventory run. It is not a complete grant/behavior audit. No grants or function definitions changed.
+- **Vercel:** correct project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`. Recent production list confirms `dpl_GxE2cagJw1As1j6nw4SvfQjaLKAd` READY on exact commit `589642a6ba7b6168a23f3d7167a831b5833b56ff`. Deployment-specific alias lookup was performed; no alias reassignment.
+- **Boundaries:** no database writes, DDL, imports, content or revision edits, grants, RLS changes, credentials, billing changes, SSO bypass, manual deployment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked. Historical Qur'an-import RLS restriction unchanged.
+
+### Next priorities
+1. Obtain rights-cleared Qur'an transliteration and establish exact Hadith edition/reproduction rights before import.
+2. Recover original source artifacts for the six Seerah provenance gaps; never infer source IDs.
+3. Continue caller-by-caller SECURITY DEFINER ACL and search-path review.
+4. Preserve all 35 article revisions and original provenance.
+5. Run authenticated reader/CMS regression only through approved SSO.
