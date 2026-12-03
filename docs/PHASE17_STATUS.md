@@ -3073,3 +3073,10 @@
 3. Continue caller-by-caller SECURITY DEFINER ACL and search-path review.
 4. Preserve all 35 article revisions and original provenance.
 5. Run authenticated reader/CMS regression only through approved SSO.
+
+
+### 22:54 follow-up evidence
+
+- Deployment detail for `dpl_GxE2cagJw1As1j6nw4SvfQjaLKAd` independently confirms READY, production target, exact Git SHA `589642a6ba7b6168a23f3d7167a831b5833b56ff`, `aliasError=null`, and the three official aliases. The deployment-specific alias endpoint independently returned the same three hostnames.
+- Exact-SHA lookup for this 22:54 status commit `9776e05daadac1e40060d220c0c5b3f85dd35a39` returned deployment `dpl_5BvRctKzhgRFi91YEu58mUZoEQhn`, state BUILDING, production target. It is not READY and owns no claimed aliases.
+- Read-only SECURITY DEFINER inventory: 33 public functions; 0 without an explicit function-level search_path setting. This does not establish that every function's grants, body, caller authorization or behavior is safe; per-function review remains open.
