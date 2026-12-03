@@ -2756,3 +2756,25 @@
 5. Evaluate the duplicate revision index as a forward-only, non-destructive performance change; do not remove the unique constraint/index.
 6. Test authenticated reader and atomic CMS workflows only through approved SSO.
 7. Recheck the next status-only Git deployment by exact SHA; do not assume its READY state or alias ownership.
+
+
+## Phase 17 execution — scheduled source-provenance, RLS, content and production audit — 2026-12-03 03:49 Africa/Lagos
+
+- **Repository:** fetched the current default-branch `docs/PHASE17_STATUS.md` before editing. The latest preceding status deployment was exact-SHA checked at commit `6ffb6bdac58385278e15a68dc200e9db1ce95634`; its Vercel deployment `dpl_FCuRv2M4rQj623CTEWAf7sSkMevQ` is READY with production target. Its independent deployment-alias inventory contains all three official hostnames: main, team, and main-branch aliases.
+- **Schema-first Supabase inspection:** re-read exact columns for Qur'an verses, Hadith, Prophets, Seerah events, articles, sources, article-source links, revisions and source-import registry before data checks. Confirmed actual field names: Qur'an Arabic is `arabic`; Hadith collection key is `collection_key`; article workflow is `status`; English Qur'an text is nested at `translations->'en'->>'text'`; Hadith English is `translations->>'en'`.
+- **RLS:** direct catalog query returned all 20 public `ie_*` tables with RLS enabled. The 19 policy-bearing tables have their existing policies; `ie_reminder_delivery_logs` intentionally has zero user policies and remains service-role-only. No policy, grant, DDL or data changes were made.
+- **Fresh content counts:** Qur'an verses=6,236 (Arabic gaps=0, nested English gaps=0, transliteration gaps=6,236); Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). Articles=43; sources=56; article-source links=70; revisions=35; imports=18; Prophets=25; Seerah=9. No text was changed and no verification status was promoted.
+- **New Seerah provenance result:** direct left join from all nine `ie_seerah_events` rows to `ie_source_imports` found exactly three linked events and six missing `source_import_id` values: `quran-event-conquest`, `quran-event-hijrah`, `quran-event-hudaybiyyah`, `quran-event-hunayn`, `quran-event-isra`, and `quran-event-tabuk`. The three linked events (Ahzab, Badr, Uhud) reference the completed import `2f6d9f4e-06ae-43f5-949e-2a11ea5eb332`, titled “MIFASK Seerah Qur'anic reference index (reference-only)”, version 1.0. This import is explicitly reference-index-only, not a general historical narrative source. No matching original import artifact was established for the six missing links, so no IDs were assigned.
+- **Prophet provenance:** all 25 Prophet rows have non-null `source_import_id`; zero orphan import IDs; zero empty `quran_references` arrays. This is structural provenance/coverage only, not scholarly verification of the references or narratives.
+- **Historical/source boundary:** no source imports, content hashes, article revisions, source links, Qur'an, Hadith, Seerah or Prophet rows were written. Existing 35 revisions preserved. The 18 source-import records were not rewritten; missing historical hashes remain missing rather than fabricated.
+- **Production:** exact-SHA Vercel lookup for `6ffb6bdac58385278e15a68dc200e9db1ce95634` returned `dpl_FCuRv2M4rQj623CTEWAf7sSkMevQ`, READY, production. Deployment-specific alias lookup independently returned all three official aliases. The next status-only commit must be checked by its own exact SHA; it is not presumed deployed or aliased.
+- **Logs:** a bounded unified-log source-discovery query returned no rows, so no service-wide zero-error claim is made. No database writes occurred; therefore no post-write log check was applicable.
+- **SSO/security boundary:** authenticated reader/CMS regression remains SSO-blocked. No synthetic JWT, impersonation or bypass. Historical Qur'an-import RLS restriction remains untouched. No credentials, billing changes, manual deployment, alias reassignment or quota workaround.
+
+### Next priorities after the 03:49 audit
+
+1. Recover original source artifacts for the six Seerah events before linking any source-import IDs; do not reuse the reference-index-only import as narrative provenance without evidence.
+2. Continue Qur'an transliteration licensing/source recovery and Hadith edition-rights/metadata review.
+3. Continue per-function SECURITY DEFINER caller/grant review across the shared project without indiscriminate revocation.
+4. Keep all Prophet/Seerah/Companion drafts unverified until qualified editorial review.
+5. Check the exact-SHA deployment and aliases for this status-only commit; do not infer deployment success from GitHub commit success.
