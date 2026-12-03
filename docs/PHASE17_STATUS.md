@@ -2963,3 +2963,25 @@
 - **Vercel:** latest exact-main production deployment is `dpl_8KKfEfNGuNQUmZqwj5KQpBpjKyuJ`, state READY, target production, exact Git SHA `703d85ff1300ba272ff7da0f80a63d21191d377e`. Project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`; team `team_3XjjDHHVl6aENUEflRIXXWzd`. Deployment listing and project alias inventory identify the three official aliases on this deployment. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
 - **Change boundary:** read-only Supabase checks only; no database writes, DDL, grants, policy changes, imports, content edits, verification promotions, credentials, billing changes, RLS weakening, SSO bypass, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked. Historical Qur'an-import RLS restriction remains untouched.
 - **Next:** recover rights-cleared Qur'an transliteration and Hadith edition artifacts; recover original source records for six Seerah relationships; continue per-function SECURITY DEFINER review; preserve all 35 revisions; authenticated regressions only through approved SSO.
+
+
+---
+
+## Phase 17 execution — scheduled live content, provenance, source-quality and production audit — 2026-12-03 18:11 Africa/Lagos
+
+- **GitHub:** fetched `docs/PHASE17_STATUS.md` from `main` immediately before update; current blob was `690fb0496b32975167241fedd9a5dfd7820515c2`. Repository: `smartmil79-afk/mifask-islamic-encyclopedia`. Existing status history retained; this entry records a fresh direct audit.
+- **Schema-first Supabase inspection:** refreshed verbose public-table inventory, columns, primary keys, foreign keys and RLS flags before data checks. Confirmed `ie_quran_verses.translations` is JSONB with English text at `translations->'en'->>'text'`; `ie_hadiths.translations->>'en'` is the Hadith English path; collection discriminator is `collection_key`. `ie_hadiths` has explicit nullable narrator/book/chapter fields; the `ie_hadith_books` table exists but currently contains zero rows. No dedicated Hadith transliteration column was identified in the inspected schema.
+- **Fresh direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29; English gaps=40; narrator gaps=1,858; book-number gaps=1,857; chapter-number gaps=1,857; chapter-title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0; narrator gaps=11; book-number gaps=1,896). Hadith transliteration is not measurable from a dedicated column in the current schema; no claim of coverage made.
+- **Direct provenance/inventory:** Prophets=25, missing source-import IDs=0; Seerah=9, missing source-import IDs=6; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, of which all 18 have NULL `content_hash`. Original import artifacts are unavailable, so hashes were not fabricated.
+- **Source-quality checks:** URL-less source placeholders=2 (preserved); duplicate non-null source URLs=0; orphan article-source links=0; duplicate article/source pairs=0. No source links, revisions or source records changed.
+- **RLS:** direct catalog query returned 20 public IE tables, all 20 with RLS enabled. No RLS, policies, grants, functions, schema, data or import changes. Historical Qur'an-import RLS restriction remains unchanged.
+- **Vercel:** correct project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`, team `team_3XjjDHHVl6aENUEflRIXXWzd`. Latest production-target deployment is `dpl_CAuPwn3Zu1b3h7Pm4cwE4BvuoFi4`, state READY, exact Git SHA `a52bfd3c0b2df11f06283a0ae9d51511645c2b7e`. Deployment-specific alias lookup independently returned all three official hostnames: main application, team alias and main-branch alias. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **SSO/change boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. No credentials, billing changes, manual deployment, alias reassignment, quota workaround, religious-text edits, imports, verification promotions or destructive operations. No source-compatible additive content was available from the inspected artifacts; this run performed read-only audit work.
+
+### Next priorities
+1. Obtain licensed Qur'an transliteration source material with edition, publisher, rights and provenance evidence before import.
+2. Resolve Hadith edition/reproduction rights; source Hadith book metadata and transliteration only from a compatible, traceable dataset.
+3. Recover original source artifacts for the six Seerah records before attaching provenance.
+4. Continue caller-by-caller SECURITY DEFINER review without broad permission changes.
+5. Preserve all 35 article revisions and existing source snapshots.
+6. Run authenticated reader/CMS regression only after approved SSO becomes available.
