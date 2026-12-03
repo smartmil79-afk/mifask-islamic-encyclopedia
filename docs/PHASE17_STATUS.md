@@ -2950,3 +2950,16 @@
 - **Safety/change boundary:** the first exploratory Hadith query mistakenly assumed a `transliteration` column; it failed read-only. Schema inspection corrected the audit; no writes occurred. A unified-log query used an unavailable `log_level` field and returned an unknown-identifier error; no log-health conclusion is drawn from that query. No database writes, imports, DDL, grants, RLS changes, credentials, billing changes, SSO bypass, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked.
 - **Next:** recover rights-cleared Qur'an transliteration and Hadith edition artifacts; obtain original source records for six Seerah relationships; continue function-by-function authorization review; run authenticated regressions only through approved SSO.
 
+
+
+## Phase 17 execution — 2026-12-03 17:20 Africa/Lagos
+
+- **GitHub:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `f4d0c4d540f1b513041893a642acd79592b2af56`. Preserved the full prior status history and appended this run's evidence.
+- **Schema-first Supabase inspection:** refreshed `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, articles, sources, imports and revisions before data checks. Direct PostgreSQL catalog count: 20 public `ie_*` tables, RLS enabled=20, disabled=0.
+- **Qur'an:** 6,236 verses; Arabic gaps=0; English gaps=0 using `translations->'en'->>'text'`; transliteration gaps=6,236. No licensed transliteration artifact recovered; no import.
+- **Hadith:** `ie_hadiths` collection key audit: Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). The inspected schema does not expose a dedicated transliteration column; transliteration coverage is therefore not asserted. Edition/licensing evidence remains unresolved; no import.
+- **Provenance:** Prophets=25, missing source-import IDs=0; Seerah=9, missing source-import IDs=6. No IDs inferred or attached.
+- **Source/revision inventory:** articles=43; sources=56; article-source links=70; revisions=35; source imports=18; imports with NULL `content_hash`=18. Original import artifacts are unavailable, so hashes were not fabricated. No historical snapshots reconstructed.
+- **Vercel:** latest exact-main production deployment is `dpl_8KKfEfNGuNQUmZqwj5KQpBpjKyuJ`, state READY, target production, exact Git SHA `703d85ff1300ba272ff7da0f80a63d21191d377e`. Project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`; team `team_3XjjDHHVl6aENUEflRIXXWzd`. Deployment listing and project alias inventory identify the three official aliases on this deployment. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **Change boundary:** read-only Supabase checks only; no database writes, DDL, grants, policy changes, imports, content edits, verification promotions, credentials, billing changes, RLS weakening, SSO bypass, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked. Historical Qur'an-import RLS restriction remains untouched.
+- **Next:** recover rights-cleared Qur'an transliteration and Hadith edition artifacts; recover original source records for six Seerah relationships; continue per-function SECURITY DEFINER review; preserve all 35 revisions; authenticated regressions only through approved SSO.
