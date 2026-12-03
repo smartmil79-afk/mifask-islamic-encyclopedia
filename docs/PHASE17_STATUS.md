@@ -2985,3 +2985,15 @@
 4. Continue caller-by-caller SECURITY DEFINER review without broad permission changes.
 5. Preserve all 35 article revisions and existing source snapshots.
 6. Run authenticated reader/CMS regression only after approved SSO becomes available.
+
+
+## Phase 17 execution — 19:26 Africa/Lagos, 2026-12-03
+
+- **GitHub pre-update:** fetched `docs/PHASE17_STATUS.md` from `main`; current blob `39c74cda98ce72b7a78722713e8e8bd739fac2fe`. Full existing history retained.
+- **Schema-first Supabase inspection:** refreshed verbose public table/column/PK/FK/RLS metadata before querying content. Confirmed `ie_quran_verses.translations` is JSONB with English at `translations->'en'->>'text'`; `ie_hadiths` uses `collection_key` and English at `translations->>'en'`; Hadith transliteration is not represented by a dedicated column in the inspected schema.
+- **Direct PostgreSQL coverage:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). Prophets=25, missing source-import IDs=0; Seerah=9, missing source-import IDs=6.
+- **Direct inventory:** articles=43; sources=56; article-source links=70; revisions=35; source imports=18; imports with NULL `content_hash`=18. All 20 public IE base tables have RLS enabled; RLS-disabled count=0.
+- **Source/licensing boundary:** no compatible original source artifacts or rights evidence were recovered for Qur'an transliteration, Hadith editions/transliteration, or the six Seerah provenance relationships. No imports, inferred source IDs, hashes, text changes, revision changes or verification promotions.
+- **Vercel production:** correct project `prj_L7pZ4eDx1kM6plWkl7W8or3V3BAE`, team `team_3XjjDHHVl6aENUEflRIXXWzd`. Latest production-target deployment `dpl_2cCrE5XxXgGEj7VHXeNQ46v656Dr` is READY on exact Git SHA `889cbde113cb07728ae92202f7161620ec7d7778`. Deployment-specific alias lookup independently returned all three official hostnames: main application, team alias and main-branch alias. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **Authenticated regression/change boundary:** reader/CMS authenticated tests remain SSO-blocked; no bypass. No database writes, DDL, grants, RLS/policy changes, credentials, billing changes, manual deployment, alias reassignment, quota workaround or destructive operations. No source-backed additive content was available; this run completed direct read-only verification and documentation.
+- **Next:** obtain licensed Qur'an transliteration and Hadith datasets with edition/rights evidence; recover the six Seerah source artifacts; continue individual SECURITY DEFINER review; preserve all historical revisions; execute authenticated reader/CMS regression only through approved SSO.
