@@ -3462,3 +3462,23 @@
 3. Identify the two URL-less source records from original source documentation; do not guess URLs.
 4. Continue caller-by-caller SECURITY DEFINER review and approved-SSO authenticated regression.
 5. Check the exact-SHA production deployment created by this status commit separately; do not assume READY or alias ownership.
+
+
+## Phase 17 scheduled execution — 2026-12-04 19:47 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main` immediately before update; pre-update blob `2c8619609e694543c0dfd92c22dbe02b7d9667e2`. Existing execution history retained.
+- **Schema-first Supabase inspection:** refreshed verbose public table definitions, columns, primary keys and foreign keys. Reconfirmed the actual IE schema and RLS flags before data checks; all 20 public IE base tables have RLS enabled and 0 have RLS disabled. Qur'an English is nested JSONB at `translations->'en'->>'text'`; Hadith English is a JSONB string at `translations->>'en'`; Surah table is `ie_quran_surahs`; source URL column is `ie_sources.url`.
+- **Fresh direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Surahs=114; ayah_count sum=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40). Riyad=1,896 (narrator gaps=11). Prophets=25; Seerah=9 (missing source_import_id=6). Sources=56 (URL gaps=2); article-source links=70; revisions=35; source imports=18 (NULL content_hash=18).
+- **Source integrity:** direct relational checks returned duplicate non-NULL source URL groups=0; orphan article/source links=0; duplicate article/source pairs=0; articles without source links=0. The two URL-less source placeholders remain untouched; no URLs inferred. Historical revisions and missing import hashes remain preserved because original artifacts are unavailable.
+- **SECURITY DEFINER inventory:** 33 public SECURITY DEFINER functions; 30 executable by anon and 31 executable by authenticated. This is an inventory only, not a proof of exploitable access or safe function bodies. No blanket revocation or ACL change was made; caller-by-caller review remains required.
+- **Vercel production:** exact latest production commit `f90ef231823f979162338afabfeed0ae941d0068` maps to `dpl_HCEsV3maKW8oLpnTiyLgdQs3mfe5`, state READY, target production, `aliasError=null`. Deployment detail confirms all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Project-scoped 24-hour runtime error aggregation returned no clusters; production error/fatal logs for the last 30 minutes returned no entries. These are bounded observations.
+- **SSO/content boundary:** authenticated reader/CMS regression remains SSO-blocked; no bypass. No rights-cleared Qur'an transliteration or exact Hadith edition artifacts, nor original Seerah import artifacts, were available for safe additive content/provenance repair. No religious content was fabricated or promoted to verified.
+- **Change boundary:** read-only Supabase audit and documentation update only. No data writes, imports, DDL, grants, RLS/policy changes, credentials, billing changes, historical revision edits, manual deployments, alias reassignment or quota workarounds.
+
+### Next priorities
+1. Obtain explicit redistribution rights and original source artifact for Qur'an transliteration.
+2. Establish exact Hadith editions and rights; reconcile Malik text/metadata only against those source editions.
+3. Recover original import evidence for the six Seerah provenance gaps and 18 NULL import hashes.
+4. Identify the two URL-less source placeholders from original evidence; do not guess URLs.
+5. Continue individual SECURITY DEFINER body/caller authorization review without blanket ACL changes.
+6. Run authenticated reader/CMS tests only through approved SSO; source inspection or deployment READY is not an authenticated regression pass.
