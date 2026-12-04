@@ -3423,3 +3423,24 @@
 4. Identify the two URL-less source placeholders from their original evidence; do not guess URLs.
 5. Run build and authenticated reader/CMS regression through permitted CI and approved SSO; do not treat source inspection or deployment READY as an end-to-end pass.
 6. Continue individual SECURITY DEFINER body/caller review without broad ACL changes.
+
+
+## Phase 17 scheduled execution — 4 December 2026 18:11 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from default branch; pre-update blob `8a3f7f13d85e85a7f81ee3827ed3831544592c01`. Existing execution history retained.
+- **Schema-first Supabase inspection:** re-read `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, articles, sources, source links, revisions and imports. Confirmed actual Surah table is `ie_quran_surahs` (not `ie_surahs`); actual columns include `surah_number`, `ayah_count`, `name_arabic`, `name_transliteration`, `name_english`, `revelation_type`. An initial aggregate referencing the nonexistent `ie_surahs` relation failed without writes; schema inspection corrected the table name and the follow-up audit succeeded.
+- **Direct Qur'an audit:** 6,236 verses; Arabic gaps=0; English gaps using `translations->'en'->>'text'`=0; transliteration gaps=6,236. Surah audit against `ie_quran_surahs`: 114 records, ayah_count sum=6,236, metadata gaps=0, per-Surah verse-count mismatches=0.
+- **Direct Hadith audit:** Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number gaps=1,857, chapter-title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0). Hadith English remains JSONB string at `translations->>'en'`. No edition/rights-compatible source artifacts available; no imports.
+- **Direct content/provenance:** Prophets=25, missing `source_import_id`=0; Seerah=9, missing `source_import_id`=6; articles=43; sources=56, missing URLs=2; article-source links=70, orphans=0, duplicate pairs=0; revisions=35, duplicate (article_id, revision_number) keys=0; source imports=18, NULL `content_hash`=18. Original artifacts unavailable; no source IDs, URLs or hashes inferred.
+- **RLS:** catalog query confirms 20 public IE base tables, 0 with RLS disabled. No DDL, grants, policies or RLS changes.
+- **Vercel production:** exact deployment `dpl_DtmQULYpUCzKe8FWAYqcBcLTbCkM`, READY, target production, Git SHA `755dfa451e2131afb6bd8afc75e8506495fc1442`, `aliasError=null`. Independently fetched all three official aliases; each resolves to this deployment. Correct-project 24-hour runtime error aggregation returned no errors.
+- **Reader/SSO boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. Existing route-smoke source checks were not executed in this run and are not claimed as passed. No rights-cleared transliteration or Hadith source files were available for safe additive content.
+- **Change boundary:** read-only database audit; no content writes/imports, no verification promotions, no historical revision changes, no credentials/billing changes, no security weakening, no manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+1. Obtain documented redistribution permission and source artifact for Qur'an transliteration.
+2. Establish exact Hadith editions and rights; reconcile Malik text/metadata only against those editions.
+3. Recover original Seerah source artifacts for six missing import relationships.
+4. Identify two URL-less source placeholders from source evidence.
+5. Execute route smoke, TypeScript check and production build via permitted Git CI; authenticated regression only through approved SSO.
+6. Continue individual SECURITY DEFINER body/caller authorization review without broad ACL changes.
