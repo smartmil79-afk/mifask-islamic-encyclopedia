@@ -3233,3 +3233,20 @@
 4. Establish the intended least-privilege access model for `ie_reminder_delivery_logs` before proposing policies.
 5. Preserve all 35 historical revisions and 18 NULL import hashes until trustworthy source artifacts are available.
 6. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — 2026-12-04 09:02 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `a49f2e0b85ae8fa9de17d22e930c6251ea63c9cf`. Prior execution history retained.
+- **Schema-first Supabase inspection:** refreshed public IE table definitions and exact columns before querying. Confirmed `ie_quran_verses.arabic` (not `arabic_text`), nested Qur'an English at `translations->'en'->>'text'`, and Hadith collection discriminator `collection_key`; Hadith Arabic column is `arabic` and English remains `translations->>'en'`. Initial query using guessed `arabic_text` was rejected; no data changed, schema was inspected, and the corrected query completed.
+- **Direct Supabase verification:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). Prophets=25. Seerah=9, with 6 missing `source_import_id`. Articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL `content_hash`.
+- **Security/RLS:** direct catalog query returned 20 public IE tables with RLS enabled. Public SECURITY DEFINER functions=33; anon-executable=30. These are inventory findings, not a conclusion that every function is exploitable. No grants, policies, RLS flags, function definitions or data were changed.
+- **Vercel exact-SHA verification:** documentation commit `08ac16805b3fb5632903d7fd3031c93dbef2062d` maps to `dpl_HNZYgCosS98FueEMkfCneHfX3phU`, state READY, target production, `aliasError=null`. Deployment-specific response independently lists all three official aliases: main application, team alias and main-branch alias. Correct-project 24-hour runtime error aggregation returned no clusters; sampled production error/fatal logs for 30 minutes returned no entries. These are bounded observations.
+- **No content write/import:** no rights-cleared Qur'an transliteration or Hadith edition artifacts were available. Six Seerah provenance relationships remain unresolved. All 35 revisions and 18 NULL import hashes preserved; no source IDs or hashes inferred. Authenticated reader/CMS tests remain SSO-blocked; no bypass. No credentials, billing changes, manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+1. Obtain rights-cleared Qur'an transliteration and establish Hadith edition/reproduction rights.
+2. Recover the six Seerah source relationships from original import artifacts.
+3. Continue individual review of the 30 anon-executable SECURITY DEFINER functions and legitimate callers; do not revoke broadly without verified authorization design.
+4. Preserve all 35 revisions and 18 NULL import hashes until source artifacts are available.
+5. Run authenticated reader/CMS regression only through approved SSO.
