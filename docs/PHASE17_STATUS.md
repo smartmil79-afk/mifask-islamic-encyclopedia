@@ -3309,3 +3309,23 @@
 - Build route inclusion: supported by deployment build output.
 - Authenticated reader/CMS regression: BLOCKED by SSO.
 - Full scholarly/licensing completion: NOT COMPLETE; keep as a separately tracked editorial/licensing backlog rather than misrepresenting the demo as fully verified.
+
+
+## Phase 17 — 4 December 2026 12:05 WAT scheduled execution
+
+- **Git baseline:** fetched `docs/PHASE17_STATUS.md` from the default branch before this update; pre-update blob `7a4a92225446229ec2ce031d2c354e47ee1103d5`. Package scripts reconfirm `routes:check` / `prebuild` run `scripts/route-smoke.mjs`, `lint` runs `tsc --noEmit`, and `build` runs `next build`. No source changes to application code were made in this checkpoint.
+- **Fresh schema/data audit:** direct Supabase aggregate reconfirmed Qur'an=6,236 (Arabic gaps=0; English nested JSON text gaps=0; transliteration gaps=6,236); Malik=1,858 (Arabic gaps=29; English gaps=40; narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0; narrator gaps=11); Prophets=25 (missing source_import_id=0); Seerah=9 (missing source_import_id=6); articles=43; sources=56; article-source links=70; revisions=35; imports=18 with 18 NULL content hashes. RLS catalog aggregate: 20 IE tables, 0 disabled. Correct JSON paths and column names were used; no database writes or imports.
+- **Production deployment rechecked:** `dpl_4ASxpxdUxqbNPTBoDKLrPkyoCJmE` is READY, target=production, Git commit `77d7f9fe74e549e1c475b2a91d7d03262cdf8bf8`, `aliasError=null`. Deployment detail lists all three official aliases. Each alias was independently resolved and points to this same deployment ID.
+- **Runtime observability limitation:** the correct-project 24-hour runtime-error aggregation request returned a transient Vercel API unusable-response error. No zero-error claim is made for this checkpoint; prior bounded observations remain historical only.
+- **Public route smoke limitation:** attempted public URL inspection for `/`, `/quran`, `/hadith`, `/prophets`, `/seerah`, and `/search`; the available web inspection service reported the production host inaccessible. This is not evidence that routes are down, nor evidence they pass. Existing Git-integrated build route-smoke evidence remains available, but no live HTTP/browser response was obtained.
+- **Authenticated regression:** still blocked by approved SSO. No bypass, impersonation, or synthetic authentication was attempted.
+- **Content/licensing decision:** no source artifacts or rights-holder evidence for Qur'an transliteration, Hadith edition corrections, or the six Seerah provenance links became available in this run. No additive import could be responsibly performed. Preserve all 35 revision snapshots and 18 NULL import hashes; do not infer hashes or source relationships.
+- **Security boundary:** 20/20 RLS remains enabled. No grants, policies, DDL, credentials, billing, destructive actions, manual deployments, alias reassignment or quota workarounds.
+- **Disposition:** current production remains technically READY with all three aliases verified. Public interactive route status and current runtime error aggregation are unverified in this run due tool access failures. Scholarly/licensing completion remains open.
+
+### Remaining closure blockers
+1. Rights-cleared Qur'an transliteration source and exact edition evidence.
+2. Hadith rights/edition evidence and resolution of Malik text/narrator gaps plus Riyad narrator metadata.
+3. Original Seerah provenance artifacts for six events.
+4. Individual authorization/caller review of SECURITY DEFINER functions and approved SSO reader/CMS regression.
+5. Obtain a working permitted public HTTP/browser test path and rerun route smoke; do not treat build-time static checks as runtime tests.
