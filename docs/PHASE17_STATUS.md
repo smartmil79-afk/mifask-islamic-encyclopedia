@@ -3270,3 +3270,22 @@
 3. Triage only reproducible P0/P1 public reader/search defects today. Preserve scholarly/licensing and SSO-blocked items as explicit release limitations rather than inventing fixes.
 4. Verify the resulting Git commit's production deployment by exact SHA and independently resolve each official alias before declaring final demo status.
 5. Close Phase 17's same-day demo milestone with a signed-off evidence summary; retain long-tail licensing/editorial work as a separate post-demo backlog if it cannot be lawfully completed today.
+
+
+## Phase 17 — same-day release closure execution — 2026-12-04 09:39 Africa/Lagos
+
+- **GitHub main:** re-fetched `docs/PHASE17_STATUS.md` immediately before update; pre-update blob `d958fc119c8ba9568bb4536a16ed446d8a9c4e32`. `package.json` confirms `prebuild=node scripts/route-smoke.mjs`, `lint=tsc --noEmit`, `build=next build`, and `routes:check=node scripts/route-smoke.mjs`.
+- **Repository workflow check:** queried GitHub push workflow runs for closure commit `6e8d513d5d1ef995a463fb820bd8d93a437fba52`; the only returned run was the unrelated `Extract Mifask Starter ZIP` workflow, completed successfully. It is not treated as the application build. The Git-integrated Vercel deployment is the application build evidence.
+- **Fresh schema-first Supabase inspection:** queried `information_schema.columns` for the content, provenance, revision, import and reminder-delivery tables before running data checks. Confirmed actual columns and JSON shapes: Qur'an English `translations->'en'->>'text'`; Hadith English `translations->>'en'`; Arabic text field `arabic`; collection discriminator `collection_key`.
+- **Fresh direct SQL audit:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25, missing source_import_id=0; Seerah=9, missing source_import_id=6; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, NULL content_hash=18. Public IE tables=20, RLS disabled=0. No database writes/imports or policy/ACL changes.
+- **Vercel build and production:** documentation closure commit `6e8d513d5d1ef995a463fb820bd8d93a437fba52` deployed as `dpl_2hocuDotK57VXYFJ43hcqagQSpWE`, state READY, target production, source Git, aliasError=null. Deployment build events include `Build Completed in /vercel/output [33s]` and `Deployment completed`. Build output lists /quran, /prophets, /seerah and /search route entries. Package prebuild is the route-smoke script; this confirms the configured build completed, but does not substitute for live browser interaction tests.
+- **Production aliases:** independently queried each of the three official aliases; main app, team alias and main-branch alias all resolve to `dpl_2hocuDotK57VXYFJ43hcqagQSpWE`. Runtime error aggregation for the correct project over 24 hours returned no runtime errors. Direct browser fetch through the available web viewer could not access the Vercel hostname; no HTTP status or interactive page pass is claimed from that failed viewer.
+- **SSO:** authenticated reader/CMS workflows remain untested because approved SSO is unavailable. No bypass, impersonation or synthetic JWT.
+- **Same-day release decision:** current Git-integrated production deployment is READY, all three aliases converge, the application build completed, and the key Qur'an/Prophets/Seerah/Search routes appear in build output. This supports a **demo-ready technical deployment with disclosed content limitations**, not certification of complete scholarly content. Open content limitations remain: Qur'an transliteration absent for 6,236 verses; Malik has text gaps; 11 Riyad narrator gaps; six Seerah provenance gaps; Prophets/Seerah editorial verification pending; 18 import hashes unavailable; authenticated CMS/reader regression SSO-blocked.
+- **Change boundary:** no religious text or metadata edited; no unlicensed import, verification promotion, RLS/security weakening, grants, policies, credentials, billing, destructive operation, manual deployment or quota workaround.
+
+### Closure disposition
+- Technical Git deployment: READY and alias-verified.
+- Public route existence/build inclusion: supported by successful build output; live browser route response not independently verified in this run.
+- Authenticated workflows: BLOCKED pending approved SSO.
+- Scholarly/licensing completion: NOT COMPLETE; retain as post-demo editorial/licensing backlog.
