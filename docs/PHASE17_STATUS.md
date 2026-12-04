@@ -3250,3 +3250,23 @@
 3. Continue individual review of the 30 anon-executable SECURITY DEFINER functions and legitimate callers; do not revoke broadly without verified authorization design.
 4. Preserve all 35 revisions and 18 NULL import hashes until source artifacts are available.
 5. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 — 4 December same-day release-closure checkpoint (09:04 Africa/Lagos)
+
+- **Closure objective:** user requested that Phase 17 end today. Scope is now release closure rather than repetitive monitoring: stabilize the current demo, verify public reader/search/navigation, close only blockers that can be evidenced and safely remediated today, and publish a transparent go/no-go checklist. This checkpoint does not claim all scholarly content/licensing work is complete.
+- **GitHub:** fetched this status file from the repository default branch immediately before update; pre-update blob `41287072190eccbbd1afa4dd553a12526684713e`. Repository: `smartmil79-afk/mifask-islamic-encyclopedia`; package scripts confirm `prebuild= node scripts/route-smoke.mjs`, `lint=tsc --noEmit`, `build=next build`.
+- **Schema-first Supabase audit:** re-read exact columns for Qur'an, Hadith, Prophets, Seerah, article/source/revision/import and reminder-delivery tables before querying. Confirmed Qur'an English JSON path `translations->'en'->>'text'`, Hadith English JSON path `translations->>'en'`, Hadith discriminator `collection_key`, Arabic columns `arabic`.
+- **Fresh direct Supabase results:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25 (missing source_import_id=0); Seerah=9 (missing source_import_id=6); articles=43; sources=56; article-source links=70; revisions=35; imports=18 (NULL content_hash=18). All counts were returned by a single direct SQL aggregate. No data writes/imports.
+- **RLS:** direct catalog query confirms 20 public IE tables and 0 with RLS disabled. Reminder delivery log access model and SECURITY DEFINER ACL/body review remain unresolved; no permission or policy changes.
+- **Vercel current production:** deployment `dpl_kVT4W3kbnbzDVsGYdoXJCUkquAUQ`, READY, target production, Git commit `e2a7d45251af986229ca54a37342f836dfad8a7d`. Deployment detail confirms `aliasError=null` and lists all three official aliases. Each alias was independently resolved and points to this same deployment. Correct-project 24-hour runtime error aggregation returned no runtime errors. These are bounded health observations, not authenticated end-to-end tests.
+- **SSO limitation:** authenticated reader/CMS workflow tests remain blocked by approved SSO availability; no bypass, synthetic JWT or impersonation. No evidence was obtained today that permits declaring those tests passed.
+- **Same-day demo go/no-go:** current production is READY and all three aliases resolve to the same READY deployment. Data coverage is complete for Qur'an Arabic/English text but transliteration is absent for all verses. Malik has text gaps; Riyad text coverage is complete but narrator metadata has 11 gaps. Prophets and Seerah records remain editorially unverified; six Seerah provenance links are missing. Therefore a public demo can be presented only with these limitations disclosed; a claim of fully verified scholarly/content completion is NO-GO until rights, provenance and editorial review are resolved.
+- **Change boundary:** no scripture/Hadith fabricated; no unlicensed imports; no verification promotions; no grants, RLS, policies, billing, credentials or destructive operations changed; no manual deploy, alias reassignment or quota bypass.
+
+### Same-day closure sequence
+1. Run repository route smoke, TypeScript check and production build through the permitted Git-integrated CI path; inspect and remediate actual failures.
+2. Perform unauthenticated public-route smoke against production (Qur'an, Surah, Hadith, Prophets, Seerah, article/search routes) and record exact pass/fail evidence; do not represent it as authenticated testing.
+3. Triage only reproducible P0/P1 public reader/search defects today. Preserve scholarly/licensing and SSO-blocked items as explicit release limitations rather than inventing fixes.
+4. Verify the resulting Git commit's production deployment by exact SHA and independently resolve each official alias before declaring final demo status.
+5. Close Phase 17's same-day demo milestone with a signed-off evidence summary; retain long-tail licensing/editorial work as a separate post-demo backlog if it cannot be lawfully completed today.
