@@ -3500,3 +3500,22 @@
 4. Identify the two URL-less source placeholders from original evidence.
 5. Continue individual SECURITY DEFINER body/caller review; do not blanket-revoke grants based on inventory alone.
 6. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — 2026-12-04 21:59 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main` immediately before update; pre-update blob `1656d9e671eed6c63629278feca1ff59335d8dae`. Existing execution history retained.
+- **Schema-first inspection:** refreshed verbose public table inventory and queried `information_schema.columns` for Qur'an, Hadith, Prophet, Seerah, article, source, revision and import tables. Confirmed `ie_quran_verses.transliteration` exists; `ie_hadiths` has no transliteration column. A first combined audit incorrectly assumed a Hadith transliteration column and failed read-only; schema inspection corrected the query. No writes occurred.
+- **Direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; nested English text gaps=0; transliteration gaps=6,236. Correct English JSON path is `translations->'en'->>'text'`. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number gaps=1,857, chapter-title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0). Hadith transliteration coverage is not represented by a dedicated column in the inspected table.
+- **Direct provenance/content:** Prophets=25, missing source_import_id=0; Seerah=9, missing source_import_id=6; articles=43; sources=56; article-source links=70; revisions=35; imports=18, all 18 with NULL content_hash. Source audit: missing source URLs=2; orphan article-source links=0; duplicate non-null source URL groups=0; duplicate article/revision key groups=0; published but not verified articles=2.
+- **RLS:** direct catalog query returned 20 public IE tables and 0 with RLS disabled. No DDL, data writes, imports, grants or policy changes.
+- **Vercel production:** exact latest status commit `6b22496ef2e465f57074ea06276d12ab6f804889` maps to deployment `dpl_wN4XK1rCvWPsfgapfTTV63iA11tG`, state READY, target production. Deployment-specific alias inventory independently lists all three official hostnames (main app, team alias, main-branch alias). Production error/fatal runtime logs for the preceding 30 minutes returned no entries. This is a bounded observation, not a claim about all runtime history.
+- **Change boundary:** no source-compatible licensed content additions were available. No content edits, imports, verification promotions, source URL guesses, hash fabrication, credential use, billing changes, RLS weakening, historical revision edits, manual deployment or alias reassignment. Authenticated reader/CMS tests remain SSO-blocked; no bypass.
+
+### Next priorities
+1. Obtain redistribution rights and a versioned source artifact for Qur'an transliteration.
+2. Reconcile Malik gaps and both Hadith collections' metadata against exact licensed editions; do not invent narrator or book/chapter fields.
+3. Recover the six Seerah source-import relationships from original import evidence.
+4. Identify the two URL-less source records from original source records rather than guessing.
+5. Review published-but-unverified article entries and retain their unverified state until editorial review.
+6. Continue caller-by-caller SECURITY DEFINER review and authenticated reader/CMS regression only through approved SSO.
