@@ -3404,3 +3404,22 @@
 3. Recover original source artifacts for the six Seerah provenance gaps and the 18 missing import hashes.
 4. Continue individual SECURITY DEFINER authorization review and approved SSO reader/CMS regression.
 5. For the two URL-less source placeholders, identify original source records before any additive repair; preserve their existing IDs and linked history.
+
+
+## Phase 17 execution — 2026-12-04 17:20 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from default branch `main`; pre-update blob `fb1bcc8ed70c6b9e48db740c5f0c8a5a1b889bfd`. Inspected `package.json`: `prebuild` invokes `scripts/route-smoke.mjs`, `lint` is `tsc --noEmit`, and `build` is `next build`. Inspected the route-smoke source; it checks core route templates, header/footer navigation, article verification fallback, Seerah reference-only safeguards, and Qur'an reader/transliteration manifest markers. This was source inspection, not a newly executed build or browser test.
+- **Schema-first Supabase inspection:** refreshed actual columns in `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, article/source/link/revision/import tables before running the aggregate. Confirmed Qur'an Arabic field `arabic`, transliteration field `transliteration`, nested English object path `translations->'en'->>'text'`; Hadith uses `collection_key`, `arabic`, and English string path `translations->>'en'`. Source and revision columns were also inspected.
+- **Fresh direct Supabase aggregate:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Hadith Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number gaps=1,857, chapter-title gaps=1,857); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0). Prophets=25, missing `source_import_id`=0; Seerah=9, missing `source_import_id`=6; articles=43; sources=56, missing URLs=2, duplicate non-null URLs=0; article-source links=70, orphan links=0; revisions=35, duplicate article/revision keys=0; imports=18, NULL content hashes=18.
+- **RLS:** direct catalog query returned 20 public IE tables, 0 with RLS disabled. No database writes, DDL, grants, policy changes, imports, or content edits. No source artifact was available to reconstruct the six Seerah relationships or the 18 import hashes.
+- **Vercel production:** exact current deployment for latest content/status commit `155814b9cc5de762307955db837bedb1fa6799a3` is `dpl_3FqZqDQBJHSZkRrDN9cMU8NgpUFw`, state READY, target production, `aliasError=null`. Deployment detail lists the three official aliases. Independently fetched each alias and all three resolve to this exact deployment. Correct-project 24-hour runtime error aggregation returned “No runtime errors found in the selected time range.”
+- **Authenticated and runtime boundaries:** authenticated reader/CMS tests remain SSO-blocked; no bypass. Route-smoke source inspection does not substitute for executing the build or a live browser test. No licensed transliteration/Hadith source artifact was available for a safe import.
+- **Change boundary:** no scripture/Hadith content or metadata modified; no verification status promoted; no hashes, URLs, source IDs, dates, or scholarly claims inferred; all historical revisions preserved; no credentials, billing changes, RLS weakening, destructive changes, manual deployment, alias reassignment, or quota workaround.
+
+### Next priorities
+1. Obtain explicit redistribution evidence for a Qur'an transliteration edition before import.
+2. Establish exact Hadith editions and rights; reconcile Malik text and collection metadata only against those sources.
+3. Recover original Seerah source artifacts for the six missing import relationships.
+4. Identify the two URL-less source placeholders from their original evidence; do not guess URLs.
+5. Run build and authenticated reader/CMS regression through permitted CI and approved SSO; do not treat source inspection or deployment READY as an end-to-end pass.
+6. Continue individual SECURITY DEFINER body/caller review without broad ACL changes.
