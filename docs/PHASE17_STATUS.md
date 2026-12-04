@@ -3194,3 +3194,23 @@
 6. Run authenticated reader/CMS regression only through approved SSO.
 
 ---
+
+
+## Phase 17 execution — 2026-12-04 06:37 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `f4cd8d3aa81fa8e2933fe7305bd64831be072e48`. Independently fetched the branch object: `main` was at `38e131133011ea185322b9ac42fb2236d9adec98` (commit message records the 05:48 WAT audit). The status file content was re-read before append; all earlier history retained.
+- **Schema-first Supabase inspection:** queried `information_schema.columns` before content checks. Confirmed the actual Seerah table is `public.ie_seerah_events` (not `ie_seerah`), Prophet table is `ie_prophets`, Hadith table is `ie_hadiths`; Qur'an English remains JSONB object at `translations->'en'->>'text'`; Hadith English remains JSONB string at `translations->>'en'` and collection discriminator is `collection_key`. An initial combined SQL statement referenced the nonexistent `ie_seerah` relation and failed read-only; corrected after schema inspection. No writes were attempted by that failed query.
+- **Direct Supabase content checks:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25; Seerah events=9, missing `source_import_id`=6; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL `content_hash`. No content or provenance edits; no hashes/source IDs inferred.
+- **RLS and function inventory:** direct catalog query returned 20 public `ie_*` base tables, all 20 RLS-enabled, 0 disabled. Public functions=41; SECURITY DEFINER=33; SECURITY DEFINER functions executable by `anon`=30. This is an ACL inventory, not a vulnerability verdict for each function. No grants, function bodies, policies or RLS settings changed.
+- **Reminder delivery table follow-up:** inspected `public.ie_reminder_delivery_logs` columns before policy query. It contains subscriber reference, phone number, content reference, provider message ID, status, error message and scheduling/sent timestamps. `pg_policies` returned zero policies for this table. Although the table is RLS-enabled under the 20-table inventory, no policy currently grants access. No policy was added: intended server-only/admin access model and application callers must be established first. This remains a security/design review item, not a reason to weaken RLS.
+- **Vercel production:** exact-SHA lookup for `38e131133011ea185322b9ac42fb2236d9adec98` returned deployment `dpl_83fhNCs8Bvja3R8HtBUawTTLkdqG`, state READY, target production. Deployment-specific alias lookup returned all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Correct-project 24-hour runtime error aggregation returned no clusters; production error/fatal runtime logs for the preceding 30 minutes returned no entries. These are bounded observations.
+- **Logs limitation:** a Supabase unified-log aggregation attempt used a nonexistent top-level `level` column and returned UNKNOWN_IDENTIFIER; no error-free conclusion is drawn from that failed query. No post-write log check was needed because this run made no database writes.
+- **SSO/change boundary:** authenticated reader/CMS regression remains SSO-blocked; no bypass. No licensed compatible Qur'an transliteration or Hadith source artifact was available for a safe import. No credentials, billing changes, RLS weakening, DDL, data writes, imports, verification promotions, historical revision edits, manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+1. Recover rights-cleared Qur'an transliteration and Hadith edition/source evidence.
+2. Recover original import artifacts for the six Seerah provenance gaps; do not infer source IDs.
+3. Continue caller-by-caller SECURITY DEFINER body and grant review, especially the 30 anon-executable functions.
+4. Establish the intended server-only/admin access model for `ie_reminder_delivery_logs` before proposing any policy.
+5. Preserve all 35 historical revisions and 18 NULL import hashes until source artifacts are available.
+6. Run authenticated reader/CMS regression only through approved SSO.
