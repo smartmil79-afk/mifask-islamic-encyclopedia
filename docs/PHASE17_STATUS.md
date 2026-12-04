@@ -3214,3 +3214,22 @@
 4. Establish the intended server-only/admin access model for `ie_reminder_delivery_logs` before proposing any policy.
 5. Preserve all 35 historical revisions and 18 NULL import hashes until source artifacts are available.
 6. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — scheduled live audit and production confirmation — 2026-12-04 08:12 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `0244d082ade8229adb07c6fbcb9bd4054ad7b57a`. Independently fetched commit `2039d28cd440b3a87fccbcb41baa151a27cc382c`, whose message records the 06:37 audit. Full prior execution history retained.
+- **Schema-first Supabase inspection:** refreshed verbose public table/column/key/RLS inventory before queries. Confirmed `ie_quran_verses.translations->'en'->>'text'` is the English Qur'an text path; Hadith English is the JSONB string `translations->>'en'`; Hadith discriminator is `collection_key`; Seerah table is `ie_seerah_events`.
+- **Direct coverage checks:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Hadith=3,754 total: Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). No rights-cleared compatible transliteration or Hadith edition artifact available; no imports.
+- **Direct source/provenance checks:** Prophets=25; Seerah=9, with 6 missing `source_import_id`; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL `content_hash`. Article-source orphan links=0; duplicate article/source pairs=0; duplicate non-null source URLs=0. Original import artifacts are unavailable; no source IDs or hashes inferred and no historical revisions modified.
+- **RLS/function inventory:** 20 public `ie_*` base tables, all 20 RLS-enabled, 0 disabled. Public functions=41; SECURITY DEFINER=33; SECURITY DEFINER functions executable by `anon`=30. This is an ACL inventory, not a vulnerability verdict. `ie_reminder_delivery_logs` remains RLS-enabled with zero policies; its sensitive subscriber/delivery columns and application access model still require review. No grants, policies, function bodies, RLS settings or data changed.
+- **Vercel production:** exact current main commit `2039d28cd440b3a87fccbcb41baa151a27cc382c` maps to deployment `dpl_4aGAZVCZGPpibGFaSNEG5gSDcvYy`, state READY, target production, aliasError=null. Deployment-specific alias lookup independently returned all three official aliases: main application, team alias and main-branch alias. Correct-project 24-hour runtime error aggregation returned no clusters (bounded observation).
+- **Change/SSO boundary:** authenticated reader/CMS regression remains SSO-blocked; no bypass. No database writes, DDL, imports, content edits, grants/revokes, RLS/policy changes, credentials, billing changes, manual deployment, alias reassignment or quota workaround. Historical Qur'an-import RLS restriction remains untouched.
+
+### Next priorities
+1. Recover rights-cleared Qur'an transliteration and Hadith edition/source evidence.
+2. Recover original import artifacts for the six Seerah provenance gaps; do not infer source IDs.
+3. Continue caller-by-caller SECURITY DEFINER body, helper and grant review; do not blanket-revoke.
+4. Establish the intended least-privilege access model for `ie_reminder_delivery_logs` before proposing policies.
+5. Preserve all 35 historical revisions and 18 NULL import hashes until trustworthy source artifacts are available.
+6. Run authenticated reader/CMS regression only through approved SSO.
