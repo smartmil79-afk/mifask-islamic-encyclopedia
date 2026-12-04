@@ -3519,3 +3519,22 @@
 4. Identify the two URL-less source records from original source records rather than guessing.
 5. Review published-but-unverified article entries and retain their unverified state until editorial review.
 6. Continue caller-by-caller SECURITY DEFINER review and authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — fresh schema, content, navigation and exact-SHA production audit — 2026-12-04 23:07 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` and `scripts/route-smoke.mjs` from `main`. Status pre-update blob: `38cfde6d54c4f9a33c00de9916f88824f414d01a`. Route smoke currently checks core routes, Header/Footer navigation, Qur'an reader attribution/transliteration safeguards, reference gating, verification authorization and CMS verification workflow markers. This was a source inspection only; no new local build/browser run is claimed.
+- **Supabase project:** `honsqapwikfghoubwhcf` (Mifask, ACTIVE_HEALTHY). Re-inspected verbose public table inventory and `information_schema.columns` before all coverage queries. Confirmed Qur'an English is nested JSONB at `translations->'en'->>'text'`; Hadith English is a JSONB string at `translations->>'en'`; collection discriminator is `collection_key`.
+- **Direct content audit:** Qur'an verses=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Surahs=114; declared ayah total=6,236; Surah metadata gaps=0. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number gaps=1,857, chapter-title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0).
+- **Direct provenance/source audit:** Prophets=25 with missing source_import_id=0; Seerah=9 with missing source_import_id=6; articles=43 and all 43 currently not marked verified; sources=56 with 2 blank URLs; source imports=18 with 18 NULL content_hash values; article-source links=70 with orphan links=0; revisions=35, with 0 snapshots containing a `source_links` key. The last observation records the current legacy snapshot shape, not a defect suitable for speculative backfill. Original import artifacts and exact edition/rights evidence remain unavailable; no hashes, source URLs, source IDs, scripture or Hadith were invented.
+- **RLS:** direct `pg_class.relrowsecurity` query returned 20 public `ie_*` base tables and 0 with RLS disabled. No DDL, grants, policies, imports or data writes. Historical Qur'an-import RLS restriction remains unchanged.
+- **Navigation/reader:** inspected `scripts/route-smoke.mjs`; it includes route templates for Qur'an, Hadith, Prophets, Companions, Seerah, Fiqh, Duas, Adhkar, dictionary and sources; required Header/Footer links; pinned 114-Surah/6,236-ayah transliteration manifest checks; Git blob SHA verification and attribution-disclosure markers; and editorial-reference/verification authorization cases. Authenticated reader/CMS browser testing remains SSO-blocked; no bypass.
+- **Vercel exact-SHA verification:** Git-integrated deployment `dpl_EtBs3rczc1A3yRjzCAatLxz2mpJV` maps exactly to prior main commit `0344267c23bfb675a38aa4e8e47844f9c68c2448`, state READY, target production, source git, aliasError=null. Deployment detail independently lists all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. The production-target deployment list also returns this deployment as latest. This is deployment/alias evidence; no new runtime error-log aggregation was run in this execution.
+- **Change boundary:** no database writes, content imports, verification promotions, ACL changes, credential use, billing changes, RLS weakening, manual deployment, alias reassignment or quota workaround. No source-compatible licensed content was available for safe additive import in this run.
+
+### Next priorities
+1. Obtain explicit redistribution rights and pinned edition artifacts for Qur'an transliteration and Hadith before any import.
+2. Recover original import artifacts for six Seerah provenance gaps and the 18 NULL content hashes; do not infer IDs or hashes.
+3. Resolve the two blank source URLs only from original source evidence.
+4. Continue individual SECURITY DEFINER body/caller/grant review; no blanket revocation.
+5. Run authenticated reader/CMS regression only through approved SSO.
