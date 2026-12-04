@@ -1,3 +1,23 @@
+## Phase 17 execution — 2026-12-04 04:23 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `eb5eca5041fb0484c657d6df78df153d9906bcc5`. Repository: `smartmil79-afk/mifask-islamic-encyclopedia`. Existing execution history retained below.
+- **Schema-first Supabase inspection:** refreshed the 20 public `ie_*` table inventory and inspected `ie_hadiths` columns before querying. Correct Hadith table is `public.ie_hadiths` (not `ie_hadith`); English remains JSONB string at `translations->>'en'`. Qur'an English remains nested JSONB object at `translations->'en'->>'text'`.
+- **Direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236; English edition/publisher/source_url gaps=0. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858, book-number gaps=1,857, chapter-number/title gaps=1,857). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11, book-number gaps=1,896, chapter-number/title gaps=0).
+- **Direct provenance/content:** Prophets=25, missing source_import_id=0; Seerah=9, missing source_import_id=6; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL content_hash. Original import artifacts are not available for trustworthy hash reconstruction. No religious content or provenance was changed.
+- **RLS:** direct catalog query returned 20 public `ie_*` base tables, 0 with RLS disabled. No DDL, data writes, imports, grants or policy changes.
+- **SECURITY DEFINER ACL inventory:** 33 public SECURITY DEFINER functions. Effective EXECUTE privileges: anon=30, authenticated=31, service_role=33. The three not executable by anon are `fund_wallet(uuid,bigint,text)`, `log_admin(text,uuid,text)`, and `ie_bootstrap_first_admin()`; the latter remains executable by authenticated. All 33 have a function-level search_path setting, but most include `public` and `pg_temp`. This is an ACL inventory only, not a body/authorization safety verdict. No blanket revocation or permission change was made; caller-by-caller review remains a priority.
+- **Vercel production:** exact prior status commit `a75572380274fedc8e7f6642f75ae58e496d9560` maps to deployment `dpl_CAykNMCaD59U7WhtoFkcQbif2J1k`, state READY, target production. Deployment-specific alias inventory confirms the three official aliases (main app, team alias, main-branch alias) point to that deployment. Correct-project 24-hour runtime error aggregation returned no clusters; production error/fatal runtime logs for the preceding 30 minutes returned no entries. These are bounded observations.
+- **SSO/change boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. No source-compatible licensed additions available in this run. No credentials, billing changes, RLS weakening, historical revision edits, imports, manual deployment, alias reassignment or quota workaround.
+
+### Next priorities
+1. Recover rights-cleared Qur'an transliteration and Hadith source/edition evidence.
+2. Recover original import artifacts for the six Seerah provenance gaps; do not infer source IDs.
+3. Continue caller-by-caller SECURITY DEFINER body and grant review, prioritizing the 30 anon-executable functions; do not revoke broadly without verified callers and authorization design.
+4. Preserve all 35 historical revisions and 18 NULL import hashes until original artifacts are available.
+5. Run authenticated reader/CMS regression only through approved SSO.
+
+---
+
 ## Phase 17 execution — hourly live audit and deployment confirmation — 2026-12-03 12:46 Africa/Lagos
 
 - **GitHub:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `9bd413e129db0401c3053cb4b845dbdf07141ec6`. Repository remains `smartmil79-afk/mifask-islamic-encyclopedia`, branch `main`. The status file's preceding 11:37 evidence was retained in full.
