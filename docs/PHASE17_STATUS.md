@@ -3366,3 +3366,22 @@
 3. Continue SECURITY DEFINER caller/authorization review without blanket permission changes.
 4. Preserve all 35 article revision snapshots and 18 NULL import hashes.
 5. Complete authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — 2026-12-04 14:50 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from default branch immediately before update; pre-update blob `08bc74418191dd78d6e0691f75538ccd22ce360f`. Repository remains `smartmil79-afk/mifask-islamic-encyclopedia`. Package scripts confirm route smoke runs in `prebuild`, TypeScript no-emit check is `lint`, and production build is `build`. These scripts were inspected; they were not executed locally in this run.
+- **Schema-first Supabase inspection:** re-read `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, articles, sources, article-source links, revisions and source imports. Confirmed Qur'an English is nested JSONB at `translations->'en'->>'text'`; Hadith English is JSONB string at `translations->>'en'`; Arabic fields are `arabic`; Hadith grouping is `collection_key`.
+- **Fresh direct Supabase aggregate:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25 (missing source_import_id=0); Seerah=9 (missing source_import_id=6); articles=43; sources=56 (2 NULL URLs, 0 duplicate non-NULL URLs); article-source links=70 (0 orphan links); article revisions=35; source imports=18 (18 NULL content hashes). Original import artifacts are unavailable; no hashes or source IDs were inferred.
+- **RLS:** direct catalog query returned 20 public `ie_*` base tables, 0 with RLS disabled. No data writes, DDL, imports, grants or policy changes.
+- **Vercel current production:** deployment `dpl_79oDqU6jpCEWbLVhYuCi8YUJWmBV`, READY, target production, exact Git SHA `365bf25f53a70d3729e653a2b9ab13271d2e6f27`, `aliasError=null`. Deployment-specific alias inventory lists all three official aliases (main application, team alias, main-branch alias). Correct-project 24-hour runtime error aggregation returned no errors. This does not substitute for authenticated browser regression.
+- **SSO/content boundary:** authenticated reader/CMS regression remains SSO-blocked; no bypass. No rights-cleared transliteration or exact Hadith edition source artifact was available, so no religious text or metadata import was attempted. Prophets/Seerah remain editorially unverified; six Seerah provenance gaps remain.
+- **Source-quality finding:** two source catalog records have NULL URLs; retained rather than deleted or guessed. No duplicate non-null source URLs and no orphan article-source links were found.
+- **Change boundary:** read-only database audit and documentation update only. No credentials, billing changes, security weakening, historical revision edits, manual deployment, alias reassignment or quota workaround.
+
+### Next actions
+1. Recover original import artifacts and rights-cleared transliteration/Hadith editions; preserve edition, publisher, license and source snapshots before any import.
+2. Recover the six Seerah provenance links from original records only.
+3. Continue individual SECURITY DEFINER caller/body review; do not blanket-revoke permissions.
+4. Run route smoke, TypeScript and production build through Git-integrated CI; record actual CI results rather than infer them from package scripts.
+5. Perform authenticated reader/CMS regression only through approved SSO.
