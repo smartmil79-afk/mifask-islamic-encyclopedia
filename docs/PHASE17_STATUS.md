@@ -3329,3 +3329,22 @@
 3. Original Seerah provenance artifacts for six events.
 4. Individual authorization/caller review of SECURITY DEFINER functions and approved SSO reader/CMS regression.
 5. Obtain a working permitted public HTTP/browser test path and rerun route smoke; do not treat build-time static checks as runtime tests.
+
+
+## Phase 17 — 4 December 2026 13:03 WAT scheduled execution
+
+- **GitHub baseline:** fetched current `docs/PHASE17_STATUS.md` from repository default branch immediately before update; pre-update blob `2d78cec32862592c5fe01f7ab4fd4282f8f36600`. Existing execution history retained.
+- **Schema-first Supabase inspection:** re-read `information_schema.columns` for `ie_quran_verses`, `ie_hadiths`, `ie_prophets`, `ie_seerah_events`, `ie_articles`, `ie_sources`, `ie_article_sources`, `ie_article_revisions`, and `ie_source_imports`. Confirmed Qur'an English JSON object path `translations->'en'->>'text'`; Hadith English JSON string path `translations->>'en'`; Hadith discriminator `collection_key`; Arabic columns `arabic`. No schema changes.
+- **Fresh direct Supabase aggregate:** Qur'an=6,236 (Arabic gaps=0; English gaps=0; transliteration gaps=6,236). Malik=1,858 (Arabic gaps=29; English gaps=40; narrator gaps=1,858). Riyad=1,896 (Arabic/English gaps=0; narrator gaps=11). Prophets=25 (missing source_import_id=0); Seerah=9 (missing source_import_id=6); articles=43; sources=56; article-source links=70; revisions=35; imports=18 (NULL content_hash=18). Public IE base tables=20; RLS disabled=0. All results were returned directly by Supabase SQL. No database writes/imports.
+- **Source/provenance decision:** no compatible, rights-cleared transliteration/Hadith source artifacts or original Seerah import artifacts were available in this execution. No content additions or provenance repair attempted; no hashes/source IDs inferred. All 35 historical revisions preserved.
+- **Vercel production:** exact prior status commit `7e95f67b3a072c5a2f19a5b68ae181cb1d760da9` maps to deployment `dpl_1JDoxWuHMYsEgSf7sjuXvMH55mVc`, state READY, target production, source Git, `aliasError=null`. Deployment detail lists all three official aliases. Each alias was independently resolved and points to this deployment ID. Correct-project 24-hour runtime error aggregation returned no runtime errors (bounded observation).
+- **Reader/regression limitation:** deployment READY and build-time route inclusion are not equivalent to live interactive route tests. Authenticated reader/CMS workflows remain SSO-blocked; no bypass. This run did not claim authenticated or live browser regression passed.
+- **Security boundary:** 20/20 IE RLS remains enabled. No grants, policies, function ACLs, credentials, billing, destructive changes, manual deploy, alias reassignment or quota workaround.
+- **Disposition:** current production deployment and all three aliases are verified. Qur'an transliteration, Malik text/narrator gaps, Riyad narrator metadata, six Seerah provenance relationships, editorial review and authenticated regression remain open. No source-backed additive content was safe to import in this run.
+
+### Next priorities
+1. Obtain rights-cleared Qur'an transliteration and exact Hadith edition/source artifacts.
+2. Recover the six Seerah source relationships from original import evidence.
+3. Continue caller-by-caller SECURITY DEFINER review without blanket permission changes.
+4. Keep Prophets, Seerah, Companions and Islamic-knowledge drafts unverified until editorial/source review is completed.
+5. Run authenticated reader/CMS regression only through approved SSO; distinguish build smoke from browser tests.
