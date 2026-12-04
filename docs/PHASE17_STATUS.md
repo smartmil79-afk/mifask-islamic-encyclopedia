@@ -3482,3 +3482,21 @@
 4. Identify the two URL-less source placeholders from original evidence; do not guess URLs.
 5. Continue individual SECURITY DEFINER body/caller authorization review without blanket ACL changes.
 6. Run authenticated reader/CMS tests only through approved SSO; source inspection or deployment READY is not an authenticated regression pass.
+
+
+## Phase 17 scheduled execution — 2026-12-04 21:20 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main` immediately before update; pre-update blob `0c1b786c839449a81de4c952e4f4543763412897`. Existing history retained.
+- **Schema-first Supabase inspection:** refreshed all public `ie_%` table columns/types. Confirmed Qur'an English translation is nested JSONB object text at `translations->'en'->>'text'`, Hadith English is a JSONB string at `translations->>'en'`, source URL column is `ie_sources.url`, and Surah table is `ie_quran_surahs`. A combined audit initially used the wrong catalog attribute `rowsecurity`; it failed read-only. Corrected to `pg_class.relrowsecurity` and directly verified 20 IE tables, 0 RLS-disabled.
+- **Fresh direct Supabase coverage:** Qur'an verses=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Surahs=114; metadata gaps=0; ayah_count sum=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40; combined narrator/book/chapter metadata gaps=1,858). Riyad=1,896 (Arabic/English gaps=0; combined narrator/book/chapter metadata gaps=1,896, including missing book_number across the collection). Prophets=25 (missing source_import_id=0); Seerah=9 (missing source_import_id=6). Sources=56 (URL gaps=2); articles=43 (verification_status not verified=43); revisions=35; source imports=18 (content_hash NULL=18).
+- **Production:** exact latest production deployment for preceding main commit `ae01a762202ba96549f5e4d13aa54646ed4bc18c` is `dpl_GT5BGhsLXCg2mBBSzEwnViQfjGg4`, state READY, target production, aliasError=null. Deployment detail and alias listing confirm all three official aliases. Project-scoped 24-hour runtime error aggregation returned no errors; deployment-scoped production error/fatal logs for the last 30 minutes returned no entries. These are bounded observations, not a guarantee of zero historical defects.
+- **Content and safety boundary:** no rights-cleared Qur'an transliteration, exact Hadith edition artifact, or original Seerah import artifact was available for a safe source-backed additive write. No data writes, imports, DDL, grants, RLS/policy changes, or revision edits. Missing hashes, source URLs and Seerah provenance were not guessed. Authenticated reader/CMS regression remains SSO-blocked; no bypass.
+- **Deployment tracking:** latest documentation commit from this run must be checked by exact SHA in Vercel after Git integration processes it; this run's new commit is not represented by the already verified deployment above. No manual deployment or alias reassignment.
+
+### Next priorities
+1. Obtain redistribution rights and original source artifact for Qur'an transliteration.
+2. Establish exact Hadith editions/rights and reconcile Malik/Riyad metadata only against those editions.
+3. Recover original import evidence for six Seerah provenance gaps and 18 NULL import hashes.
+4. Identify the two URL-less source placeholders from original evidence.
+5. Continue individual SECURITY DEFINER body/caller review; do not blanket-revoke grants based on inventory alone.
+6. Run authenticated reader/CMS regression only through approved SSO.
