@@ -3289,3 +3289,23 @@
 - Public route existence/build inclusion: supported by successful build output; live browser route response not independently verified in this run.
 - Authenticated workflows: BLOCKED pending approved SSO.
 - Scholarly/licensing completion: NOT COMPLETE; retain as post-demo editorial/licensing backlog.
+
+
+## Phase 17 — production closure verification — 2026-12-04 10:33 Africa/Lagos
+
+- **GitHub baseline:** re-fetched this status file from default branch before update; pre-update blob `4979462d9b2c6c9ecf85f9581825bdcddb6e2362`. Repository remains `smartmil79-afk/mifask-islamic-encyclopedia`.
+- **Schema-first inspection:** re-read `information_schema.columns` for Qur'an, Hadith, Prophets, Seerah, articles, sources, article-source links, revisions, imports and reminder delivery logs. Confirmed `ie_quran_verses.translations->'en'->>'text'` is the English Qur'an path; `ie_hadiths.translations->>'en'` is Hadith English; `arabic` is the Arabic field; Hadith collection discriminator is `collection_key`. No schema changes.
+- **Fresh direct Supabase aggregate:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858); Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25, missing source_import_id=0; Seerah=9, missing source_import_id=6; articles=43; sources=56; article-source links=70; revisions=35; imports=18, all 18 content_hash NULL. IE public base tables=20, RLS disabled=0. No data writes/imports or permission changes.
+- **Production deployment:** latest Git-integrated production deployment for closure commit `6e7ce66e8487305f586519ee4cf0130e4bc8c162` is `dpl_2sm2cLu5AWrJfh4ycpHV9CkKBWjk`, state READY, source=git, target=production, aliasError=null. Deployment detail independently lists the three official aliases. Each official hostname was independently resolved; all three return this same deployment ID. Correct-project 24-hour runtime error aggregation returned no runtime errors (bounded observation).
+- **Build evidence inherited from the immediately preceding deployment event check:** deployment completed successfully and build output included /quran, /prophets, /seerah and /search. This is build/route inclusion evidence, not live interactive browser verification.
+- **Authenticated regression:** reader/CMS authenticated flows remain SSO-blocked; no bypass or impersonation. A live public browser response check was not available in this execution, so no HTTP/interactive pass is claimed.
+- **Release disposition:** demo-ready technical production deployment confirmed; scholarly/content completion remains open. Qur'an transliteration licensing, Malik missing text, Riyad narrator metadata, six Seerah provenance links, editorial verification and 18 unavailable source-import hashes remain explicit limitations. No source artifacts were available to support a compatible additive content import.
+- **Change boundary:** no religious content edits, no fabricated provenance/hashes, no unlicensed import, no review/verification promotion, no RLS/grant/policy changes, no credentials, billing, destructive changes, manual deploy, alias reassignment or quota workaround.
+
+### Final demo closure status
+- Git-integrated production deployment: READY.
+- Official production aliases: all three independently confirmed on the READY deployment.
+- Bounded 24-hour runtime error aggregation: no errors returned.
+- Build route inclusion: supported by deployment build output.
+- Authenticated reader/CMS regression: BLOCKED by SSO.
+- Full scholarly/licensing completion: NOT COMPLETE; keep as a separately tracked editorial/licensing backlog rather than misrepresenting the demo as fully verified.
