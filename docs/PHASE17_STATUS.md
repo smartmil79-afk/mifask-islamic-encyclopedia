@@ -3385,3 +3385,22 @@
 3. Continue individual SECURITY DEFINER caller/body review; do not blanket-revoke permissions.
 4. Run route smoke, TypeScript and production build through Git-integrated CI; record actual CI results rather than infer them from package scripts.
 5. Perform authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — 2026-12-04 16:18 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from the default branch immediately before this update; pre-update blob `169406496ccb4034bafe6811e08b2a3be83ee07f`. Preserved all prior execution history.
+- **Schema-first Supabase inspection:** refreshed column inventory for `ie_quran_verses`, `ie_hadiths`, `ie_prophets`, `ie_seerah_events`, articles, sources, article-source links, revisions and source imports. Confirmed Qur'an English is nested JSON at `translations->'en'->>'text'`; Hadith English is JSON string at `translations->>'en'`; Hadith collection key is `collection_key`. No assumptions about alternate JSON paths.
+- **Fresh direct coverage audit:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11). Prophets=25 (missing source-import ID=0); Seerah=9 (missing source-import ID=6); articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL content hashes.
+- **Source integrity:** direct relational audit returned orphan article-source links=0; duplicate article/source pairs=0; duplicate non-null source URLs=0; articles without any source link=0; source records without URLs=2. The two URL-less source placeholders remain preserved and are not silently deleted or assigned guessed URLs.
+- **RLS:** direct catalog query returned 20 public IE base tables and 0 with RLS disabled. No DDL, grants, policies, RLS changes, imports or data writes.
+- **Vercel production:** latest exact deployment for prior status commit `c2a7e5476a348db4dbdd6cb6e515de5e72b79df6` is `dpl_5zX4ivXCqPEu7RY8t96ENxvdThth`, state READY, target production. Deployment-specific alias inventory returned exactly the three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Correct-project 24-hour runtime error aggregation returned no runtime errors. These observations do not replace authenticated browser regression.
+- **SSO/change boundary:** authenticated reader/CMS testing remains SSO-blocked; no bypass. No rights-cleared Qur'an transliteration or Hadith edition artifact was available to import. No religious text was fabricated or promoted to verified. Historical revisions and NULL import hashes were preserved. No credentials, billing changes, security weakening, manual deployment, alias reassignment or quota workaround.
+- **Release status:** the current production deployment is READY and the three official aliases are attached. Scholarly/content completion remains open: Qur'an transliteration rights, Malik text gaps, Hadith metadata/edition evidence, six Seerah provenance relationships and editorial review remain unresolved. Demo readiness must not be represented as full scholarly verification.
+
+### Next evidence-led actions
+1. Seek rights-holder-confirmed Qur'an transliteration edition and redistribution terms; do not import based only on a generic dataset licence.
+2. Recover original Hadith edition artifacts and missing Malik text/narrator metadata; do not infer narrators or book/chapter numbering.
+3. Recover original source artifacts for the six Seerah provenance gaps and the 18 missing import hashes.
+4. Continue individual SECURITY DEFINER authorization review and approved SSO reader/CMS regression.
+5. For the two URL-less source placeholders, identify original source records before any additive repair; preserve their existing IDs and linked history.
