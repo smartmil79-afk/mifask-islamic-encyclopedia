@@ -3677,3 +3677,23 @@
 4. Continue individual body/caller authorization review of 33 SECURITY DEFINER functions; no blanket ACL changes.
 5. Preserve all 35 revisions and 18 NULL import hashes until trustworthy source artifacts are available.
 6. Run authenticated reader/CMS regression only through approved SSO.
+
+
+
+## Phase 17 execution — 2026-12-05 06:39 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from default branch; pre-update blob `14dbb1d02c6cbb58a5495974737b723ea511dcfb`. Inspected `scripts/route-smoke.mjs` from main. Existing navigation and content safeguards remain present in source; this is source inspection, not a newly executed authenticated browser test.
+- **Schema-first Supabase inspection:** inspected `pg_class.relrowsecurity` for public `ie_*` base tables and `information_schema.columns` for Qur'an, Hadith, Seerah, articles, sources and import tables before data queries. Exactly 20 public IE tables were found and all 20 have RLS enabled. Confirmed actual text columns: Qur'an uses `arabic`, `transliteration`, and nested English `translations->'en'->>'text'`; Hadith uses `arabic`, English JSON string `translations->>'en'`, and discriminator `collection_key`. No schema or policy changes.
+- **Query correction:** first content query used nonexistent `arabic_text` and `collection` names; PostgreSQL rejected it without writes. Corrected against inspected schema to `arabic` and `collection_key`; corrected direct query succeeded. No unsupported result from the failed query was retained.
+- **Direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; nested English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11).
+- **Direct source/provenance inventory:** Prophets=25, missing source_import_id=0; Seerah=9, missing source_import_id=6; articles=43, verified=0, published-but-unverified=2; sources=56, blank URLs=2, duplicate non-null source URLs=0; article-source links=70; revisions=35; imports=18, all 18 with NULL content_hash. No source artifacts available to reconstruct the six Seerah relationships, two source URLs or import hashes. No IDs/hashes inferred.
+- **Vercel exact-SHA production verification:** prior GitHub main commit `f72cdf68489039b4864c8dd881c314e488771671` maps to `dpl_6CHAwU6iS8KhKMP1fke4EBTQuJoQ`, state READY, target production. Deployment metadata identifies the expected repository and main branch. Deployment detail and deployment-specific alias inventory independently confirm all three official aliases: `mifask-islamic-encyclopedia-liha.vercel.app`, `mifask-islamic-encyclopedia-liha-mifask-team.vercel.app`, and `mifask-islamic-encyclopedia-liha-git-main-mifask-team.vercel.app`. Alias error=null.
+- **Change boundary:** no database writes, imports, DDL, grants, RLS/policy changes, content edits or verification promotions. No credentials, billing changes, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked; no bypass. Runtime logs were not queried in this run, so no new runtime-zero claim.
+
+### Next priorities
+1. Obtain redistribution rights and original source artifacts for Qur'an transliteration and Hadith editions/text.
+2. Recover the six Seerah source-import relationships and two URL-less source records from original evidence only.
+3. Continue caller-by-caller review of the 33 inventoried SECURITY DEFINER functions; do not make blanket ACL changes.
+4. Preserve all 35 article revisions and 18 NULL import hashes until source artifacts are recovered.
+5. Run authenticated reader/CMS regression only through approved SSO.
+6. Check the exact-SHA deployment created by this status-only commit separately; do not assume READY or alias assignment.
