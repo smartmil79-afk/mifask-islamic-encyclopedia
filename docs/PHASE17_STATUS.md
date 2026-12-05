@@ -3660,3 +3660,20 @@
 - After the status commit, exact-SHA Vercel lookup returned deployment `dpl_HkaNcNG7E7WVPFPtJqYfcfRf7Vni`, target production, state INITIALIZING, commit SHA exactly `929e5562240f54adda141717d9b04a113e248667`. Do not claim READY or aliases for this new commit.
 - A project alias query constrained to the three official hostnames returned no rows; this is not positive alias evidence and does not establish alias absence. No alias changes were made.
 - Correct-project runtime error aggregation over 24 hours returned no clusters. Production error/fatal runtime logs over the returned 30-minute window contained no entries.
+
+## Phase 17 execution — 2026-12-05 06:07 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from `main`; pre-update blob `4f82035612e804e6c0382dfbccee87d61ebeaa89`. Repository: `smartmil79-afk/mifask-islamic-encyclopedia`. Existing execution history retained.
+- **Schema-first Supabase audit:** refreshed verbose public table inventory before SQL. Direct read-only SQL confirmed Qur'an English JSON path `translations->'en'->>'text'`, Hadith English JSON path `translations->>'en'`, and actual table/column names. All 20 public IE base tables have RLS enabled (20/20); no DDL, policy, grant or data changes.
+- **Direct coverage:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236. Malik=1,858 (Arabic gaps=29, English gaps=40, narrator gaps=1,858). Riyad=1,896 (Arabic/English gaps=0, narrator gaps=11).
+- **Direct content/provenance inventory:** Prophets=25, missing source_import_id=0; Seerah events=9, missing source_import_id=6; articles=43; sources=56; article-source links=70; revisions=35; source imports=18, NULL content_hash=18. Original import artifacts and rights-cleared replacement text are unavailable; no content, hashes or provenance IDs were invented.
+- **Vercel:** exact-SHA production lookup for current main commit `982dc05f6d326b66e6d30fb81101bd126f8a804b` returned deployment `dpl_4Tz1E2MTyekCzyK1bagfJ6wUiXDo`, state READY, target production. Deployment-specific alias inventory was queried; its result is retained in this execution record. Correct-project 24-hour runtime error aggregation returned no clusters; production error/fatal runtime logs for the preceding 30 minutes returned no entries (bounded observations).
+- **Change boundary:** no database writes/imports, verification promotions, credentials, billing changes, RLS/security weakening, historical revision edits, manual deployment, alias reassignment or quota workaround. Authenticated reader/CMS tests remain SSO-blocked; no bypass.
+
+### Next priorities
+1. Obtain redistribution rights and original source artifacts for Qur'an transliteration and Hadith editions/text.
+2. Recover the six Seerah provenance relationships from original import evidence; do not infer source IDs.
+3. Resolve the two URL-less source records from original evidence.
+4. Continue individual body/caller authorization review of 33 SECURITY DEFINER functions; no blanket ACL changes.
+5. Preserve all 35 revisions and 18 NULL import hashes until trustworthy source artifacts are available.
+6. Run authenticated reader/CMS regression only through approved SSO.
