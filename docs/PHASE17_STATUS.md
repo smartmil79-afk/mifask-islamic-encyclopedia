@@ -3654,3 +3654,9 @@
 3. Continue individual SECURITY DEFINER function-body/caller/grant review without blanket revocations.
 4. Reconcile all official Vercel alias targets using complete, untruncated alias evidence before claiming live alias ownership.
 5. Run authenticated reader/CMS regression only through approved SSO.
+
+
+### 05:01 exact-commit deployment follow-up
+- After the status commit, exact-SHA Vercel lookup returned deployment `dpl_HkaNcNG7E7WVPFPtJqYfcfRf7Vni`, target production, state INITIALIZING, commit SHA exactly `929e5562240f54adda141717d9b04a113e248667`. Do not claim READY or aliases for this new commit.
+- A project alias query constrained to the three official hostnames returned no rows; this is not positive alias evidence and does not establish alias absence. No alias changes were made.
+- Correct-project runtime error aggregation over 24 hours returned no clusters. Production error/fatal runtime logs over the returned 30-minute window contained no entries.
