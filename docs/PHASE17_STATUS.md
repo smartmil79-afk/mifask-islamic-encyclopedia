@@ -3575,3 +3575,23 @@
 3. Continue per-function SECURITY DEFINER body/caller review; the previously recorded 33-function inventory is not itself a safety verdict.
 4. Preserve all 35 historical revisions and 18 NULL import hashes pending source recovery.
 5. Run authenticated reader/CMS regression only through approved SSO.
+
+
+## Phase 17 execution — fresh coverage, provenance, RLS and production audit — 2026-12-05 01:38 Africa/Lagos
+
+- **GitHub baseline:** fetched `docs/PHASE17_STATUS.md` from the repository default branch; pre-update blob `d09d2434c887faecf6dff1a97aadd7bf49d88e42`. Preserved the complete existing execution history.
+- **Schema-first Supabase inspection:** refreshed verbose public table/column/PK/FK/RLS inventory before data queries. Confirmed Qur'an English is nested JSONB at `translations->'en'->>'text'`; Hadith English is a JSONB string at `translations->>'en'`; Hadith collection discriminator is `collection_key`.
+- **Direct Supabase coverage:** Qur'an=6,236; Arabic gaps=0; English gaps=0; transliteration gaps=6,236; Surahs=114. Malik=1,858 (Arabic gaps=29, English gaps=40); Riyad=1,896 (Arabic/English gaps=0). A fresh narrator audit found Malik narrator gaps=1,858 and Riyad narrator gaps=11. The Malik narrator field is entirely empty, not merely partially incomplete. No transliteration column exists on `ie_hadiths`; Hadith transliteration coverage cannot be asserted from this schema.
+- **Provenance/content inventory:** Prophets=25; Seerah=9, with 6 missing `source_import_id` values and 0 orphan non-null IDs. Articles=43; sources=56; article-source links=70; revisions=35; source imports=18, all 18 with NULL `content_hash`. Articles without source links=0; orphan article-source links=0. Original import artifacts are unavailable; hashes and six Seerah import IDs were not fabricated.
+- **RLS:** fresh catalog query returned 20 public `ie_*` base tables with RLS enabled and 0 disabled. No DDL, policies, grants, data, imports or revisions changed.
+- **Vercel exact-SHA deployment:** commit `a75572380274fedc8e7f6642f75ae58e496d9560` maps to `dpl_CAykNMCaD59U7WhtoFkcQbif2J1k`, state READY, target production, aliasError=null. Deployment detail lists the three expected hostnames in its `alias` field. However, the separate project-wide alias listing currently maps those same three official hostnames to older deployment `dpl_DGnZjr3JWedXM9ZeZT4PoYwUAv4S`. This is conflicting ownership evidence; do not claim the newer deployment currently owns the live aliases. The latest independently enumerated alias records are the source of caution.
+- **Runtime health:** correct-project 24-hour runtime error aggregation returned no clusters. Production error/fatal runtime logs for the preceding 30 minutes returned no entries. These are bounded observations, not proof of zero errors outside those windows.
+- **SSO/change boundary:** authenticated reader/CMS tests remain SSO-blocked; no bypass. No source-compatible licensed additions were available. No credentials, billing changes, manual deployment, alias reassignment, quota workaround, RLS weakening, imports, verification promotions or content edits.
+
+### Next priorities
+1. Resolve the Vercel alias ownership discrepancy with fresh deployment-specific and project-wide evidence before claiming the current live alias target.
+2. Recover rights-cleared Qur'an transliteration and Hadith source/edition artifacts.
+3. Recover original import records for the six Seerah provenance gaps.
+4. Continue caller-by-caller SECURITY DEFINER body/grant review without broad revocations.
+5. Preserve all 35 historical revisions and 18 NULL import hashes until original artifacts are available.
+6. Run authenticated reader/CMS regression only through approved SSO.
