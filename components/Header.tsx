@@ -5,18 +5,49 @@ import { Menu, Search, X, BookOpen } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const closeMenu = () => { setOpen(false); document.querySelectorAll('.nav-group[open]').forEach((el) => el.removeAttribute('open')); };
-  useEffect(() => { const handleOutside = (event: MouseEvent) => { const nav = document.getElementById('primary-navigation'); if (nav && !nav.contains(event.target as Node)) document.querySelectorAll('.nav-group[open]').forEach((el) => el.removeAttribute('open')); }; document.addEventListener('click', handleOutside); return () => document.removeEventListener('click', handleOutside); }, []);
-  const closeOtherGroups = (current: HTMLElement) => { document.querySelectorAll('.nav-group[open]').forEach((el) => { if (el !== current) el.removeAttribute('open'); }); };
+  const closeMenu = () => {
+    setOpen(false);
+    document.querySelectorAll('.nav-group[open]').forEach((el) => el.removeAttribute('open'));
+  };
+  useEffect(() => {
+    const handleOutside = (event: MouseEvent) => {
+      const nav = document.getElementById('primary-navigation');
+      if (nav && !nav.contains(event.target as Node)) {
+        document.querySelectorAll('.nav-group[open]').forEach((el) => el.removeAttribute('open'));
+      }
+    };
+    document.addEventListener('click', handleOutside);
+    return () => document.removeEventListener('click', handleOutside);
+  }, []);
+  const closeOtherGroups = (current: HTMLElement) => {
+    document.querySelectorAll('.nav-group[open]').forEach((el) => {
+      if (el !== current) el.removeAttribute('open');
+    });
+  };
+  const group = (title: string, links: Array<[string, string]>) => (
+    <details className="nav-group" key={title}>
+      <summary onClick={(e) => closeOtherGroups(e.currentTarget.parentElement as HTMLElement)}>{title}</summary>
+      <div className="nav-submenu">
+        {links.map(([label, href]) => <Link href={href} key={href} onClick={closeMenu}>{label}</Link>)}
+      </div>
+    </details>
+  );
   return <header className="header"><div className="header-inner">
-    <Link href="/" className="brand" aria-label="Mifask Islamic Encyclopedia home" onClick={closeMenu}><span className="brand-mark" aria-hidden="true"><BookOpen size={20}/></span><span><strong>MIFASK</strong><small>ISLAMIC ENCYCLOPEDIA</small></span></Link>
+    <Link href="/" className="brand" aria-label="Mifask Islamic Encyclopedia home" onClick={closeMenu}>
+      <span className="brand-mark" aria-hidden="true"><BookOpen size={20}/></span>
+      <span><strong>MIFASK</strong><small>ISLAMIC ENCYCLOPEDIA</small></span>
+    </Link>
     <nav id="primary-navigation" aria-label="Primary navigation" className={'nav ' + (open ? 'nav-open' : '')}>
       <Link href="/" onClick={closeMenu}>Home</Link>
-      <details className="nav-group"><summary onClick={(e) => closeOtherGroups(e.currentTarget.parentElement as HTMLElement)}>Study</summary><div className="nav-submenu"><Link href="/explore" onClick={closeMenu}>Explore</Link><Link href="/learn" onClick={closeMenu}>Learn</Link><Link href="/assistant" onClick={closeMenu}>Study Assistant</Link><Link href="/search" onClick={closeMenu}>Advanced Search</Link><Link href="/dictionary" onClick={closeMenu}>Dictionary</Link><Link href="/knowledge-graph" onClick={closeMenu}>Knowledge Graph</Link><Link href="/saved" onClick={closeMenu}>Saved</Link></div></details>
-      <details className="nav-group"><summary onClick={(e) => closeOtherGroups(e.currentTarget.parentElement as HTMLElement)}>Qur’an & Hadith</summary><div className="nav-submenu"><Link href="/quran" onClick={closeMenu}>Qur’an Reader</Link><Link href="/category/quran" onClick={closeMenu}>Qur’an Topics</Link><Link href="/hadith" onClick={closeMenu}>Hadith</Link><Link href="/hadith/library" onClick={closeMenu}>Hadith Library</Link><Link href="/duas" onClick={closeMenu}>Qur’anic Supplications</Link><Link href="/adhkar" onClick={closeMenu}>Adhkar Library</Link></div></details>
-      <details className="nav-group"><summary onClick={(e) => closeOtherGroups(e.currentTarget.parentElement as HTMLElement)}>History</summary><div className="nav-submenu"><Link href="/category/prophets" onClick={closeMenu}>Prophets</Link><Link href="/companions" onClick={closeMenu}>Companions</Link><Link href="/seerah" onClick={closeMenu}>Seerah</Link><Link href="/category/fiqh" onClick={closeMenu}>Fiqh</Link></div></details>
-      <Link href="/toolkit" onClick={closeMenu}>Toolkit</Link><Link href="/reminders" onClick={closeMenu}>Daily Reminders</Link><Link href="/gallery" onClick={closeMenu}>Gallery</Link>
+      <Link href="/explore" onClick={closeMenu}>Explore</Link>
+      {group('Study', [['Learning Centre','/learn'],['Study Assistant','/assistant'],['Advanced Search','/search'],['Dictionary','/dictionary'],['Knowledge Graph','/knowledge-graph'],['Saved Items','/saved']])}
+      {group('Qur’an & Hadith', [['Qur’an Reader','/quran'],['Qur’an Topics','/category/quran'],['Hadith','/hadith'],['Hadith Library','/hadith/library'],['Qur’anic Supplications','/duas'],['Adhkar Library','/adhkar']])}
+      {group('History', [['Prophets','/category/prophets'],['Companions','/companions'],['Seerah','/seerah'],['Fiqh','/category/fiqh']])}
+      {group('Resources', [['Toolkit','/toolkit'],['Daily Reminders','/reminders'],['Creative Gallery','/gallery'],['Sources & Methodology','/sources']])}
     </nav>
-    <div className="header-actions"><Link className="search-shortcut" href="/search" aria-label="Open search"><Search size={17}/><span>Search</span></Link><button type="button" className="icon-button mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation">{open ? <X size={19}/> : <Menu size={19}/>}</button></div>
+    <div className="header-actions">
+      <Link className="search-shortcut" href="/search" aria-label="Open search"><Search size={17}/><span>Search</span></Link>
+      <button type="button" className="icon-button mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation">{open ? <X size={19}/> : <Menu size={19}/>}</button>
+    </div>
   </div></header>;
 }
