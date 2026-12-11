@@ -143,7 +143,12 @@ for (const requirement of requiredNavigation) {
   }
   const source = fs.readFileSync(requirement.file, 'utf8');
   for (const link of requirement.links) {
-    const found = source.includes('href="' + link + '"') || source.includes("href='" + link + "'");
+    // Navigation may be authored as direct href props or as route strings
+    // inside grouped menu data (for example ['Qur’an Reader', '/quran']).
+    const found = source.includes('href="' + link + '"') ||
+      source.includes("href='" + link + "'") ||
+      source.includes("'" + link + "'") ||
+      source.includes('"' + link + '"');
     if (!found) problems.push({ file: path.relative(root, requirement.file), href: link, pathname: 'required navigation link missing' });
   }
 }
