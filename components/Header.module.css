@@ -1,0 +1,17 @@
+/* Header alignment and current-page states */
+.navAligned{align-items:center!important}
+.navAligned>a{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 2px;line-height:1;white-space:nowrap}
+.navAligned>.nav-group{display:flex;align-items:center;height:42px;padding:0!important;margin:0;line-height:1}
+.navAligned>.nav-group>summary{display:flex;align-items:center;justify-content:center;height:42px;padding:0 2px!important;margin:0;line-height:1;white-space:nowrap}
+.navAligned>.nav-group>summary:after{display:inline-block;line-height:1;transform:translateY(1px)}
+.navAligned>.nav-group[open]>summary:after{transform:translateY(1px) rotate(180deg)}
+.navAligned>a[aria-current="page"],.navAligned>.nav-group>summary[data-active="true"]{color:#145343!important;position:relative}
+.navAligned>a[aria-current="page"]:after,.navAligned>.nav-group>summary[data-active="true"]:before{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:3px;background:#c6a75b}
+.navAligned>.nav-group>summary[data-active="true"]:before{bottom:2px}
+.navAligned .nav-submenu a[aria-current="page"]{background:#edf4ef;color:#145343;font-weight:700}
+@media(max-width:850px){
+ .navAligned>a{height:auto;min-height:42px;justify-content:flex-start;padding:10px 13px}
+ .navAligned>.nav-group{display:block;height:auto;padding:0!important}
+ .navAligned>.nav-group>summary{height:auto;min-height:42px;justify-content:space-between;padding:10px 13px!important}
+ .navAligned>a[aria-current="page"]:after,.navAligned>.nav-group>summary[data-active="true"]:before{left:13px;right:auto;bottom:5px;width:24px}
+}
