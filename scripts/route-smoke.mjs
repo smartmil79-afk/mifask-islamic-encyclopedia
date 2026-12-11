@@ -270,8 +270,8 @@ if (!fs.existsSync(hadithLibraryFile) || !fs.existsSync(hadithReaderFile) || !fs
     problems.push({ file: 'hadith-reader-smoke', href: 'collection availability labels', pathname: 'expected 2 local imports and 6 external-source collections' });
   }
   const requiredHadithMarkers = [
-    [hadithLibrarySource, 'local-copy availability notice', 'Muwatta Malik and Riyad as-Salihin are imported into MIFASK’s database'],
-    [hadithLibrarySource, 'planned local-import notice', 'Other collections are still being prepared for local imports.'],
+    [hadithLibrarySource, 'local-copy availability notice', 'Local imports: Muwatta Malik and Riyad as-Salihin.'],
+    [hadithLibrarySource, 'planned local-import notice', 'The other six collections are currently retrieved from external source APIs; they are not local imports.'],
     [hadithApiSource, 'explicit collection allowlist', 'const allowed = new Set(["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik","riyad"]);'],
     [hadithApiSource, 'local database branch for Malik and Riyad', 'if (book === "malik" || book === "riyad")'],
     [hadithApiSource, 'local Hadith table query', 'localDb.from("ie_hadiths")'],
