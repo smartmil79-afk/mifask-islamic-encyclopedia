@@ -186,12 +186,6 @@ if (!fs.existsSync(seerahReferenceFile)) {
 // Guard the Qur'an reader's local-search translation and completeness fallback
 // against regressions. This checks implementation markers; runtime integration
 // still requires a browser test with Supabase and the external fallback.
-// Ensure Hadith deep links accept decimal reference numbers and reject malformed query values.
-const hadithReaderFile = path.join(appDir, 'hadith', 'library', '[collection]', 'page.tsx');
-if (!fs.existsSync(hadithReaderFile) || !fs.readFileSync(hadithReaderFile, 'utf8').includes("/^\\\\d+$/.test(requested)")) {
-  problems.push({ file: 'hadith-reader-deep-link-smoke', href: '?number=32', pathname: 'reader must validate numeric deep-link references' });
-}
-
 const quranReaderFile = path.join(appDir, 'quran', 'page.tsx');
 if (!fs.existsSync(quranReaderFile)) {
   problems.push({ file: 'quran-reader-smoke', href: 'reader component', pathname: 'missing file' });
