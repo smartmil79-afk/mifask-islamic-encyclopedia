@@ -18,10 +18,57 @@ const topics=['All topics','Faith','Worship','Character','Transactions','Knowled
 export default function HadithLibrary(){
  const [query,setQuery]=useState('');
  const [topic,setTopic]=useState('All topics');
+ const [hadithQuery,setHadithQuery]=useState('');
+ const [hadithResults,setHadithResults]=useState<any[]>([]);
+ const [hadithLoading,setHadithLoading]=useState(false);
+ const [hadithError,setHadithError]=useState('');
+ const [unavailable,setUnavailable]=useState<string[]>([]);
+ async function searchAllHadith(e:React.FormEvent){
+  e.preventDefault(); const term=hadithQuery.trim(); if(!term)return;
+  setHadithLoading(true);setHadithError('');setHadithResults([]);setUnavailable([]);
+  const found:any[]=[];const failed:string[]=[];
+  for(let i=0;i<collections.length;i+=2){
+   const batch=collections.slice(i,i+2);
+   const settled=await Promise.allSettled(batch.map(async c=>{
+    const response=await fetch('/api/hadith?'+new URLSearchParams({book:c.id,q:term}));
+    const data=await response.json();
+    if(!response.ok)throw new Error(data?.error?.message||data?.error||'Source unavailable');
+    const rows=Array.isArray(data)?data:Array.isArray(data?.results)?data.results:Array.isArray(data?.hadiths)?data.hadiths:[];
+    return rows.map((record:any)=>({...record,collectionSlug:c.id,collectionName:c.name,sourceKind:c.id==='malik'||c.id==='riyad'?'MIFASK local import':'External source'}));
+   }));
+   settled.forEach((result,index)=>{if(result.status==='fulfilled')found.push(...result.value);else failed.push(batch[index].name);});
+  }
+  setHadithResults(found);setUnavailable(failed);
+  if(!found.length)setHadithError(failed.length?'No results returned; some collection sources were unavailable.':'No matching narrations found in the searched sources.');
+  setHadithLoading(false);
+ }
  const results=useMemo(()=>collections.filter(c=>(!query||[c.name,c.short,c.description,c.topics.join(' ')].join(' ').toLowerCase().includes(query.toLowerCase()))&&(topic==='All topics'||c.topics.includes(topic))),[query,topic]);
  return <main className="page-shell hadith-library-page">
   <section className="page-hero hadith-library-hero"><span className="section-kicker">MIFASK · Hadith Library</span><h1>Hadith Collection</h1><p>Explore the collections, study narrations with source details, and build a searchable library connected to Qur’anic references and Islamic topics.</p><div className="hadith-library-actions"><Link href="/hadith" className="button button-secondary">Citation & Reference Tools</Link><Link href="/search?type=hadith" className="button button-primary">Search MIFASK <ArrowRight size={15}/></Link></div></section>
   <div className="hadith-library-notice"><strong>Library development in progress</strong><p>Muwatta Malik and Riyad as-Salihin are imported into MIFASK’s database and their readers use local copies with source attribution. Other collections are still being prepared for local imports. Text, translations, and grading remain source-attributed and should be checked against editions.</p></div>
+  <section className="section hadith-library-section">
+   <div className="section-heading"><div><h2>Search all collections</h2><p className="muted">Search narration text and chapter metadata across the eight connected collections. Results may be partial when an external source is unavailable.</p></div></div>
+   <form className="hadith-library-controls" onSubmit={searchAllHadith}>
+    <label className="hadith-library-search"><Search size={17}/><input value={hadithQuery} onChange={e=>setHadithQuery(e.target.value)} placeholder="Search a topic, phrase, or Arabic text" aria-label="Search all Hadith collections"/></label>
+    <button className="button button-primary" type="submit" disabled={hadithLoading||!hadithQuery.trim()}>{hadithLoading?'Searching collections…':'Search all Hadith'}</button>
+   </form>
+   {hadithLoading&&<p className="muted" role="status">Searching in batches to reduce load on source providers…</p>}
+   {hadithError&&<div className="empty-state"><p>{hadithError}</p></div>}
+   {unavailable.length>0&&<p className="muted">Unavailable sources in this search: {unavailable.join(', ')}. Results below may be incomplete.</p>}
+   {hadithResults.length>0&&<div className="hadith-reader-list">{hadithResults.map((r:any,i:number)=>{
+    const number=r.number??r.hadith_number??r.hadithnumber??r.idInBook??'';
+    const arabic=r.arabic??r.text_ar??r.arabic_text??'';
+    const english=typeof r.english==='string'?r.english:typeof r.translation==='string'?r.translation:typeof r.text_en==='string'?r.text_en:'';
+    return <article className="hadith-reader-result" key={r.collectionSlug+'-'+number+'-'+i}>
+     <strong>{r.collectionName} · Reference {number||'not supplied'}</strong>
+     <p>{r.chapter_title||r.chapter?.title||r.book?.name||''}</p>
+     {arabic&&<p lang="ar" dir="rtl">{String(arabic).slice(0,220)}{String(arabic).length>220?'…':''}</p>}
+     {english&&<p>{english.slice(0,320)}{english.length>320?'…':''}</p>}
+     <small>{r.sourceKind} · {r.source_dataset||r.source_refs?.dataset||'Source attribution shown in reader'}</small>
+     <div><Link className="hadith-library-open" href={'/hadith/library/'+r.collectionSlug+(number?'?number='+encodeURIComponent(String(number)):'')}>Open in reader <ArrowRight size={14}/></Link></div>
+    </article>;
+   })}</div>}
+  </section>
   <section className="section hadith-library-section"><div className="section-heading"><div><h2>Browse collections</h2><p className="muted">Choose a collection to view its planned organization and availability.</p></div></div>
    <div className="hadith-library-controls"><label className="hadith-library-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collection or topic" aria-label="Search collections"/></label><label className="hadith-library-topic">Topic<select value={topic} onChange={e=>setTopic(e.target.value)}>{topics.map(t=><option key={t}>{t}</option>)}</select></label></div>
    <div className="hadith-library-grid">{results.map(c=><article className="hadith-library-card" key={c.id}><div className="hadith-library-card-top"><span className="hadith-library-icon"><BookOpen size={19}/></span><span className="hadith-library-status">{c.status}</span></div><div className="hadith-library-arabic" lang="ar" dir="rtl">{c.short}</div><h3>{c.name}</h3><p>{c.description}</p><div className="hadith-library-tags">{c.topics.slice(0,4).map(t=><span key={t}>{t}</span>)}</div><Link className="hadith-library-open" href={'/hadith/library/'+c.id} aria-label={'Open '+c.name+' collection'}>Collection reader <ArrowRight size={14}/></Link></article>)}</div>
