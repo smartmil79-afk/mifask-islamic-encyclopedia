@@ -265,9 +265,9 @@ if (!fs.existsSync(hadithLibraryFile) || !fs.existsSync(hadithReaderFile) || !fs
   const hadithReaderSource = fs.readFileSync(hadithReaderFile, 'utf8');
   const hadithApiSource = fs.readFileSync(hadithApiFile, 'utf8');
   const availableCollections = (hadithLibrarySource.match(/status:'Available'/g) || []).length;
-  const plannedCollections = (hadithLibrarySource.match(/status:'Planned'/g) || []).length;
-  if (availableCollections !== 2 || plannedCollections !== 6) {
-    problems.push({ file: 'hadith-reader-smoke', href: 'collection availability labels', pathname: 'expected 2 available local collections and 6 planned local imports' });
+  const externalCollections = (hadithLibrarySource.match(/status:'External source'/g) || []).length;
+  if (availableCollections !== 2 || externalCollections !== 6) {
+    problems.push({ file: 'hadith-reader-smoke', href: 'collection availability labels', pathname: 'expected 2 local imports and 6 external-source collections' });
   }
   const requiredHadithMarkers = [
     [hadithLibrarySource, 'local-copy availability notice', 'Muwatta Malik and Riyad as-Salihin are imported into MIFASK’s database'],
