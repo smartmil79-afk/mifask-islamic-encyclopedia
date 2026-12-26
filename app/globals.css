@@ -658,3 +658,35 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(222,211,171,.14),transpare
 @media(prefers-reduced-motion:reduce){
  .hadith-library-card{transition:none}
 }
+
+
+/* Hisnul Muslim reader — embedded external collection with clear provenance */
+.adhkar-page{max-width:1320px;padding-bottom:76px}
+.adhkar-hero{padding:64px 0 38px}
+.adhkar-hero h1{font-size:clamp(42px,5.2vw,62px);margin:13px 0 4px}
+.adhkar-hero>p:first-of-type{font-family:'Noto Naskh Arabic',serif;font-size:25px;color:var(--green2);margin:0 0 8px}
+.adhkar-hero>p:last-of-type{max-width:720px}
+.adhkar-reader-section{margin:12px 0 34px;border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden;box-shadow:0 12px 34px rgba(20,57,45,.055)}
+.adhkar-reader-heading{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 28px;background:linear-gradient(120deg,#edf4ed,#f8f8f1);border-bottom:1px solid var(--line)}
+.adhkar-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:700;color:#9b8750}
+.adhkar-reader-heading h2,.adhkar-source-panel h2{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin:8px 0}
+.adhkar-reader-heading p{font-size:13px;line-height:1.7;color:var(--muted);margin:0;max-width:700px}
+.adhkar-open-source{flex:0 0 auto;padding:12px 16px;border:1px solid #cbd9ce;border-radius:99px;color:var(--green2);font-size:12px;font-weight:700;background:#fff}
+.adhkar-embed-frame{height:min(1050px,78vh);min-height:720px;background:#fff}
+.adhkar-embed-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.adhkar-embed-fallback{padding:13px 22px;margin:0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.adhkar-embed-fallback a{color:var(--green2);font-weight:700;text-decoration:underline}
+.adhkar-source-panel{padding:24px 27px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.adhkar-source-panel h2{margin-top:0}
+.adhkar-source-panel p{font-size:12px;line-height:1.8;color:var(--muted);margin:10px 0}
+.adhkar-related-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.adhkar-related-links a{font-size:12px;font-weight:700;color:var(--green2);padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+@media(max-width:700px){
+ .adhkar-hero{padding:42px 0 25px}
+ .adhkar-reader-heading{align-items:flex-start;flex-direction:column;padding:20px}
+ .adhkar-reader-heading h2{font-size:23px}
+ .adhkar-embed-frame{height:78vh;min-height:650px}
+ .adhkar-source-panel{padding:19px}
+}
+html[data-theme="dark"] .adhkar-reader-heading{background:#1d3027}
+html[data-theme="dark"] .adhkar-open-source{background:#182620;border-color:#3a5545}
