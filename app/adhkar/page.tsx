@@ -28,9 +28,10 @@ export default function AdhkarPage() {
 
       <section className="section">
         <div className="source-notice">
-          <strong>Publication and attribution</strong>
-          <p>The collection is attributed to Shaykh Sa‘eed ibn ‘Ali ibn Wahf al-Qahtani. Arabic text will be preserved without alteration. English translations and audio remain on their respective external sources unless redistribution permissions are confirmed.</p>
-          <p>The previously reconciled 34-record dataset remains separate and is not represented as the complete Hisnul Muslim collection. Source matching does not constitute independent scholarly verification.</p>
+          <strong>Source and editorial review</strong>
+          <p>The 34 previously stored records were reconciled against a pinned upstream dataset. The upstream distinction between entries intended for the morning, the evening, or both is preserved: 16 entries are for both periods, 10 are morning-only, and 8 are evening-only. Existing metadata snapshots have been retained.</p>
+          <p>The upstream repository declares an MIT licence, but a repository-level licence does not by itself establish redistribution rights for every underlying text, translation, or external audio asset. Arabic text from Hisnul Muslim will be preserved without alteration; English translations and audio remain on their respective external sources unless redistribution permissions are confirmed.</p>
+          <p>Adhkar entries are not displayed on this page yet. The 34-record dataset is separate and is not represented as the complete Hisnul Muslim collection. Source matching does not constitute independent scholarly verification. No entry is presented as independently scholarly verified; wording, source citations, and grading statements remain pending qualified review.</p>
           <div className="article-source-links">
             <Link href="/duas">Open Qur’anic Supplications</Link>
             <Link href="/quran">Open Qur’an Reader</Link>
