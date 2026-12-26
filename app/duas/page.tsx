@@ -56,15 +56,6 @@ export default async function QuraniSupplicationsPage() {
         <p>Selected verses containing supplications, preserved from MIFASK’s local Qur’an dataset with source edition metadata.</p>
       </header>
       <section className="section">
-        <div className="source-notice">
-          <strong>Source and review status</strong>
-          <p>The Arabic text and English translation are copied unchanged from the local Qur’an dataset. The selection and titles are reference labels; all entries are pending editorial review. No transliteration has been added because a reviewed source has not yet been cleared.</p>
-          <p>English edition: QuranEnc — English Saheeh, Noor International Center, version 1.1.2. QuranEnc’s republishing terms require unchanged text, source/publisher and version attribution, updates when revised, and no inappropriate advertisements alongside the translation.</p>
-          <div className="article-source-links">
-            <a href="https://quranenc.com/en/browse/english_saheeh" target="_blank" rel="noopener noreferrer">QuranEnc source & edition terms ↗</a>
-            <Link href="/quran">Open Qur’an Reader</Link>
-          </div>
-        </div>
         {error ? (
           <div className="empty-state"><h2>Supplication index unavailable</h2><p>The database could not return the records. Please try again later.</p></div>
         ) : rows.length ? (
