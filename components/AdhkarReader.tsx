@@ -24,7 +24,8 @@ function safeAudio(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' ? url.toString() : null;
+    const ownStorage = url.protocol === 'https:' && url.hostname === 'honsqapwikfghoubwhcf.supabase.co' && url.pathname.startsWith('/storage/v1/object/public/adhkar-audio/');
+    return ownStorage ? url.toString() : null;
   } catch { return null; }
 }
 
