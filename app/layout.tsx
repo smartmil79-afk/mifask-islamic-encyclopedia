@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './phase15-refinements.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollMotion from '@/components/ScrollMotion';
