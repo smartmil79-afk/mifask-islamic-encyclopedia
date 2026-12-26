@@ -35,8 +35,13 @@ export default function AdhkarReader({ records, error }: { records: Adhkar[]; er
   const [expanded, setExpanded] = useState<string | null>(null);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const filtered = useMemo(() => records.filter((item) => {
-    const category = (item.category || '').toLowerCase();
-    const periodMatch = period === 'all' || category.includes(period);
+    const classification = item.metadata?.phase17_source_classification as
+      | { source_type_label?: string }
+      | undefined;
+    const sourceType = (classification?.source_type_label || '').toLowerCase();
+    const periodMatch = period === 'all' ||
+      (period === 'morning' && (sourceType === 'morning_only' || sourceType === 'both_morning_and_evening')) ||
+      (period === 'evening' && (sourceType === 'evening_only' || sourceType === 'both_morning_and_evening'));
     const needle = query.trim().toLowerCase();
     const searchMatch = !needle || [item.title, item.arabic, item.transliteration, textValue(item.translations?.en)].some((v) => (v || '').toLowerCase().includes(needle));
     return periodMatch && searchMatch;
@@ -57,12 +62,21 @@ export default function AdhkarReader({ records, error }: { records: Adhkar[]; er
       {error ? <div className="empty-state"><h2>Adhkar library temporarily unavailable</h2><p>MIFASK could not reach its content database. Please try again later.</p></div> : filtered.length ? <div className="adhkar-record-list">
         {filtered.map((item,index) => {
           const translation = textValue(item.translations?.en);
-          const audio = item.metadata?.audio_urls && typeof item.metadata.audio_urls === 'object' ? item.metadata.audio_urls as Record<string, unknown> : {};
-          const arabicAudio = safeAudio(audio.ar || audio.arabic);
-          const englishAudio = safeAudio(audio.en || audio.english);
+          // Current rows store one legacy audio_url field. It is usually an
+          // externally hosted Arabic recitation, so safeAudio deliberately
+          // rejects it. Only future MIFASK-owned storage URLs may play.
+          const audio = item.metadata?.audio_urls && typeof item.metadata.audio_urls === 'object'
+            ? item.metadata.audio_urls as Record<string, unknown>
+            : {};
+          const arabicAudio = safeAudio(audio.ar || audio.arabic || item.metadata?.audio_url);
+          const englishAudio = safeAudio(audio.en || audio.english || item.metadata?.audio_url_en);
           const source = item.source_refs && Object.keys(item.source_refs).length ? JSON.stringify(item.source_refs) : '';
           return <article className="adhkar-record" key={item.id}>
-            <div className="adhkar-record-top"><span className="adhkar-index">{String(index+1).padStart(2,'0')}</span><span className="adhkar-category">{item.category || 'Supplication'}</span><button type="button" className="adhkar-bookmark" aria-pressed={bookmarks.includes(item.id)} onClick={()=>setBookmarks(old=>old.includes(item.id)?old.filter(x=>x!==item.id):[...old,item.id])}>{bookmarks.includes(item.id)?'★ Saved':'☆ Save'}</button></div>
+            <div className="adhkar-record-top"><span className="adhkar-index">{String(index+1).padStart(2,'0')}</span><span className="adhkar-category">{(() => {
+                const classification = item.metadata?.phase17_source_classification as { source_type_label?: string } | undefined;
+                const label = classification?.source_type_label;
+                return label === 'both_morning_and_evening' ? 'Morning & evening' : label === 'morning_only' ? 'Morning' : label === 'evening_only' ? 'Evening' : 'Supplication';
+              })()}</span><button type="button" className="adhkar-bookmark" aria-pressed={bookmarks.includes(item.id)} onClick={()=>setBookmarks(old=>old.includes(item.id)?old.filter(x=>x!==item.id):[...old,item.id])}>{bookmarks.includes(item.id)?'★ Saved':'☆ Save'}</button></div>
             <h2>{item.title}</h2>
             {item.arabic && <p className="adhkar-arabic-text" lang="ar" dir="rtl">{item.arabic}</p>}
             {item.transliteration && <p className="adhkar-transliteration">{item.transliteration}</p>}
