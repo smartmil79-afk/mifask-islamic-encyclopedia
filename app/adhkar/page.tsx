@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Adhkar Library | MIFASK Islamic Encyclopedia',
-  description: 'The MIFASK Adhkar library is being held for source-rights and scholarly review before publication.',
+  title: 'Hisnul Muslim | Adhkar Library | MIFASK Islamic Encyclopedia',
+  description: 'Browse Hisnul Muslim supplications with Arabic text, English translation, repetition guidance and externally hosted audio.',
 };
 
 export default function AdhkarPage() {
@@ -10,16 +10,27 @@ export default function AdhkarPage() {
     <main className="page-shell">
       <header className="page-hero">
         <span className="section-kicker">MIFASK · Daily Remembrance</span>
-        <h1>Adhkar Library</h1>
-        <p>A carefully sourced library of daily remembrance is being prepared for publication.</p>
+        <h1>Hisnul Muslim</h1>
+        <p>Fortress of the Muslim — daily supplications and remembrance compiled by Shaykh Sa‘eed ibn ‘Ali ibn Wahf al-Qahtani.</p>
       </header>
 
       <section className="section">
         <div className="source-notice">
-          <strong>Source and editorial review in progress</strong>
-          <p>The 34 stored records have been reconciled against the pinned upstream dataset. The upstream distinction between entries intended for the morning, the evening, or both is now preserved: 16 entries are for both periods, 10 are morning-only, and 8 are evening-only. Existing metadata snapshots have been retained.</p>
-          <p>The upstream repository declares an MIT licence, but a repository-level licence does not by itself establish redistribution rights for every underlying text, translation, or external audio asset. The rights and attribution of the underlying materials still require review.</p>
-          <p>Adhkar entries are not displayed on this page yet. Source matching and classification reconciliation do not amount to scholarly verification. No entry is presented as independently scholarly verified; the wording, source citations, and grading statements remain pending qualified review.</p>
+          <strong>Read and listen to Hisnul Muslim</strong>
+          <p>Use the external reader below to browse the collection with Arabic supplication text, English translation, repetition guidance and individual audio recitations. Audio is streamed from the external provider; MIFASK does not copy or host those recordings.</p>
+          <div className="article-source-links">
+            <a href="https://ummi.mg/en/hisnul-muslim/" target="_blank" rel="noopener noreferrer">Open Hisnul Muslim reader and audio</a>
+            <a href="https://hisnulmuslim.org/" target="_blank" rel="noopener noreferrer">Original Hisnul Muslim source</a>
+          </div>
+          <p><strong>Audio language note:</strong> The external reader confirms individual audio recitations and English translations. It does not clearly document a separate spoken-English track for every supplication. Please use its audio controls for the available recitation; MIFASK will not label a recording as English narration unless that is verified.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="source-notice">
+          <strong>Publication and attribution</strong>
+          <p>The collection is attributed to Shaykh Sa‘eed ibn ‘Ali ibn Wahf al-Qahtani. Arabic text will be preserved without alteration. English translations and audio remain on their respective external sources unless redistribution permissions are confirmed.</p>
+          <p>The previously reconciled 34-record dataset remains separate and is not represented as the complete Hisnul Muslim collection. Source matching does not constitute independent scholarly verification.</p>
           <div className="article-source-links">
             <Link href="/duas">Open Qur’anic Supplications</Link>
             <Link href="/quran">Open Qur’an Reader</Link>
