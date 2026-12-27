@@ -54,6 +54,7 @@ export default async function QuraniSupplicationsPage() {
         <span className="section-kicker">MIFASK · Qur’an Reader</span>
         <h1>Qur’anic Supplications</h1>
         <p>Selected verses containing supplications, preserved from MIFASK’s local Qur’an dataset with source edition metadata.</p>
+        <p className="muted">English translation attribution: QuranEnc — English Saheeh, Noor International Center, version 1.1.2.</p>
       </header>
       <section className="section">
         {error ? (
