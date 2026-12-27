@@ -39,7 +39,7 @@ export default function SIChatbot() {
         {!response && <div className="si-suggestions">{suggestions.map(item => <button key={item} type="button" onClick={() => ask(item)}>{item}</button>)}</div>}
         {loading && <p className="si-loading">Searching MIFASK’s library and trusted sources…</p>}
         {response && <>
-          <p className="si-note">{response.note}</p>
+          <p className="si-note">{response.note}</p>{response.answer && <section className="si-answer-card"><strong>Answer</strong><p>{response.answer}</p></section>}
           {response.results.map((item, index) => <article className="si-result" key={item.kind + item.title + index}>
             <div className="si-result-meta"><span>{item.source}</span>{item.grade && <span>{item.grade}</span>}</div>
             <h3>{item.title}</h3>
