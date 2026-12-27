@@ -28,9 +28,22 @@ function expand(q: string) {
   return [...terms].slice(0, 8);
 }
 function flatten(value: any): string {
-  if (typeof value === "string") return value;
-  if (Array.isArray(value)) return value.map(flatten).join(" ");
-  if (value && typeof value === "object") return Object.values(value).map(flatten).join(" ");
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && typeof parsed.text === "string") return parsed.text;
+        return flatten(parsed);
+      } catch { return value; }
+    }
+    return value;
+  }
+  if (Array.isArray(value)) return value.map(flatten).filter(Boolean).join(" ");
+  if (value && typeof value === "object") {
+    if (typeof value.text === "string") return value.text;
+    return Object.values(value).map(flatten).filter(Boolean).join(" ");
+  }
   return "";
 }
 function score(text: string, terms: string[]) {
@@ -88,25 +101,22 @@ export async function POST(request: Request) {
     if (db) {
       const queryTerms = [...new Set(terms.flatMap(term => term.toLowerCase().split(/\s+/)).filter(term => term.length >= 3))].slice(0, 8);
       const safePattern = (term: string) => "%" + term.replace(/[\\%_]/g, "") + "%";
-      const [articleResult, verseResults, hadithResults] = await Promise.all([
+      const englishFilter = queryTerms.map(term => `translations->>en.ilike.${safePattern(term)}`).join(",");
+      const arabicFilter = queryTerms.map(term => `arabic.ilike.${safePattern(term)}`).join(",");
+      const [articleResult, verseEnglish, verseArabic, hadithEnglish, hadithArabic] = await Promise.all([
         db.from("ie_articles").select("title,summary,slug,content,tags,status").in("status", ["published", "verified"]).limit(250),
-        Promise.all(queryTerms.map(async term => {
-          const pattern = safePattern(term);
-          const [english, arabic] = await Promise.all([
-            db!.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").ilike("translations->>en", pattern).limit(8),
-            db!.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").ilike("arabic", pattern).limit(5),
-          ]);
-          return [...(english.data || []), ...(arabic.data || [])];
-        })),
-        Promise.all(queryTerms.map(async term => {
-          const pattern = safePattern(term);
-          const [english, arabic] = await Promise.all([
-            db!.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").ilike("translations->>en", pattern).limit(8),
-            db!.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").ilike("arabic", pattern).limit(5),
-          ]);
-          return [...(english.data || []), ...(arabic.data || [])];
-        })),
+        db.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").or(englishFilter).limit(100),
+        db.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").or(arabicFilter).limit(50),
+        db.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").or(englishFilter).limit(100),
+        db.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").or(arabicFilter).limit(50),
       ]);
+      for (const result of [articleResult, verseEnglish, verseArabic, hadithEnglish, hadithArabic]) {
+        if (result.error) console.error("ASKSi source query failed", result.error.message);
+      }
+      const verseRows = [...(verseEnglish.data || []), ...(verseArabic.data || [])];
+      const hadithRows = [...(hadithEnglish.data || []), ...(hadithArabic.data || [])];
+      const verseResults = [verseRows];
+      const hadithResults = [hadithRows];
 
       for (const rows of verseResults) for (const verse of rows) {
         const translation = flatten(verse.translations);
