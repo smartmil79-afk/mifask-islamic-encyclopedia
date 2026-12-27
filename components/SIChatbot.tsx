@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 type Result = { kind: string; title: string; text: string; url: string; source: string; reference?: string; grade?: string; attribution?: string };
-type SearchResponse = { mode: string; results: Result[]; note: string; externalSearch?: { label: string; url: string }[]; error?: string };
+type SearchResponse = { mode: string; answer?: string; results: Result[]; note: string; externalSearch?: { label: string; url: string }[]; error?: string };
 
 const suggestions = ["How do I perform wudu?", "What is salah?", "What nullifies fasting?", "What does the Qur’an say about kindness?"];
 
