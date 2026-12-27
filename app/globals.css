@@ -383,3 +383,23 @@ html[data-theme="dark"] .verification-unverified{background:#3a3020;border-color
 .arabic-audio-button-stop{background:#8b3a3a;border-color:#8b3a3a;color:#fff;}
 
 .arabic-audio-button-story{width:100%;font-weight:800;letter-spacing:.01em;}
+
+
+/* ASKSi source-grounded answer cards */
+.si-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.si-suggestions button,.si-ask-again{border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:999px;padding:8px 11px;font-size:11px;text-align:left}
+.si-suggestions button:hover,.si-ask-again:hover{border-color:var(--green);color:var(--green)}
+.si-note{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.si-answer-card{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:12px;padding:12px;margin:0 0 12px}
+.si-answer-card strong{font-size:12px;color:var(--green)}
+.si-answer-card p{font-size:12px;line-height:1.65;margin:6px 0 0}
+.si-result{border:1px solid var(--line);border-radius:12px;padding:11px;margin:9px 0;background:var(--surface)}
+.si-result-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}
+.si-result h3{font-size:12px;margin:7px 0}
+.si-result-text{font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+.si-result small{display:block;color:var(--muted);font-size:10px}
+.si-result a,.si-external a{display:inline-block;color:var(--green);font-size:11px;font-weight:700;margin-top:7px;text-decoration:underline}
+.si-attribution{font-size:10px;color:var(--muted);margin:4px 0}
+.si-external{display:grid;gap:5px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.si-external strong{font-size:11px}
+.si-loading{font-size:12px;color:var(--muted)}
