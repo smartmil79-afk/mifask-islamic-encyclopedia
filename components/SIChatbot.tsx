@@ -20,9 +20,16 @@ export default function SIChatbot() {
     setResponse(null);
     try {
       const res = await fetch("/api/asksi", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: prompt }) });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Search unavailable");
-      setResponse(data);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "ASKSi search is temporarily unavailable. Please try again.");
+      if (!data || !Array.isArray(data.results)) throw new Error("ASKSi received an incomplete search response. Please try again.");
+      setResponse({
+        mode: typeof data.mode === "string" ? data.mode : "site",
+        answer: typeof data.answer === "string" ? data.answer : undefined,
+        results: data.results,
+        note: typeof data.note === "string" ? data.note : "Search completed. Review the source references below.",
+        externalSearch: Array.isArray(data.externalSearch) ? data.externalSearch : undefined,
+      });
     } catch (error) {
       setResponse({ mode: "error", results: [], note: error instanceof Error ? error.message : "ASKSi could not search right now." });
     } finally { setLoading(false); }
