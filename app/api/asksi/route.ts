@@ -125,7 +125,7 @@ export async function POST(request: Request) {
       for (const rows of hadithResults) for (const hadith of rows) {
         const translation = flatten(hadith.translations);
         if (!translation && !hadith.arabic) continue;
-        hits.push({ kind: "hadith", title: (hadith.collection_key || "Hadith") + " · " + (hadith.hadith_number || "Reference pending"), text: [hadith.arabic, translation].filter(Boolean).join("\\n"), url: "/hadith/library/" + encodeURIComponent(hadith.collection_key || ""), source: "MIFASK Hadith collection", reference: hadith.book_number ? "Book " + hadith.book_number : undefined, grade: hadith.grading || undefined });
+        hits.push({ kind: "hadith", title: (hadith.collection_key || "Hadith") + " · " + (hadith.hadith_number || "Reference pending"), text: [hadith.arabic, translation].filter(Boolean).join("\\n"), url: "/hadith/library/" + encodeURIComponent(hadith.collection_key || ""), source: "MIFASK Hadith collection", reference: hadith.book_number ? "Book " + hadith.book_number : undefined, grade: typeof hadith.grading === "string" ? hadith.grading : flatten(hadith.grading) || undefined });
       }
       for (const article of articleResult.data || []) {
         const content = flatten(article.content);
