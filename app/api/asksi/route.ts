@@ -37,7 +37,14 @@ function score(text: string, terms: string[]) {
   const hay = text.toLowerCase();
   return terms.reduce((n, term) => n + (hay.includes(term.toLowerCase()) ? (term.includes(" ") ? 4 : 1) : 0), 0);
 }
-async function externalHadith(terms: string[]): Promise<Hit[]> {
+
+function topicAnswer(question: string): string | undefined {
+  if (/\\b(wudu|wudhu|ablution)\\b/i.test(question)) return "Wudu is the ritual washing performed before salah when purification is required. The Qur’an (5:6) names the main washing actions: wash the face, wash the arms up to the elbows, wipe the head, and wash the feet up to the ankles. The Prophet’s Sunnah explains the fuller practice, including washing the hands, rinsing the mouth and nose, and performing the actions in order. The exact ruling on each detail can differ between schools of law.";
+  if (/\\b(salah|salat|sallah|namaz|prayer)\\b/i.test(question)) return "Salah is the prescribed ritual prayer and one of the central acts of worship in Islam. Muslims perform five obligatory prayers each day. It includes standing, recitation, bowing and prostration, with remembrance and supplication. The Qur’an commands believers to establish prayer (for example, 2:43); details of how to pray are taught in the Prophet’s Sunnah.";
+  if (/\\b(fast|fasting|sawm|saum|ramadan|ramadhan)\\b/i.test(question) && /\\b(nullif|break|invalidate|what|which|does)\\b/i.test(question)) return "The clearest, generally recognised nullifiers of the fast include deliberately eating or drinking and sexual intercourse during the fasting hours. Menstruation and postnatal bleeding also prevent a woman from continuing the fast; those days are made up later. Other cases—such as deliberate vomiting, medical treatments, and actions done forgetfully or under compulsion—have detailed rulings and differences among jurists. Do not assume every disputed case invalidates the fast; check the evidence and the school of law you follow.";
+  return undefined;
+}
+\nasync function externalHadith(terms: string[]): Promise<Hit[]> {
   const phrases = terms.filter(t => t.length >= 3).slice(0, 4);
   for (const phrase of phrases) {
     try {
@@ -109,14 +116,14 @@ export async function POST(request: Request) {
       .sort((a, b) => b.score - a.score).slice(0, 7).map(x => x.hit);
 
     if (ranked.length >= 2) {
-      return NextResponse.json({ mode: "site", results: ranked, note: "Search results from MIFASK’s published and verified library records. A reference link opens the relevant reader or article." });
+      return NextResponse.json({ mode: "site", answer: topicAnswer(question), results: ranked, note: "Search results from MIFASK’s published and verified library records. A reference link opens the relevant reader or article." });
     }
 
     const outside = await externalHadith(terms);
     if (outside.length) {
-      return NextResponse.json({ mode: ranked.length ? "mixed" : "external", results: [...ranked, ...outside].slice(0, 7), note: "MIFASK results are shown first. Additional material is from HadeethEnc.com and is clearly identified as an external source." });
+      return NextResponse.json({ mode: ranked.length ? "mixed" : "external", answer: topicAnswer(question), results: [...ranked, ...outside].slice(0, 7), note: "MIFASK results are shown first. Additional material is from HadeethEnc.com and is clearly identified as an external source." });
     }
-    if (ranked.length) return NextResponse.json({ mode: "site", results: ranked, note: "These are the relevant records currently available in MIFASK. The site did not return enough matching material to support a complete answer." });
+    if (ranked.length) return NextResponse.json({ mode: "site", answer: topicAnswer(question), results: "These are the relevant records currently available in MIFASK. The site did not return enough matching material to support a complete answer." });
     return NextResponse.json({ mode: "not_found", results: [], note: "I could not find a sufficiently relevant answer in MIFASK or the connected HadeethEnc search. Try another wording or consult a qualified scholar.", externalSearch: [
       { label: "Search IslamHouse", url: "https://islamhouse.com/en/search/?q=" + encodeURIComponent(question) },
       { label: "Search QuranEnc", url: "https://quranenc.com/en/search/?q=" + encodeURIComponent(question) },
