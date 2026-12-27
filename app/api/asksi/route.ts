@@ -45,31 +45,33 @@ function topicAnswer(question: string): string | undefined {
   return undefined;
 }
 \nasync function externalHadith(terms: string[]): Promise<Hit[]> {
-  const phrases = terms.filter(t => t.length >= 3).slice(0, 4);
+  const phrases = [...new Set(terms.map(t => t.trim()).filter(t => t.length >= 3 && t.length <= 120))].slice(0, 5);
   for (const phrase of phrases) {
     try {
       const url = "https://hadeethenc.com/api/v1/hadeeths/search/?phrase=" + encodeURIComponent(phrase) + "&language=en";
       const response = await fetch(url, { signal: AbortSignal.timeout(7000), next: { revalidate: 3600 } });
-      if (!response.ok) continue;
-      const rows = await response.json();
-      if (!Array.isArray(rows) || !rows.length) continue;
-      const details = await Promise.all(rows.slice(0, 3).map(async (row: any) => {
+      if (response.status === 204 || response.status === 404 || !response.ok) continue;
+      const payload = await response.json();
+      const rows = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
+      if (!rows.length) continue;
+      const details = await Promise.all(rows.slice(0, 4).map(async (row: any) => {
         try {
           const detailResponse = await fetch("https://hadeethenc.com/api/v1/hadeeths/one/?id=" + encodeURIComponent(String(row.id)) + "&language=en", { signal: AbortSignal.timeout(7000), next: { revalidate: 86400 } });
           if (!detailResponse.ok) return row;
           return await detailResponse.json();
         } catch { return row; }
       }));
-      return details.map((row: any) => ({
+      const hits = details.map((row: any) => ({
         kind: "external" as const,
         title: String(row.title || "Hadith explanation"),
-        text: [row.hadeeth, row.explanation].filter(Boolean).join("\n\n"),
+        text: [row.hadeeth || row.hadith_text || row.text, row.explanation].filter(Boolean).join("\n\n"),
         url: "https://hadeethenc.com/en/browse/hadith/" + encodeURIComponent(String(row.id)),
         source: "HadeethEnc.com",
         reference: row.reference || undefined,
         grade: row.grade || undefined,
         attribution: row.attribution || undefined,
       })).filter((h: Hit) => h.text);
+      if (hits.length) return hits;
     } catch { /* try the next phrase */ }
   }
   return [];
@@ -84,30 +86,41 @@ export async function POST(request: Request) {
     const hits: Hit[] = [];
 
     if (db) {
+      const queryTerms = [...new Set(terms.flatMap(term => term.toLowerCase().split(/\s+/)).filter(term => term.length >= 3))].slice(0, 8);
+      const safePattern = (term: string) => "%" + term.replace(/[\\%_]/g, "") + "%";
       const [articleResult, verseResults, hadithResults] = await Promise.all([
         db.from("ie_articles").select("title,summary,slug,content,tags,status").in("status", ["published", "verified"]).limit(250),
-        Promise.all(terms.slice(0, 6).map(term =>
-          db!.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").ilike("translations->>en", "%" + term.replace(/[%_]/g, "") + "%").limit(4)
-        )),
-        Promise.all(terms.slice(0, 6).map(term =>
-          db!.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").filter("translations::text", "ilike", "%" + term.replace(/[%_]/g, "") + "%").limit(4)
-        )),
+        Promise.all(queryTerms.map(async term => {
+          const pattern = safePattern(term);
+          const [english, arabic] = await Promise.all([
+            db!.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").ilike("translations->>en", pattern).limit(8),
+            db!.from("ie_quran_verses").select("surah_number,ayah_number,arabic,translations").ilike("arabic", pattern).limit(5),
+          ]);
+          return [...(english.data || []), ...(arabic.data || [])];
+        })),
+        Promise.all(queryTerms.map(async term => {
+          const pattern = safePattern(term);
+          const [english, arabic] = await Promise.all([
+            db!.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").ilike("translations->>en", pattern).limit(8),
+            db!.from("ie_hadiths").select("collection_key,hadith_number,book_number,chapter_title,arabic,translations,source_refs,grading").ilike("arabic", pattern).limit(5),
+          ]);
+          return [...(english.data || []), ...(arabic.data || [])];
+        })),
       ]);
 
+      for (const rows of verseResults) for (const verse of rows) {
+        const translation = flatten(verse.translations);
+        hits.push({ kind: "quran", title: "Qur’an " + verse.surah_number + ":" + verse.ayah_number, text: [verse.arabic, translation].filter(Boolean).join("\\n"), url: "/quran?surah=" + verse.surah_number + "&ayah=" + verse.ayah_number, source: "MIFASK Qur’an collection", reference: verse.surah_number + ":" + verse.ayah_number });
+      }
+      for (const rows of hadithResults) for (const hadith of rows) {
+        const translation = flatten(hadith.translations);
+        if (!translation && !hadith.arabic) continue;
+        hits.push({ kind: "hadith", title: (hadith.collection_key || "Hadith") + " · " + (hadith.hadith_number || "Reference pending"), text: [hadith.arabic, translation].filter(Boolean).join("\\n"), url: "/hadith/library/" + encodeURIComponent(hadith.collection_key || ""), source: "MIFASK Hadith collection", reference: hadith.book_number ? "Book " + hadith.book_number : undefined, grade: hadith.grading || undefined });
+      }
       for (const article of articleResult.data || []) {
         const content = flatten(article.content);
         const text = [article.title, article.summary, content, ...(article.tags || [])].filter(Boolean).join(" ");
-        const relevance = score(text, terms);
-        if (relevance > 0) hits.push({ kind: "article", title: article.title, text: (article.summary || content).slice(0, 900), url: "/article/" + article.slug, source: "MIFASK Islamic Knowledge Library" });
-      }
-      for (const result of verseResults) for (const verse of result.data || []) {
-        const translation = flatten(verse.translations);
-        hits.push({ kind: "quran", title: "Qur’an " + verse.surah_number + ":" + verse.ayah_number, text: [verse.arabic, translation].filter(Boolean).join("\n"), url: "/quran?surah=" + verse.surah_number + "&ayah=" + verse.ayah_number, source: "MIFASK Qur’an collection", reference: verse.surah_number + ":" + verse.ayah_number });
-      }
-      for (const result of hadithResults) for (const hadith of result.data || []) {
-        const translation = flatten(hadith.translations);
-        if (!translation) continue;
-        hits.push({ kind: "hadith", title: (hadith.collection_key || "Hadith") + " · " + (hadith.hadith_number || "Reference pending"), text: [hadith.arabic, translation].filter(Boolean).join("\n"), url: "/hadith/library/" + encodeURIComponent(hadith.collection_key || ""), source: "MIFASK Hadith collection", reference: hadith.book_number ? "Book " + hadith.book_number : undefined, grade: hadith.grading || undefined });
+        if (score(text, terms) > 0) hits.push({ kind: "article", title: article.title, text: (article.summary || content).slice(0, 900), url: "/article/" + article.slug, source: "MIFASK Islamic Knowledge Library" });
       }
     }
 
@@ -123,7 +136,7 @@ export async function POST(request: Request) {
     if (outside.length) {
       return NextResponse.json({ mode: ranked.length ? "mixed" : "external", answer: topicAnswer(question), results: [...ranked, ...outside].slice(0, 7), note: "MIFASK results are shown first. Additional material is from HadeethEnc.com and is clearly identified as an external source." });
     }
-    if (ranked.length) return NextResponse.json({ mode: "site", answer: topicAnswer(question), results: "These are the relevant records currently available in MIFASK. The site did not return enough matching material to support a complete answer." });
+    if (ranked.length) return NextResponse.json({ mode: "site", answer: topicAnswer(question), results: ranked, note: "These are the matching records currently available in MIFASK. Search further using another phrase if needed." });
     return NextResponse.json({ mode: "not_found", results: [], note: "I could not find a sufficiently relevant answer in MIFASK or the connected HadeethEnc search. Try another wording or consult a qualified scholar.", externalSearch: [
       { label: "Search IslamHouse", url: "https://islamhouse.com/en/search/?q=" + encodeURIComponent(question) },
       { label: "Search QuranEnc", url: "https://quranenc.com/en/search/?q=" + encodeURIComponent(question) },
