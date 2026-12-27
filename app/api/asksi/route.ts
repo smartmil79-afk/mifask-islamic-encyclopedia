@@ -44,7 +44,7 @@ function topicAnswer(question: string): string | undefined {
   if (/\b(fast|fasting|sawm|saum|ramadan|ramadhan)\b/i.test(question) && /\b(nullif|break|invalidate|what|which|does)\b/i.test(question)) return "The clearest, generally recognised nullifiers of the fast include deliberately eating or drinking and sexual intercourse during the fasting hours. Menstruation and postnatal bleeding also prevent a woman from continuing the fast; those days are made up later. Other cases—such as deliberate vomiting, medical treatments, and actions done forgetfully or under compulsion—have detailed rulings and differences among jurists. Do not assume every disputed case invalidates the fast; check the evidence and the school of law you follow.";
   return undefined;
 }
-\nasync function externalHadith(terms: string[]): Promise<Hit[]> {
+async function externalHadith(terms: string[]): Promise<Hit[]> {
   const phrases = [...new Set(terms.map(t => t.trim()).filter(t => t.length >= 3 && t.length <= 120))].slice(0, 5);
   for (const phrase of phrases) {
     try {
